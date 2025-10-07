@@ -258,13 +258,6 @@ export class ChatLogs extends BaseModel {
     return await this.find({ intent }, { orderBy: 'ts DESC' });
   }
 
-  async getRecentQueries(limit = 20) {
-    const [rows] = await this.orm.query(
-      'SELECT * FROM chat_logs WHERE intent != $1 ORDER BY ts DESC LIMIT $2', 
-      ['error', limit]
-    );
-    return rows;
-  }
 
   async getPopularQueries(limit = 10) {
     const [rows] = await this.orm.query(`

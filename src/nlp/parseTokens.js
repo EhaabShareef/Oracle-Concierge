@@ -11,18 +11,21 @@ export function tokenize(text) {
 }
 
 export function extractTableName(text) {
-  // Common patterns for table references, support schema.table
-  const name = '([a-z_]+(?:\.[a-z_]+)?)';
+  // Common patterns for table references, support schema.table names
   const patterns = [
-    new RegExp(`(?:from|in|of|for)\s+${name}`, 'i'),
-    new RegExp(`^${name}\s+(?:where|with|list|show)`, 'i'),
-    new RegExp(`^${name}$`, 'i')
+    /(?:from|in|of|for)\s+([a-z0-9_$]+(?:\.[a-z0-9_$]+)?)/i,
+    /^([a-z0-9_$]+(?:\.[a-z0-9_$]+)?)\s+(?:where|with|list|show)/i,
+    /^([a-z0-9_$]+(?:\.[a-z0-9_$]+)?)$/i
   ];
   
   for (const pattern of patterns) {
     const match = text.match(pattern);
     if (match) {
-      return match[1].trim();
+      const candidate = match[1].trim();
+      if (candidate.length <= 2 || isCommonWord(candidate)) {
+        continue;
+      }
+      return candidate;
     }
   }
   
@@ -134,4 +137,14 @@ export function extractJoinHints(text) {
   }
   
   return hints;
+}
+
+function isCommonWord(word) {
+  const commonWords = new Set([
+    'the', 'and', 'or', 'where', 'from', 'select', 'show', 'list', 'get', 'find',
+    'with', 'order', 'by', 'limit', 'group', 'having', 'join', 'on', 'as', 'in',
+    'like', 'between', 'not', 'null', 'is', 'are', 'was', 'were', 'have', 'has',
+    'last', 'month', 'in', 'for', 'since', 'after', 'before'
+  ]);
+  return commonWords.has(word.toLowerCase());
 }

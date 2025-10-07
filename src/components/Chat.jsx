@@ -1,15 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database } from 'lucide-react'
+import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2 } from 'lucide-react'
 
 const Chat = ({ onLearningUpdate }) => {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [chatHistory, setChatHistory] = useState([])
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
-    fetchChatHistory()
+    // Clear any existing messages and initialize with welcome message only
+    setMessages([])
+    
+    // Use setTimeout to ensure state is cleared before setting welcome message
+    setTimeout(() => {
+      const welcomeMessage = {
+        id: 'welcome-' + Date.now(),
+        type: 'bot',
+        content: 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+        timestamp: new Date()
+      }
+      setMessages([welcomeMessage])
+    }, 0)
   }, [])
 
   useEffect(() => {
@@ -20,30 +31,6 @@ const Chat = ({ onLearningUpdate }) => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const fetchChatHistory = async () => {
-    try {
-      const response = await fetch('/api/chat/history')
-      if (response.ok) {
-        const history = await response.json()
-        setChatHistory(history)
-        
-        // Convert history to messages format
-        const formattedMessages = history.map(entry => ({
-          id: entry.id,
-          type: 'user',
-          content: entry.user_text,
-          timestamp: entry.ts,
-          intent: entry.intent,
-          sqlPreview: entry.sql_preview,
-          oracleMs: entry.oracle_ms,
-          rowCount: entry.row_count
-        }))
-        setMessages(formattedMessages)
-      }
-    } catch (error) {
-      console.error('Failed to fetch chat history:', error)
-    }
-  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -134,6 +121,20 @@ const Chat = ({ onLearningUpdate }) => {
     navigator.clipboard.writeText(text)
   }
 
+  const clearChat = () => {
+    setMessages([])
+    
+    setTimeout(() => {
+      const welcomeMessage = {
+        id: 'welcome-' + Date.now(),
+        type: 'bot',
+        content: 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+        timestamp: new Date()
+      }
+      setMessages([welcomeMessage])
+    }, 0)
+  }
+
   const exampleQueries = [
     "What tables contain customer information?",
     "Show me columns in the reservations table",
@@ -146,7 +147,7 @@ const Chat = ({ onLearningUpdate }) => {
     <div className="flex flex-col h-[calc(100vh-140px)]">
       {/* Chat Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {messages.length === 0 && (
+        {messages.length === 1 && messages[0].id.startsWith('welcome') && (
           <div className="text-center py-12">
             <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">Welcome to Query Concierge</h3>
@@ -289,6 +290,14 @@ const Chat = ({ onLearningUpdate }) => {
             className="flex-1 px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring bg-background"
             disabled={isLoading}
           />
+          <button
+            type="button"
+            onClick={clearChat}
+            className="px-3 py-2 bg-muted text-muted-foreground rounded-lg hover:bg-muted/80 flex items-center space-x-1"
+            title="Clear chat and start fresh"
+          >
+            <Trash2 className="w-4 h-4" />
+          </button>
           <button
             type="submit"
             disabled={!input.trim() || isLoading}

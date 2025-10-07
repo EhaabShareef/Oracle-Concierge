@@ -1,4 +1,4 @@
-import { getLearningStats, getRecentQueries, getAllSynonyms, getQueryTemplates, getFeedbackStats } from '../../learn/learningRepo.js';
+import { getLearningStats, getAllSynonyms, getQueryTemplates, getFeedbackStats } from '../../learn/learningRepo.js';
 import { logger } from '../app.js';
 
 export default function learningRoute(router) {
@@ -123,14 +123,4 @@ export default function learningRoute(router) {
     }
   });
 
-  // Get chat history for learning dashboard
-  router.get('/chat/history', async (req, res) => {
-    try {
-      const recentQueries = await getRecentQueries(50);
-      res.json(recentQueries);
-    } catch (error) {
-      logger.error('Failed to get chat history:', error);
-      res.status(500).json({ error: 'Failed to get chat history' });
-    }
-  });
 }

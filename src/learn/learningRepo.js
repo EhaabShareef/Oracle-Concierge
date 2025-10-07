@@ -45,14 +45,6 @@ export async function getPopularQueries(limit = 10) {
   return await models.ChatLogs.getPopularQueries(limit);
 }
 
-export async function getRecentQueries(limit = 20) {
-  // Use raw query since ORM doesn't support $ne
-  const [rows] = await models.ChatLogs.orm.query(
-    'SELECT * FROM chat_logs WHERE intent != $1 ORDER BY ts DESC LIMIT $2', 
-    ['error', limit]
-  );
-  return rows;
-}
 
 export async function getQueryTemplates() {
   return await models.QueryTemplates.getAllTemplates();

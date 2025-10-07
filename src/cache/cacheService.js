@@ -4,6 +4,10 @@ import { models } from '../orm/models.js';
 let memory = { tables: [], columns: [], synonyms: [], relationships: [] };
 let tableFuse, columnFuse;
 
+const COMMON_WORDS = new Set([
+  'the','and','or','with','from','into','table','tables','all','show','list','get','find','where','what','me','for','last','month','since','after','before','select','limit'
+]);
+
 export async function loadCacheToMemory() {
   const t = await models.TablesCache.getAllTables();
   const c = await models.ColumnsCache.find();
@@ -68,8 +72,35 @@ export function resolveBestTable(query) {
     }
   }
 
-  const res = tableFuse.search(query);
-  return res.map(r => ({ score: 1 - r.score, ...r.item }));
+  const directResults = tableFuse.search(query);
+  if (directResults.length > 0) {
+    return directResults.map(r => ({ score: 1 - r.score, ...r.item }));
+  }
+
+  // Fallback: search individual significant words if full query fails
+  const tokens = query
+    .split(/[^a-z0-9_$]+/i)
+    .map(token => token.trim())
+    .filter(token => token.length >= 3 && !COMMON_WORDS.has(token.toLowerCase()));
+
+  const seen = new Map();
+  for (const token of tokens) {
+    const matches = tableFuse.search(token).slice(0, 3);
+    for (const match of matches) {
+      if (!seen.has(match.item.id) || seen.get(match.item.id) > match.score) {
+        seen.set(match.item.id, match.score);
+      }
+    }
+  }
+
+  return Array.from(seen.entries())
+    .map(([id, fuseScore]) => {
+      const item = memory.tables.find(t => t.id === id);
+      return item ? { score: 1 - fuseScore, ...item } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
 }
 
 export function resolveBestColumn(query, tableId = null) {

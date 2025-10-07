@@ -78,18 +78,16 @@ export default function feedbackRoute(router) {
   // Get learning statistics
   router.get('/stats', async (req, res) => {
     try {
-      const { getLearningStats, getPopularQueries, getRecentQueries } = await import('../../learn/learningRepo.js');
+      const { getLearningStats, getPopularQueries } = await import('../../learn/learningRepo.js');
       
-      const [stats, popularQueries, recentQueries] = await Promise.all([
+      const [stats, popularQueries] = await Promise.all([
         getLearningStats(),
-        getPopularQueries(10),
-        getRecentQueries(20)
+        getPopularQueries(10)
       ]);
       
       res.json({
         stats,
-        popularQueries,
-        recentQueries
+        popularQueries
       });
       
     } catch (error) {

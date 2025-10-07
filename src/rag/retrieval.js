@@ -27,6 +27,11 @@ export async function getContextChunks(queryText, limit = null) {
       return await getVectorContextChunks(queryText, maxChunks);
     }
     
+    // Try embedding-based search with local files
+    if (cfg.rag.provider === 'file') {
+      return await getEmbeddingContextChunks(queryText, maxChunks);
+    }
+    
     // Fallback to file-based search
     return await getFileBasedContextChunks(queryText, maxChunks);
     
@@ -70,6 +75,32 @@ async function getVectorContextChunks(queryText, limit) {
     
   } catch (error) {
     logger.warn('RAG: Vector search failed, falling back to file search:', error.message);
+    return await getFileBasedContextChunks(queryText, limit);
+  }
+}
+
+/**
+ * Get context chunks using embedding-based search with local files
+ */
+async function getEmbeddingContextChunks(queryText, limit) {
+  try {
+    // Import the embedding search function
+    const { searchEmbeddings } = await import('../training/embedCorpus.js');
+    
+    const results = await searchEmbeddings(queryText, limit);
+    
+    logger.debug(`RAG: Found ${results.length} embedding matches for query`);
+    
+    return results.map(result => ({
+      docId: result.doc_id,
+      title: result.title,
+      body: result.body,
+      score: result.similarity_score,
+      source: 'embedding'
+    }));
+    
+  } catch (error) {
+    logger.warn('RAG: Embedding search failed, falling back to file search:', error.message);
     return await getFileBasedContextChunks(queryText, limit);
   }
 }

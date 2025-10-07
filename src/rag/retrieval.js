@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { cfg } from '../config/index.js';
-import { embedQuery } from './llmClient.js';
+import { embedText } from './llmClient.js';
 import { logger } from '../server/app.js';
 
 /**
@@ -46,7 +46,7 @@ async function getVectorContextChunks(queryText, limit) {
     const pool = await getPostgresPool();
     
     // Generate embedding for the query
-    const queryEmbedding = await embedQuery(queryText);
+    const queryEmbedding = await embedText(queryText);
     
     // Search for similar documents
     const { rows } = await pool.query(

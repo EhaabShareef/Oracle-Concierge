@@ -8,6 +8,7 @@ import learningRoute from './routes/learning.js';
 import connectionsRoute from './routes/connections.js';
 import cacheRoute from './routes/cache.js';
 import settingsRoute from './routes/settings.js';
+import chatLLMRoute from './routes/chatLLM.js';
 
 const logger = pino({ 
   level: cfg.env === 'development' ? 'debug' : 'info',
@@ -58,6 +59,9 @@ connectionsRoute(router);
 cacheRoute(router);
 settingsRoute(router);
 app.use('/api', router);
+
+// LLM routes (separate router for cleaner organization)
+app.use('/api', chatLLMRoute);
 
 // Static files (for the React UI)
 app.use(express.static('dist'));

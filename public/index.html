@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Concierge</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .query-form {
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        button {
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .examples {
+            margin-bottom: 20px;
+        }
+        
+        .examples h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .example-btn {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            padding: 8px 16px;
+            background-color: #e9ecef;
+            color: #495057;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .example-btn:hover {
+            background-color: #dee2e6;
+        }
+        
+        .result-section {
+            margin-top: 30px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .result-meta {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .result-content {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        
+        .json-output {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .table-output {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .table-output th,
+        .table-output td {
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .table-output th {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+        
+        .table-output tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .feedback-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .feedback-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .feedback-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .feedback-btn.positive {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .feedback-btn.negative {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .feedback-btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Query Concierge</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            Ask questions about your database in natural language
+        </p>
+        
+        <div class="query-form">
+            <div class="input-group">
+                <input type="text" id="queryInput" placeholder="e.g., bookings where status=confirmed limit 50" />
+                <button id="askButton" onclick="askQuery()">Ask</button>
+            </div>
+            
+            <div class="examples">
+                <h3>Try these examples:</h3>
+                <span class="example-btn" onclick="setQuery('columns in reservations')">columns in reservations</span>
+                <span class="example-btn" onclick="setQuery('which table has guest_id')">which table has guest_id</span>
+                <span class="example-btn" onclick="setQuery('bookings where status=confirmed order by created_at desc limit 100')">bookings where status=confirmed order by created_at desc limit 100</span>
+                <span class="example-btn" onclick="setQuery('reservations with guest name like ali%')">reservations with guest name like ali%</span>
+                <span class="example-btn" onclick="setQuery('list tables')">list tables</span>
+            </div>
+        </div>
+        
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-header">
+                <h3>Result</h3>
+                <div class="result-meta" id="resultMeta"></div>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+            
+            <div class="feedback-section">
+                <h4>Was this helpful?</h4>
+                <div class="feedback-buttons">
+                    <button class="feedback-btn positive" onclick="giveFeedback('up')">👍 Yes</button>
+                    <button class="feedback-btn negative" onclick="giveFeedback('down')">👎 No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentChatLogId = null;
+        let currentResponse = null;
+
+        async function askQuery() {
+            const queryInput = document.getElementById('queryInput');
+            const askButton = document.getElementById('askButton');
+            const resultSection = document.getElementById('resultSection');
+            const resultContent = document.getElementById('resultContent');
+            const resultMeta = document.getElementById('resultMeta');
+            
+            const query = queryInput.value.trim();
+            if (!query) {
+                alert('Please enter a query');
+                return;
+            }
+            
+            askButton.disabled = true;
+            askButton.textContent = 'Processing...';
+            resultContent.innerHTML = '<div class="loading">Processing your query...</div>';
+            resultSection.style.display = 'block';
+            
+            try {
+                const response = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: query })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentChatLogId = data.chatLogId;
+                    currentResponse = data;
+                    displayResult(data);
+                } else {
+                    displayError(data.error);
+                }
+            } catch (error) {
+                displayError('Network error: ' + error.message);
+            } finally {
+                askButton.disabled = false;
+                askButton.textContent = 'Ask';
+            }
+        }
+        
+        function displayResult(data) {
+            const resultContent = document.getElementById('resultContent');
+            const resultMeta = document.getElementById('resultMeta');
+            
+            resultMeta.innerHTML = `
+                Intent: ${data.intent} | 
+                Rows: ${data.rowCount} | 
+                Time: ${data.elapsedMs}ms | 
+                Log ID: ${data.chatLogId}
+            `;
+            
+            if (data.rows && data.rows.length > 0) {
+                // Display as table if we have structured data
+                let tableHtml = '<table class="table-output"><thead><tr>';
+                
+                // Get column names from first row
+                const firstRow = data.rows[0];
+                Object.keys(firstRow).forEach(key => {
+                    tableHtml += `<th>${key}</th>`;
+                });
+                tableHtml += '</tr></thead><tbody>';
+                
+                // Add data rows
+                data.rows.forEach(row => {
+                    tableHtml += '<tr>';
+                    Object.values(row).forEach(value => {
+                        tableHtml += `<td>${value || ''}</td>`;
+                    });
+                    tableHtml += '</tr>';
+                });
+                
+                tableHtml += '</tbody></table>';
+                resultContent.innerHTML = tableHtml;
+            } else {
+                resultContent.innerHTML = '<p>No results found.</p>';
+            }
+            
+            // Show SQL and explanation in a collapsible section
+            const sqlSection = `
+                <details style="margin-top: 20px;">
+                    <summary style="cursor: pointer; font-weight: bold; margin-bottom: 10px;">
+                        Generated SQL & Explanation
+                    </summary>
+                    <div style="margin-top: 10px;">
+                        <h5>SQL Query:</h5>
+                        <pre style="background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto;">${data.sql}</pre>
+                        
+                        <h5>Explanation:</h5>
+                        <pre style="background: #f8f9fa; padding: 10px; border-radius: 4px;">${JSON.stringify(data.explain, null, 2)}</pre>
+                        
+                        ${data.binds && Object.keys(data.binds).length > 0 ? `
+                            <h5>Parameters:</h5>
+                            <pre style="background: #f8f9fa; padding: 10px; border-radius: 4px;">${JSON.stringify(data.binds, null, 2)}</pre>
+                        ` : ''}
+                    </div>
+                </details>
+            `;
+            
+            resultContent.innerHTML += sqlSection;
+        }
+        
+        function displayError(error) {
+            const resultContent = document.getElementById('resultContent');
+            resultContent.innerHTML = `<div class="error">Error: ${error}</div>`;
+        }
+        
+        function setQuery(query) {
+            document.getElementById('queryInput').value = query;
+        }
+        
+        async function giveFeedback(verdict) {
+            if (!currentChatLogId) {
+                alert('No query to provide feedback on');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chatLogId: currentChatLogId,
+                        verdict: verdict
+                    })
+                });
+                
+                if (response.ok) {
+                    alert('Thank you for your feedback!');
+                } else {
+                    const data = await response.json();
+                    alert('Failed to submit feedback: ' + data.error);
+                }
+            } catch (error) {
+                alert('Failed to submit feedback: ' + error.message);
+            }
+        }
+        
+        // Allow Enter key to submit
+        document.getElementById('queryInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                askQuery();
+            }
+        });
+    </script>
+</body>
+</html>

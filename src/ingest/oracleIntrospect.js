@@ -1,6 +1,7 @@
 import { withOra } from '../db/oracle.js';
 import { models } from '../orm/models.js';
 import { orm } from '../orm/index.js';
+import { getTablePriority, isOperationalTable, getTableBusinessContext, getColumnImportance, getColumnBusinessPurpose } from '../config/tablePriorities.js';
 
 export async function ingestOracleMetadata() {
   const now = new Date();
@@ -50,14 +51,28 @@ export async function ingestOracleMetadata() {
   console.log('');
 
   await orm.withTransaction(async (conn) => {
-    // Ingest tables
+    // Ingest tables with priority and business context
     console.log(`📊 Ingesting ${tables.length} tables...`);
+    let criticalTables = 0, highTables = 0, operationalTables = 0;
+    
     for (let i = 0; i < tables.length; i++) {
       const t = tables[i];
+      const priority = getTablePriority(t.TABLE_NAME);
+      const operationalImportance = isOperationalTable(t.TABLE_NAME);
+      const businessContext = getTableBusinessContext(t.TABLE_NAME);
+      
+      // Track statistics
+      if (priority === 1) criticalTables++;
+      if (priority === 2) highTables++;
+      if (operationalImportance) operationalTables++;
+      
       await models.TablesCache.upsertTable(
         t.OWNER, 
         t.TABLE_NAME, 
-        t.COMMENTS || null
+        t.COMMENTS || null,
+        priority,
+        operationalImportance,
+        businessContext
       );
       
       // Progress bar for tables
@@ -67,17 +82,28 @@ export async function ingestOracleMetadata() {
     }
     console.log(''); // New line after progress bar
 
-    // Ingest columns
+    // Ingest columns with importance and business context
     console.log(`📋 Ingesting ${cols.length} columns...`);
+    let criticalColumns = 0, highColumns = 0;
+    
     for (let i = 0; i < cols.length; i++) {
       const c = cols[i];
+      const columnImportance = getColumnImportance(c.TABLE_NAME, c.COLUMN_NAME);
+      const businessPurpose = getColumnBusinessPurpose(c.TABLE_NAME, c.COLUMN_NAME);
+      
+      // Track statistics
+      if (columnImportance === 1) criticalColumns++;
+      if (columnImportance === 2) highColumns++;
+      
       await models.ColumnsCache.upsertColumn(
         c.OWNER,
         c.TABLE_NAME,
         c.COLUMN_NAME,
         c.DATA_TYPE,
         c.NULLABLE === 'Y',
-        c.COMMENTS || null
+        c.COMMENTS || null,
+        columnImportance,
+        businessPurpose
       );
       
       // Progress bar for columns
@@ -109,4 +135,18 @@ export async function ingestOracleMetadata() {
   });
   
   console.log('✅ OPERA schema metadata ingestion completed successfully!');
+  console.log(`📊 Processed ${tables.length} tables, ${cols.length} columns, ${rels.length} relationships`);
+  console.log('');
+  console.log('🎯 Priority Statistics:');
+  console.log(`   🔴 Critical Tables: ${criticalTables}`);
+  console.log(`   🟡 High Priority Tables: ${highTables}`);
+  console.log(`   ⭐ Operational Tables: ${operationalTables}`);
+  console.log(`   🔴 Critical Columns: ${criticalColumns}`);
+  console.log(`   🟡 High Priority Columns: ${highColumns}`);
+  console.log('');
+  console.log('💡 Enhanced metadata now includes:');
+  console.log('   - Table priority levels and operational importance');
+  console.log('   - Business context and purpose descriptions');
+  console.log('   - Column importance and business purposes');
+  console.log('   - Enhanced RAG retrieval prioritization');
 }

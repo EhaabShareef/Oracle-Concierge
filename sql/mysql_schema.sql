@@ -8,7 +8,12 @@ CREATE TABLE IF NOT EXISTS tables_cache (
   table_comment TEXT NULL,
   row_count BIGINT NULL,
   last_seen_at DATETIME NOT NULL,
-  KEY(owner), KEY(table_name)
+  -- Enhanced fields for operational importance
+  priority INTEGER NOT NULL DEFAULT 3,   -- 1=Critical, 2=High, 3=Normal, 4=Low, 5=Archive
+  operational_importance BOOLEAN NOT NULL DEFAULT FALSE, -- Core operational tables
+  business_context TEXT NULL,            -- Business purpose and usage
+  usage_frequency INTEGER NOT NULL DEFAULT 0, -- How often referenced
+  KEY(owner), KEY(table_name), KEY(priority), KEY(operational_importance)
 );
 
 CREATE TABLE IF NOT EXISTS columns_cache (
@@ -19,7 +24,12 @@ CREATE TABLE IF NOT EXISTS columns_cache (
   nullable TINYINT(1) NOT NULL,
   column_default TEXT NULL,
   column_comment TEXT NULL,
-  KEY(table_id), KEY(column_name), KEY(data_type)
+  -- Enhanced fields for better context
+  column_importance INTEGER NOT NULL DEFAULT 3, -- 1=Critical, 2=High, 3=Normal, 4=Low
+  business_purpose TEXT NULL,           -- What this column represents in business terms
+  usage_context TEXT NULL,             -- Common usage patterns
+  data_examples TEXT NULL,             -- Example values for better understanding
+  KEY(table_id), KEY(column_name), KEY(data_type), KEY(column_importance)
 );
 
 CREATE TABLE IF NOT EXISTS relationships (

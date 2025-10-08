@@ -1,7 +1,7 @@
 import express from 'express';
 import { cfg } from '../../config/index.js';
 import { callLLM, checkLLMAvailability } from '../../rag/llmClient.js';
-import { getContextChunks } from '../../rag/retrieval.js';
+import { getContextChunks, getOperationalContext } from '../../rag/retrieval.js';
 import { 
   schemaSearch, 
   planSQL, 
@@ -42,8 +42,8 @@ router.post('/chat-llm', async (req, res) => {
       });
     }
 
-    // Get context chunks if RAG is enabled
-    const contextDocs = cfg.rag.enabled ? await getContextChunks(text) : [];
+    // Get context chunks if RAG is enabled with operational prioritization
+    const contextDocs = cfg.rag.enabled ? await getOperationalContext(text) : [];
     logger.debug('LLM Chat: Retrieved context docs:', contextDocs.length);
 
     // Prepare available tools

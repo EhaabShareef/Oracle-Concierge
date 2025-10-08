@@ -3,6 +3,7 @@ import path from 'node:path';
 import { cfg } from '../config/index.js';
 import { embedText } from './llmClient.js';
 import { logger } from '../server/app.js';
+import { isOperationalTable } from '../config/tablePriorities.js';
 
 /**
  * RAG Retrieval Service
@@ -129,7 +130,7 @@ async function getFileBasedContextChunks(queryText, limit) {
       return [];
     }
     
-    // Simple text-based matching
+    // Simple text-based matching with priority boosting
     const matches = [];
     
     for (const file of markdownFiles) {
@@ -137,15 +138,22 @@ async function getFileBasedContextChunks(queryText, limit) {
         const filePath = path.join(corpusDir, file);
         const content = await fs.readFile(filePath, 'utf8');
         
-        const score = calculateTextSimilarity(queryText, content);
+        const baseScore = calculateTextSimilarity(queryText, content);
         
-        if (score > 0.1) { // Basic threshold
+        if (baseScore > 0.1) { // Basic threshold
+          // Extract table name from filename for priority check
+          const tableName = file.replace('.md', '').split('__')[1]; // Remove schema prefix
+          const priorityBoost = isOperationalTable(tableName) ? 0.3 : 0; // Boost operational tables
+          
+          const finalScore = Math.min(baseScore + priorityBoost, 1.0); // Cap at 1.0
+          
           matches.push({
             docId: file.replace('.md', ''),
             title: extractTitle(content),
             body: content,
-            score: score,
-            source: 'file'
+            score: finalScore,
+            source: 'file',
+            priority: isOperationalTable(tableName) ? 'operational' : 'normal'
           });
         }
       } catch (error) {
@@ -153,7 +161,7 @@ async function getFileBasedContextChunks(queryText, limit) {
       }
     }
     
-    // Sort by score and limit results
+    // Sort by score (operational tables will be boosted) and limit results
     matches.sort((a, b) => b.score - a.score);
     
     logger.debug(`RAG: Found ${matches.length} file matches for query`);
@@ -222,6 +230,42 @@ export async function getDomainContext(domain, limit = 5) {
     return await getContextChunks(queryText, limit);
   } catch (error) {
     logger.error('RAG: Error getting domain context:', error);
+    return [];
+  }
+}
+
+/**
+ * Get context chunks prioritizing operational tables
+ */
+export async function getOperationalContext(queryText, limit = 5) {
+  try {
+    const chunks = await getContextChunks(queryText, limit * 2); // Get more to filter
+    
+    // Prioritize operational tables
+    const operationalChunks = chunks.filter(chunk => 
+      chunk.priority === 'operational' || 
+      chunk.title.includes('🔴') || 
+      chunk.title.includes('🟡')
+    );
+    
+    const normalChunks = chunks.filter(chunk => 
+      chunk.priority !== 'operational' && 
+      !chunk.title.includes('🔴') && 
+      !chunk.title.includes('🟡')
+    );
+    
+    // Return operational chunks first, then normal chunks
+    const prioritizedChunks = [
+      ...operationalChunks.slice(0, Math.ceil(limit * 0.7)), // 70% operational
+      ...normalChunks.slice(0, Math.floor(limit * 0.3))      // 30% normal
+    ];
+    
+    logger.debug(`RAG: Returning ${prioritizedChunks.length} prioritized chunks (${operationalChunks.length} operational)`);
+    
+    return prioritizedChunks.slice(0, limit);
+    
+  } catch (error) {
+    logger.error('RAG: Error getting operational context:', error);
     return [];
   }
 }

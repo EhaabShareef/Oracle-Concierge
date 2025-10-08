@@ -1,5 +1,6 @@
 import fetch from 'node-fetch';
 import { cfg } from '../config/index.js';
+import { getOperationalContext } from './retrieval.js';
 import { logger } from '../server/app.js';
 
 /**
@@ -54,12 +55,22 @@ function buildPrompt(text, contextDocs, tools) {
 ## Available Tools:
 ${Object.keys(tools).map(toolName => `- ${toolName}: ${getToolDescription(toolName)}`).join('\n')}
 
-## Context from Database Schema:
-${contextDocs.map(doc => `### ${doc.title}\n${doc.body.substring(0, 500)}...`).join('\n\n')}
+## Context from Database Schema (Prioritized by Operational Importance):
+${contextDocs.map((doc, index) => {
+  const priority = doc.priority === 'operational' ? '⭐ OPERATIONAL' : '📋 Standard';
+  const title = doc.title || 'Unknown Table';
+  const body = doc.body || '';
+  return `### ${index + 1}. ${priority} - ${title}\n${body.substring(0, 500)}...`;
+}).join('\n\n')}
 
 ## Guidelines:
 - Always use tools to interact with the database
-- Provide clear, helpful explanations
+- **Prioritize operational tables** (marked with ⭐) when relevant to hotel operations
+- Pay special attention to **table comments and column descriptions** for business context
+- Consider **table priority levels** (🔴 Critical, 🟡 High, ⚪ Normal) when making recommendations
+- Focus on **hotel operations** (reservations, guests, rooms, payments) when relevant
+- Use schema information to understand **business relationships and data flow**
+- Provide clear, helpful explanations with operational context
 - If a query returns no results, suggest alternatives
 - Explain SQL queries in plain language
 - Be concise but thorough

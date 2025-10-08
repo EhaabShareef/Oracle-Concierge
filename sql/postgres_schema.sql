@@ -8,12 +8,19 @@ CREATE TABLE IF NOT EXISTS tables_cache (
   table_comment TEXT NULL,
   row_count BIGINT NULL,
   last_seen_at TIMESTAMP NOT NULL,
+  -- Enhanced fields for operational importance
+  priority INTEGER NOT NULL DEFAULT 3,   -- 1=Critical, 2=High, 3=Normal, 4=Low, 5=Archive
+  operational_importance BOOLEAN NOT NULL DEFAULT FALSE, -- Core operational tables
+  business_context TEXT NULL,            -- Business purpose and usage
+  usage_frequency INTEGER NOT NULL DEFAULT 0, -- How often referenced
   CONSTRAINT idx_tables_owner UNIQUE(owner),
   CONSTRAINT idx_tables_name UNIQUE(table_name)
 );
 
 CREATE INDEX IF NOT EXISTS idx_tables_cache_owner ON tables_cache(owner);
 CREATE INDEX IF NOT EXISTS idx_tables_cache_table_name ON tables_cache(table_name);
+CREATE INDEX IF NOT EXISTS idx_tables_cache_priority ON tables_cache(priority);
+CREATE INDEX IF NOT EXISTS idx_tables_cache_operational ON tables_cache(operational_importance);
 
 CREATE TABLE IF NOT EXISTS columns_cache (
   id VARCHAR(400) PRIMARY KEY,           -- OWNER.TABLE.COLUMN
@@ -23,6 +30,11 @@ CREATE TABLE IF NOT EXISTS columns_cache (
   nullable BOOLEAN NOT NULL,
   column_default TEXT NULL,
   column_comment TEXT NULL,
+  -- Enhanced fields for better context
+  column_importance INTEGER NOT NULL DEFAULT 3, -- 1=Critical, 2=High, 3=Normal, 4=Low
+  business_purpose TEXT NULL,           -- What this column represents in business terms
+  usage_context TEXT NULL,             -- Common usage patterns
+  data_examples TEXT NULL,             -- Example values for better understanding
   CONSTRAINT idx_columns_table_id UNIQUE(table_id),
   CONSTRAINT idx_columns_column_name UNIQUE(column_name),
   CONSTRAINT idx_columns_data_type UNIQUE(data_type)

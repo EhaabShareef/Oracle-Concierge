@@ -78,13 +78,16 @@ export class TablesCache extends BaseModel {
     return rows;
   }
 
-  async upsertTable(owner, tableName, tableComment = null) {
+  async upsertTable(owner, tableName, tableComment = null, priority = null, operationalImportance = null, businessContext = null) {
     const id = `${owner}.${tableName}`;
     return await this.upsert({
       id,
       owner,
       table_name: tableName,
       table_comment: tableComment,
+      priority: priority || 3, // Default to Normal priority
+      operational_importance: operationalImportance || false,
+      business_context: businessContext,
       last_seen_at: new Date()
     }, ['id']);
   }
@@ -123,7 +126,7 @@ export class ColumnsCache extends BaseModel {
     return rows;
   }
 
-  async upsertColumn(owner, tableName, columnName, dataType, nullable, columnComment = null) {
+  async upsertColumn(owner, tableName, columnName, dataType, nullable, columnComment = null, columnImportance = null, businessPurpose = null, usageContext = null) {
     const tableId = `${owner}.${tableName}`;
     const id = `${owner}.${tableName}.${columnName}`;
     
@@ -133,7 +136,10 @@ export class ColumnsCache extends BaseModel {
       column_name: columnName,
       data_type: dataType,
       nullable: nullable,
-      column_comment: columnComment
+      column_comment: columnComment,
+      column_importance: columnImportance || 3, // Default to Normal importance
+      business_purpose: businessPurpose,
+      usage_context: usageContext
     }, ['id']);
   }
 

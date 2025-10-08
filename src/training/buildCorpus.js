@@ -4,6 +4,47 @@ import { loadCacheToMemory, getTableById, getColumnsByTable, findRelationshipsFo
 import { models } from '../orm/models.js';
 import { cfg } from '../config/index.js';
 
+/**
+ * Get priority emoji for table documentation
+ */
+function getPriorityEmoji(priority) {
+  switch (priority) {
+    case 1: return '🔴'; // Critical
+    case 2: return '🟡'; // High
+    case 3: return '⚪'; // Normal
+    case 4: return '🔵'; // Low
+    case 5: return '⚫'; // Archive
+    default: return '⚪';
+  }
+}
+
+/**
+ * Get column importance emoji
+ */
+function getColumnImportanceEmoji(importance) {
+  switch (importance) {
+    case 1: return '🔴'; // Critical
+    case 2: return '🟡'; // High
+    case 3: return '⚪'; // Normal
+    case 4: return '🔵'; // Low
+    default: return '⚪';
+  }
+}
+
+/**
+ * Get priority level name
+ */
+function getPriorityLevelName(priority) {
+  switch (priority) {
+    case 1: return 'Critical';
+    case 2: return 'High';
+    case 3: return 'Normal';
+    case 4: return 'Low';
+    case 5: return 'Archive';
+    default: return 'Normal';
+  }
+}
+
 const OUTPUT_DIR = path.resolve(cfg.rag.corpusDir);
 
 /**
@@ -64,40 +105,56 @@ async function generateTableDocumentation(table) {
 
   const markdown = [];
   
-  // Table header
-  markdown.push(`# ${table.owner}.${table.table_name}`);
+  // Table header with priority indicator
+  const priorityEmoji = getPriorityEmoji(table.priority);
+  markdown.push(`# ${priorityEmoji} ${table.owner}.${table.table_name}`);
   markdown.push('');
   
-  // Table description
+  // Table description and business context
   if (table.table_comment) {
-    markdown.push(`> ${table.table_comment}`);
-    markdown.push('');
+    markdown.push(`> **Description**: ${table.table_comment}`);
   }
+  if (table.business_context) {
+    markdown.push(`> **Business Context**: ${table.business_context}`);
+  }
+  if (table.operational_importance) {
+    markdown.push(`> **⭐ Operational Importance**: This is a core operational table`);
+  }
+  markdown.push('');
   
   // Table metadata
   markdown.push('## Table Information');
   markdown.push(`- **Owner**: ${table.owner}`);
   markdown.push(`- **Table Name**: ${table.table_name}`);
+  markdown.push(`- **Priority Level**: ${getPriorityEmoji(table.priority)} ${getPriorityLevelName(table.priority)}`);
+  markdown.push(`- **Operational Importance**: ${table.operational_importance ? '⭐ Yes' : 'No'}`);
   markdown.push(`- **Row Count**: ${table.row_count ? table.row_count.toLocaleString() : 'Unknown'}`);
+  markdown.push(`- **Usage Frequency**: ${table.usage_frequency || 0} references`);
   markdown.push(`- **Last Seen**: ${new Date(table.last_seen_at).toISOString()}`);
   markdown.push('');
 
-  // Columns section
+  // Columns section with enhanced information
   if (columns.length > 0) {
     markdown.push('## Columns');
     markdown.push('');
-    markdown.push('| Column Name | Data Type | Nullable | Default | Comment |');
-    markdown.push('|-------------|-----------|----------|---------|---------|');
     
-    for (const col of columns) {
+    // Sort columns by importance (critical first)
+    const sortedColumns = columns.sort((a, b) => (a.column_importance || 3) - (b.column_importance || 3));
+    
+    markdown.push('| Importance | Column Name | Data Type | Nullable | Default | Comment | Business Purpose |');
+    markdown.push('|------------|-------------|-----------|----------|---------|---------|------------------|');
+    
+    for (const col of sortedColumns) {
       const columnSyns = tableColumnSynonyms
         .filter(s => s.target_id === col.id)
         .map(s => s.alias);
       
       const synonymsText = columnSyns.length > 0 ? ` (synonyms: ${columnSyns.join(', ')})` : '';
       const comment = col.column_comment ? col.column_comment : '';
+      const businessPurpose = col.business_purpose ? col.business_purpose : '';
+      const importance = getColumnImportanceEmoji(col.column_importance || 3);
       
-      markdown.push(`| \`${col.column_name}\` | ${col.data_type} | ${col.nullable ? 'Yes' : 'No'} | ${col.column_default || ''} | ${comment}${synonymsText} |`);
+      markdown.push(`| ${importance} | \`${col.column_name}\` | ${col.data_type} | ${col.nullable ? 'Yes' : 'No'} | ${col.column_default || ''} | ${comment}${synonymsText} | ${businessPurpose} |`);
     }
     markdown.push('');
   }

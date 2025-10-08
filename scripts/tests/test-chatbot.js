@@ -8,7 +8,7 @@ const BASE_URL = process.env.QC_BASE_URL || 'http://localhost:8080';
 
 // Logging helpers
 const runId = new Date().toISOString().replace(/[:.]/g, '-');
-const logsDir = path.join(process.cwd(), 'query-concierge', 'logs');
+const logsDir = path.join(process.cwd(), 'scripts', 'logs');
 const logFile = path.join(logsDir, `test-chatbot-${runId}.log`);
 
 async function ensureLogsDir() {

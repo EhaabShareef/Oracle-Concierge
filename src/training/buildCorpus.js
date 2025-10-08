@@ -14,7 +14,7 @@ export async function buildCorpus() {
   console.log('🔍 Loading cache to memory...');
   await loadCacheToMemory();
   
-  console.log('📁 Creating output directory...');
+  console.log('📁 Creating output directory:', OUTPUT_DIR);
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
 
   console.log('📊 Fetching tables from cache...');

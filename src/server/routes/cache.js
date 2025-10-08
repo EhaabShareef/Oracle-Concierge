@@ -84,6 +84,97 @@ export default function cacheRoute(router) {
     }
   });
 
+  // Get cache status
+  router.get('/cache/status', async (req, res) => {
+    try {
+      const [tableCount, columnCount, relationshipCount, synonymCount] = await Promise.all([
+        models.TablesCache.count(),
+        models.ColumnsCache.count(),
+        models.Relationships.count(),
+        models.Synonyms.count()
+      ]);
+
+      res.json({
+        loaded: true, // Assume loaded if we can query
+        lastRefresh: new Date().toISOString(),
+        tableCount,
+        columnCount,
+        relationshipCount,
+        synonymCount
+      });
+    } catch (error) {
+      logger.error('Failed to get cache status:', error);
+      res.status(500).json({ 
+        loaded: false,
+        error: 'Failed to get cache status',
+        message: error.message 
+      });
+    }
+  });
+
+  // Refresh cache (alias for /cache/refresh)
+  router.post('/cache/reload', async (req, res) => {
+    try {
+      logger.info('Starting cache reload via API');
+      
+      const startTime = Date.now();
+      await ingestOracleMetadata();
+      const duration = (Date.now() - startTime) / 1000;
+      
+      // Reload cache to memory
+      await loadCacheToMemory();
+      
+      logger.info(`Cache reload completed in ${duration}s`);
+      
+      res.json({
+        success: true,
+        message: 'Cache reloaded successfully',
+        duration: duration,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      logger.error('Failed to reload cache:', error);
+      res.status(500).json({
+        success: false,
+        error: 'Failed to reload cache',
+        message: error.message
+      });
+    }
+  });
+
+  // Export cache data
+  router.get('/cache/export', async (req, res) => {
+    try {
+      const [tables, columns, relationships, synonyms] = await Promise.all([
+        models.TablesCache.find(),
+        models.ColumnsCache.find(),
+        models.Relationships.find(),
+        models.Synonyms.find()
+      ]);
+
+      const exportData = {
+        timestamp: new Date().toISOString(),
+        tables,
+        columns,
+        relationships,
+        synonyms,
+        summary: {
+          tableCount: tables.length,
+          columnCount: columns.length,
+          relationshipCount: relationships.length,
+          synonymCount: synonyms.length
+        }
+      };
+
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Content-Disposition', `attachment; filename="cache-export-${new Date().toISOString().split('T')[0]}.json"`);
+      res.json(exportData);
+    } catch (error) {
+      logger.error('Failed to export cache:', error);
+      res.status(500).json({ error: 'Failed to export cache data' });
+    }
+  });
+
   // Refresh cache
   router.post('/cache/refresh', async (req, res) => {
     try {

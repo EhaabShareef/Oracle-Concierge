@@ -4,6 +4,114 @@ import { orm } from '../../orm/index.js';
 import { logger } from '../app.js';
 
 export default function connectionsRoute(router) {
+  // Test Oracle connection
+  router.post('/connections/oracle/test', async (req, res) => {
+    try {
+      const startTime = Date.now();
+      await withOra(async (conn) => {
+        await conn.execute('SELECT 1 FROM DUAL');
+      });
+      const latency = Date.now() - startTime;
+      
+      res.json({
+        status: 'connected',
+        latency,
+        message: 'Oracle connection successful',
+        version: 'Oracle Database',
+        lastTested: new Date().toISOString()
+      });
+    } catch (error) {
+      logger.error('Oracle connection test failed:', error);
+      res.status(500).json({
+        status: 'error',
+        error: error.message,
+        lastTested: new Date().toISOString()
+      });
+    }
+  });
+
+  // Test PostgreSQL connection
+  router.post('/connections/postgres/test', async (req, res) => {
+    try {
+      const startTime = Date.now();
+      await orm.query('SELECT 1');
+      const latency = Date.now() - startTime;
+      
+      res.json({
+        status: 'connected',
+        latency,
+        message: 'PostgreSQL connection successful',
+        version: 'PostgreSQL',
+        lastTested: new Date().toISOString()
+      });
+    } catch (error) {
+      logger.error('PostgreSQL connection test failed:', error);
+      res.status(500).json({
+        status: 'error',
+        error: error.message,
+        lastTested: new Date().toISOString()
+      });
+    }
+  });
+
+  // Test MySQL connection
+  router.post('/connections/mysql/test', async (req, res) => {
+    try {
+      const startTime = Date.now();
+      // This would test MySQL connection if configured
+      const latency = Date.now() - startTime;
+      
+      res.json({
+        status: 'not_configured',
+        latency,
+        message: 'MySQL not configured',
+        lastTested: new Date().toISOString()
+      });
+    } catch (error) {
+      logger.error('MySQL connection test failed:', error);
+      res.status(500).json({
+        status: 'error',
+        error: error.message,
+        lastTested: new Date().toISOString()
+      });
+    }
+  });
+
+  // Test LLM connection
+  router.post('/connections/llm/test', async (req, res) => {
+    try {
+      const startTime = Date.now();
+      
+      // Test LLM connection by making a simple request
+      const response = await fetch(`${cfg.llm.host}/api/tags`, {
+        method: 'GET',
+        timeout: 5000
+      });
+      
+      const latency = Date.now() - startTime;
+      
+      if (response.ok) {
+        const models = await response.json();
+        res.json({
+          status: 'connected',
+          latency,
+          message: 'LLM service accessible',
+          models: models.models || [],
+          lastTested: new Date().toISOString()
+        });
+      } else {
+        throw new Error(`HTTP ${response.status}`);
+      }
+    } catch (error) {
+      logger.error('LLM connection test failed:', error);
+      res.status(500).json({
+        status: 'error',
+        error: error.message,
+        lastTested: new Date().toISOString()
+      });
+    }
+  });
+
   // Get connection status
   router.get('/connections/status', async (req, res) => {
     try {

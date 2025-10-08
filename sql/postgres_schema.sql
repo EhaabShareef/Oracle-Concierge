@@ -12,9 +12,7 @@ CREATE TABLE IF NOT EXISTS tables_cache (
   priority INTEGER NOT NULL DEFAULT 3,   -- 1=Critical, 2=High, 3=Normal, 4=Low, 5=Archive
   operational_importance BOOLEAN NOT NULL DEFAULT FALSE, -- Core operational tables
   business_context TEXT NULL,            -- Business purpose and usage
-  usage_frequency INTEGER NOT NULL DEFAULT 0, -- How often referenced
-  CONSTRAINT idx_tables_owner UNIQUE(owner),
-  CONSTRAINT idx_tables_name UNIQUE(table_name)
+  usage_frequency INTEGER NOT NULL DEFAULT 0 -- How often referenced
 );
 
 CREATE INDEX IF NOT EXISTS idx_tables_cache_owner ON tables_cache(owner);
@@ -34,15 +32,13 @@ CREATE TABLE IF NOT EXISTS columns_cache (
   column_importance INTEGER NOT NULL DEFAULT 3, -- 1=Critical, 2=High, 3=Normal, 4=Low
   business_purpose TEXT NULL,           -- What this column represents in business terms
   usage_context TEXT NULL,             -- Common usage patterns
-  data_examples TEXT NULL,             -- Example values for better understanding
-  CONSTRAINT idx_columns_table_id UNIQUE(table_id),
-  CONSTRAINT idx_columns_column_name UNIQUE(column_name),
-  CONSTRAINT idx_columns_data_type UNIQUE(data_type)
+  data_examples TEXT NULL              -- Example values for better understanding
 );
 
 CREATE INDEX IF NOT EXISTS idx_columns_cache_table_id ON columns_cache(table_id);
 CREATE INDEX IF NOT EXISTS idx_columns_cache_column_name ON columns_cache(column_name);
 CREATE INDEX IF NOT EXISTS idx_columns_cache_data_type ON columns_cache(data_type);
+CREATE INDEX IF NOT EXISTS idx_columns_cache_column_importance ON columns_cache(column_importance);
 
 CREATE TABLE IF NOT EXISTS relationships (
   id SERIAL PRIMARY KEY,

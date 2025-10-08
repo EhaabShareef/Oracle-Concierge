@@ -157,21 +157,35 @@ export class Relationships extends BaseModel {
   }
 
   async findByTable(tableId) {
-    return await this.find({ 
-      $or: [
-        { left_table_id: tableId },
-        { right_table_id: tableId }
-      ]
-    });
+    if (this.orm.dbType === 'postgres') {
+      const [rows] = await this.orm.query(
+        'SELECT * FROM relationships WHERE left_table_id = $1 OR right_table_id = $2',
+        [tableId, tableId]
+      );
+      return rows;
+    } else {
+      const [rows] = await this.orm.query(
+        'SELECT * FROM relationships WHERE left_table_id = ? OR right_table_id = ?',
+        [tableId, tableId]
+      );
+      return rows;
+    }
   }
 
   async findByTables(leftTableId, rightTableId) {
-    return await this.find({
-      $or: [
-        { left_table_id: leftTableId, right_table_id: rightTableId },
-        { left_table_id: rightTableId, right_table_id: leftTableId }
-      ]
-    });
+    if (this.orm.dbType === 'postgres') {
+      const [rows] = await this.orm.query(
+        'SELECT * FROM relationships WHERE (left_table_id = $1 AND right_table_id = $2) OR (left_table_id = $3 AND right_table_id = $4)',
+        [leftTableId, rightTableId, rightTableId, leftTableId]
+      );
+      return rows;
+    } else {
+      const [rows] = await this.orm.query(
+        'SELECT * FROM relationships WHERE (left_table_id = ? AND right_table_id = ?) OR (left_table_id = ? AND right_table_id = ?)',
+        [leftTableId, rightTableId, rightTableId, leftTableId]
+      );
+      return rows;
+    }
   }
 
   async createRelationship(leftTableId, rightTableId, leftColumn, rightColumn, source = 'constraint', confidence = 0.9) {

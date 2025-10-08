@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2, Brain, Zap, Settings } from 'lucide-react'
+import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2, Brain, Zap, Settings, Sparkles } from 'lucide-react'
 
 const Chat = ({ onLearningUpdate }) => {
   const [messages, setMessages] = useState([])
@@ -7,7 +7,9 @@ const Chat = ({ onLearningUpdate }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [useLLM, setUseLLM] = useState(true) // Default to LLM mode
   const [showSettings, setShowSettings] = useState(false)
+  const [thinkingSteps, setThinkingSteps] = useState([])
   const messagesEndRef = useRef(null)
+  const typewriterTimeoutRef = useRef(null)
 
   useEffect(() => {
     // Clear any existing messages and initialize with welcome message only
@@ -31,14 +33,88 @@ const Chat = ({ onLearningUpdate }) => {
     scrollToBottom()
   }, [messages])
 
+  useEffect(() => {
+    // Cleanup typewriter timeout on unmount
+    return () => {
+      if (typewriterTimeoutRef.current) {
+        clearTimeout(typewriterTimeoutRef.current)
+      }
+    }
+  }, [])
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
 
 
+  const simulateThinking = (toolCalls) => {
+    if (!useLLM || !toolCalls || toolCalls.length === 0) return
+
+    const steps = []
+    if (toolCalls.includes('schemaSearch')) {
+      steps.push('🔍 Searching database schema...')
+    }
+    if (toolCalls.includes('getTableInfo')) {
+      steps.push('📊 Analyzing table structure...')
+    }
+    if (toolCalls.includes('getColumnInfo')) {
+      steps.push('📋 Examining column details...')
+    }
+    if (toolCalls.includes('searchRelationships')) {
+      steps.push('🔗 Finding table relationships...')
+    }
+    if (toolCalls.includes('planSQL')) {
+      steps.push('⚙️ Planning SQL query...')
+    }
+    if (toolCalls.includes('executeSQL')) {
+      steps.push('▶️ Executing query...')
+    }
+    if (toolCalls.includes('getLearningInsights')) {
+      steps.push('💡 Gathering insights...')
+    }
+
+    // Animate thinking steps
+    steps.forEach((step, index) => {
+      setTimeout(() => {
+        setThinkingSteps(prev => [...prev, step])
+      }, index * 400)
+    })
+  }
+
+  const typewriterEffect = (text, messageId, callback) => {
+    let index = 0
+    const speed = 15 // milliseconds per character
+
+    const type = () => {
+      if (index < text.length) {
+        setMessages(prev => prev.map(msg => 
+          msg.id === messageId 
+            ? { ...msg, content: text.substring(0, index + 1), isTyping: true }
+            : msg
+        ))
+        index++
+        typewriterTimeoutRef.current = setTimeout(type, speed)
+      } else {
+        setMessages(prev => prev.map(msg => 
+          msg.id === messageId 
+            ? { ...msg, isTyping: false }
+            : msg
+        ))
+        if (callback) callback()
+      }
+    }
+
+    type()
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!input.trim() || isLoading) return
+
+    // Clear any ongoing typewriter effect
+    if (typewriterTimeoutRef.current) {
+      clearTimeout(typewriterTimeoutRef.current)
+    }
 
     const userMessage = {
       id: Date.now(),
@@ -50,6 +126,7 @@ const Chat = ({ onLearningUpdate }) => {
     setMessages(prev => [...prev, userMessage])
     setInput('')
     setIsLoading(true)
+    setThinkingSteps([])
 
     try {
       // Choose endpoint and request body based on LLM mode
@@ -66,35 +143,63 @@ const Chat = ({ onLearningUpdate }) => {
 
       const data = await response.json()
       
-      // Handle both LLM and traditional responses
-      const botMessage = {
-        id: Date.now() + 1,
-        type: 'bot',
-        content: useLLM ? (data.message || data.response) : (data.response || data.message),
-        sqlPreview: data.sql,
-        intent: data.intent,
-        oracleMs: data.oracleMs,
-        rowCount: data.rowCount,
-        timestamp: new Date(),
-        chatLogId: data.chatLogId,
-        // LLM-specific fields
-        toolCalls: data.toolCalls || [],
-        toolResults: data.toolResults || [],
-        provider: data.provider,
-        model: data.model,
-        contextDocs: data.contextDocs,
-        sessionId: data.sessionId,
-        useLLM: useLLM
+      // Simulate thinking process for LLM
+      if (useLLM && data.toolCalls) {
+        simulateThinking(data.toolCalls)
       }
 
-      setMessages(prev => [...prev, botMessage])
+      // Wait for thinking animation to complete
+      const thinkingDelay = useLLM && data.toolCalls ? data.toolCalls.length * 400 + 200 : 0
       
-      // Update learning stats
-      if (onLearningUpdate) {
-        onLearningUpdate()
-      }
+      setTimeout(() => {
+        const messageId = Date.now() + 1
+        const contentText = useLLM ? (data.message || data.response) : (data.response || data.message)
+        
+        // Handle both LLM and traditional responses
+        const botMessage = {
+          id: messageId,
+          type: 'bot',
+          content: useLLM ? '' : contentText, // Start with empty content for typewriter
+          sqlPreview: data.sql,
+          intent: data.intent,
+          oracleMs: data.oracleMs,
+          rowCount: data.rowCount,
+          timestamp: new Date(),
+          chatLogId: data.chatLogId,
+          // LLM-specific fields
+          toolCalls: data.toolCalls || [],
+          toolResults: data.toolResults || [],
+          provider: data.provider,
+          model: data.model,
+          contextDocs: data.contextDocs,
+          sessionId: data.sessionId,
+          useLLM: useLLM,
+          thinking: thinkingSteps
+        }
+
+        setMessages(prev => [...prev, botMessage])
+        setThinkingSteps([])
+        setIsLoading(false)
+
+        // Apply typewriter effect for LLM responses
+        if (useLLM && contentText) {
+          typewriterEffect(contentText, messageId, () => {
+            // Update learning stats after typewriter completes
+            if (onLearningUpdate) {
+              onLearningUpdate()
+            }
+          })
+        } else {
+          // Update learning stats immediately for traditional responses
+          if (onLearningUpdate) {
+            onLearningUpdate()
+          }
+        }
+      }, thinkingDelay)
       
     } catch (error) {
+      setThinkingSteps([])
+      setIsLoading(false)
       const errorMessage = {
         id: Date.now() + 1,
         type: 'bot',
@@ -103,8 +208,6 @@ const Chat = ({ onLearningUpdate }) => {
         timestamp: new Date()
       }
       setMessages(prev => [...prev, errorMessage])
-    } finally {
-      setIsLoading(false)
     }
   }
 
@@ -285,6 +388,18 @@ const Chat = ({ onLearningUpdate }) => {
 
               {/* Message Content */}
               <div className={`flex-1 ${message.type === 'user' ? 'text-right' : 'text-left'}`}>
+                {/* Thinking Process (only for bot messages with LLM) */}
+                {message.type === 'bot' && message.thinking && message.thinking.length > 0 && (
+                  <div className="mb-2 space-y-1">
+                    {message.thinking.map((step, index) => (
+                      <div key={index} className="flex items-center space-x-2 text-xs text-muted-foreground opacity-70">
+                        <Sparkles className="w-3 h-3" />
+                        <span className="italic">{step}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div className={`rounded-lg p-4 ${
                   message.type === 'user' 
                     ? 'bg-primary text-primary-foreground' 
@@ -292,7 +407,12 @@ const Chat = ({ onLearningUpdate }) => {
                       ? 'bg-destructive/10 text-destructive border border-destructive/20'
                       : 'bg-muted'
                 }`}>
-                  <p className="whitespace-pre-wrap">{message.content}</p>
+                  <div className="whitespace-pre-wrap">
+                    {message.content}
+                    {message.isTyping && (
+                      <span className="inline-block w-1 h-4 ml-1 bg-current animate-pulse">|</span>
+                    )}
+                  </div>
                   
                   {/* Bot message metadata */}
                   {message.type === 'bot' && !message.isError && (
@@ -394,15 +514,26 @@ const Chat = ({ onLearningUpdate }) => {
           <div className="flex justify-start">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center">
-                <Bot className="w-4 h-4" />
+                <Bot className="w-4 h-4 animate-pulse" />
               </div>
-              <div className="bg-muted rounded-lg p-4">
-                <div className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
-                  <span className="text-sm text-muted-foreground ml-2">Thinking...</span>
-                </div>
+              <div className="bg-muted rounded-lg p-4 min-w-[200px]">
+                {thinkingSteps.length > 0 ? (
+                  <div className="space-y-2">
+                    {thinkingSteps.map((step, index) => (
+                      <div key={index} className="flex items-center space-x-2 text-xs text-muted-foreground animate-fade-in">
+                        <Sparkles className="w-3 h-3 text-primary animate-pulse" />
+                        <span className="italic">{step}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    <span className="text-sm text-muted-foreground ml-2">Thinking...</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

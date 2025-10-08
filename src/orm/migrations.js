@@ -262,7 +262,12 @@ function createTablesCacheMigration() {
           { name: 'table_name', type: 'VARCHAR(128)', nullable: false },
           { name: 'table_comment', type: 'TEXT', nullable: true },
           { name: 'row_count', type: 'BIGINT', nullable: true },
-          { name: 'last_seen_at', type: cfg.database.type === 'postgres' ? 'TIMESTAMP' : 'DATETIME', nullable: false }
+          { name: 'last_seen_at', type: cfg.database.type === 'postgres' ? 'TIMESTAMP' : 'DATETIME', nullable: false },
+          // Enhanced fields for operational importance
+          { name: 'priority', type: 'INTEGER', nullable: false, default: 3 },
+          { name: 'operational_importance', type: cfg.database.type === 'postgres' ? 'BOOLEAN' : 'TINYINT(1)', nullable: false, default: false },
+          { name: 'business_context', type: 'TEXT', nullable: true },
+          { name: 'usage_frequency', type: 'INTEGER', nullable: false, default: 0 }
         ]
       };
       
@@ -287,7 +292,12 @@ function createColumnsCacheMigration() {
           { name: 'data_type', type: 'VARCHAR(128)', nullable: false },
           { name: 'nullable', type: cfg.database.type === 'postgres' ? 'BOOLEAN' : 'TINYINT(1)', nullable: false },
           { name: 'column_default', type: 'TEXT', nullable: true },
-          { name: 'column_comment', type: 'TEXT', nullable: true }
+          { name: 'column_comment', type: 'TEXT', nullable: true },
+          // Enhanced fields for better context
+          { name: 'column_importance', type: 'INTEGER', nullable: false, default: 3 },
+          { name: 'business_purpose', type: 'TEXT', nullable: true },
+          { name: 'usage_context', type: 'TEXT', nullable: true },
+          { name: 'data_examples', type: 'TEXT', nullable: true }
         ]
       };
       

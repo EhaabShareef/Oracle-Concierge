@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2 } from 'lucide-react'
+import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2, Brain, Zap, Settings } from 'lucide-react'
 
 const Chat = ({ onLearningUpdate }) => {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [useLLM, setUseLLM] = useState(true) // Default to LLM mode
+  const [showSettings, setShowSettings] = useState(false)
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
@@ -16,12 +18,14 @@ const Chat = ({ onLearningUpdate }) => {
       const welcomeMessage = {
         id: 'welcome-' + Date.now(),
         type: 'bot',
-        content: 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+        content: useLLM 
+          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
+          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
         timestamp: new Date()
       }
       setMessages([welcomeMessage])
     }, 0)
-  }, [])
+  }, [useLLM])
 
   useEffect(() => {
     scrollToBottom()
@@ -48,26 +52,39 @@ const Chat = ({ onLearningUpdate }) => {
     setIsLoading(true)
 
     try {
-      const response = await fetch('/api/ask', {
+      // Choose endpoint and request body based on LLM mode
+      const endpoint = useLLM ? '/api/chat-llm' : '/api/ask'
+      const requestBody = useLLM ? { text: input } : { question: input }
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ question: input }),
+        body: JSON.stringify(requestBody),
       })
 
       const data = await response.json()
       
+      // Handle both LLM and traditional responses
       const botMessage = {
         id: Date.now() + 1,
         type: 'bot',
-        content: data.response || data.message,
+        content: useLLM ? (data.message || data.response) : (data.response || data.message),
         sqlPreview: data.sql,
         intent: data.intent,
         oracleMs: data.oracleMs,
         rowCount: data.rowCount,
         timestamp: new Date(),
-        chatLogId: data.chatLogId
+        chatLogId: data.chatLogId,
+        // LLM-specific fields
+        toolCalls: data.toolCalls || [],
+        toolResults: data.toolResults || [],
+        provider: data.provider,
+        model: data.model,
+        contextDocs: data.contextDocs,
+        sessionId: data.sessionId,
+        useLLM: useLLM
       }
 
       setMessages(prev => [...prev, botMessage])
@@ -128,14 +145,22 @@ const Chat = ({ onLearningUpdate }) => {
       const welcomeMessage = {
         id: 'welcome-' + Date.now(),
         type: 'bot',
-        content: 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+        content: useLLM 
+          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
+          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
         timestamp: new Date()
       }
       setMessages([welcomeMessage])
     }, 0)
   }
 
-  const exampleQueries = [
+  const exampleQueries = useLLM ? [
+    "What tables contain customer information?",
+    "Show me the structure of the guests table",
+    "Find all tables related to reservations and bookings",
+    "How are guests connected to their reservations?",
+    "Generate a SQL query to find active reservations"
+  ] : [
     "What tables contain customer information?",
     "Show me columns in the reservations table",
     "Find tables related to payments",
@@ -145,6 +170,82 @@ const Chat = ({ onLearningUpdate }) => {
 
   return (
     <div className="flex flex-col h-[calc(100vh-140px)]">
+      {/* Header with Settings */}
+      <div className="flex items-center justify-between p-4 border-b border-border">
+        <div className="flex items-center space-x-3">
+          <Database className="w-6 h-6 text-primary" />
+          <div>
+            <h2 className="text-lg font-semibold">Query Concierge</h2>
+            <p className="text-sm text-muted-foreground">
+              {useLLM ? 'AI-Powered Database Assistant' : 'Traditional Database Assistant'}
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-center space-x-2">
+          {/* LLM Toggle */}
+          <div className="flex items-center space-x-2">
+            <Zap className="w-4 h-4 text-muted-foreground" />
+            <label className="text-sm font-medium">Traditional</label>
+            <button
+              onClick={() => setUseLLM(!useLLM)}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                useLLM ? 'bg-primary' : 'bg-muted'
+              }`}
+            >
+              <span
+                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  useLLM ? 'translate-x-6' : 'translate-x-1'
+                }`}
+              />
+            </button>
+            <label className="text-sm font-medium">AI-Powered</label>
+          </div>
+          
+          {/* Settings Button */}
+          <button
+            onClick={() => setShowSettings(!showSettings)}
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
+            title="Settings"
+          >
+            <Settings className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Settings Panel */}
+      {showSettings && (
+        <div className="p-4 border-b border-border bg-muted/30">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2">
+                <Brain className="w-4 h-4" />
+                <span className="text-sm font-medium">Current Mode:</span>
+                <span className={`px-2 py-1 rounded text-xs font-medium ${
+                  useLLM 
+                    ? 'bg-primary/10 text-primary border border-primary/20' 
+                    : 'bg-muted text-muted-foreground border border-border'
+                }`}>
+                  {useLLM ? 'AI-Powered (LLM)' : 'Traditional'}
+                </span>
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {useLLM 
+                  ? 'Uses Ollama + Llama 3.1 for intelligent responses'
+                  : 'Uses traditional intent-based responses'
+                }
+              </div>
+            </div>
+            <button
+              onClick={() => setShowSettings(false)}
+              className="text-xs text-muted-foreground hover:text-foreground"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Chat Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 1 && messages[0].id.startsWith('welcome') && (
@@ -196,6 +297,32 @@ const Chat = ({ onLearningUpdate }) => {
                   {/* Bot message metadata */}
                   {message.type === 'bot' && !message.isError && (
                     <div className="mt-3 space-y-2">
+                      {/* LLM Info */}
+                      {message.useLLM && message.provider && (
+                        <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+                          <Brain className="w-3 h-3" />
+                          <span>Powered by {message.provider}</span>
+                          {message.model && <span>• {message.model}</span>}
+                          {message.contextDocs > 0 && <span>• {message.contextDocs} context docs</span>}
+                        </div>
+                      )}
+
+                      {/* Tool Calls */}
+                      {message.toolCalls && message.toolCalls.length > 0 && (
+                        <div className="bg-card border rounded-lg p-3">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-muted-foreground">Tools Used:</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {message.toolCalls.map((tool, index) => (
+                              <span key={index} className="px-2 py-1 bg-primary/10 text-primary text-xs rounded">
+                                {tool}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       {/* SQL Preview */}
                       {message.sqlPreview && (
                         <div className="bg-card border rounded-lg p-3">
@@ -226,6 +353,11 @@ const Chat = ({ onLearningUpdate }) => {
                         )}
                         {message.rowCount !== undefined && (
                           <span>Rows: {message.rowCount}</span>
+                        )}
+                        {message.useLLM && (
+                          <span className="px-2 py-1 bg-primary/10 text-primary rounded">
+                            AI Response
+                          </span>
                         )}
                       </div>
 
@@ -286,7 +418,7 @@ const Chat = ({ onLearningUpdate }) => {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask a question about your database..."
+            placeholder={useLLM ? "Ask anything about your database in natural language..." : "Ask a question about your database..."}
             className="flex-1 px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring bg-background"
             disabled={isLoading}
           />

@@ -98,7 +98,7 @@ router.post('/chat-llm', async (req, res) => {
     // Log the interaction
     const chatLogId = await logChat({
       userText: text,
-      intent: intent || 'chat_llm',
+      intent: intent || 'run_select',
       ast: sql ? { sql, intent } : null,
       sqlPreview: sql,
       oracleMs,

@@ -1,0 +1,8 @@
+# OXI.XML_DAILYTARGET_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `DAILYTARGET` (XML_DAILYTARGET)
+
+## Synonyms
+- opera (weight 4.789999999999991)

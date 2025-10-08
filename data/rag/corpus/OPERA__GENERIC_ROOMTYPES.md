@@ -1,0 +1,16 @@
+# OPERA.GENERIC_ROOMTYPES
+
+## Columns
+- `ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – Generric RoomType
+- `LABEL` (VARCHAR2) **NOT NULL** – RoomType Label
+- `SHORT_DESCRIPTION` (VARCHAR2) – Short Description
+- `LONG_DESCRIPTION` (VARCHAR2) – Long Description
+- `ORDER_BY` (NUMBER) – Display Order
+- `INACTIVE_DATE` (DATE)
+- `INSERT_DATE` (DATE)
+- `INSERT_USER` (NUMBER)
+- `UPDATE_DATE` (DATE)
+- `UPDATE_USER` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,12 @@
+# V5INFAP_WLS.BEAXACMLRAP_R
+
+## Columns
+- `DOMN` (VARCHAR2)
+- `REALMN` (VARCHAR2)
+- `TYPEN` (VARCHAR2)
+- `CN` (VARCHAR2)
+- `XVER` (VARCHAR2)
+- `XR` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

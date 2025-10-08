@@ -1,0 +1,9 @@
+# OXI.XML_EVENT_REVENUES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `EVENT_REVENUE` (XML_EVENT_REVENUE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

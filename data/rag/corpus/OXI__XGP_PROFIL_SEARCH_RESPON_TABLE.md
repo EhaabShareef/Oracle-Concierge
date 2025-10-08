@@ -1,0 +1,10 @@
+# OXI.XGP_PROFIL_SEARCH_RESPON_TABLE
+
+> XML Element: [ProfileSearchResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PROFIL_SEARCH_RESPON` (XGP_PROFI_SEARC_RESPO_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

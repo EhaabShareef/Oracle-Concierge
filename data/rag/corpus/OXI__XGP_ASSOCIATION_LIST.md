@@ -1,0 +1,11 @@
+# OXI.XGP_ASSOCIATION_LIST
+
+> XML Element: [Association].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `ASSOCIATION` (XGP_ASSOCIATION_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

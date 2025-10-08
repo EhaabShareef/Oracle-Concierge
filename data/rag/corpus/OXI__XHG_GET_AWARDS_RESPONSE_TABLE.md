@@ -1,0 +1,10 @@
+# OXI.XHG_GET_AWARDS_RESPONSE_TABLE
+
+> XML Element: [GetAwardsResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `GET_AWARDS_RESPONSE` (XHG_GET_AWARDS_RESPONSE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_LOCATION_CODES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LOCATION_CODES` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

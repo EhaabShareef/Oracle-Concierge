@@ -1,0 +1,8 @@
+# XDB.X$NM66JK8JKWIG92AO893LDAF5353M
+
+## Columns
+- `NMSPCURI` (VARCHAR2)
+- `ID` (RAW)
+
+## Synonyms
+- opera (weight 4.789999999999991)

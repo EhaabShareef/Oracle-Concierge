@@ -1,0 +1,9 @@
+# OXI.XML_KEYWORDS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `KEYWORD` (XML_KEYWORD)
+
+## Synonyms
+- opera (weight 4.789999999999991)

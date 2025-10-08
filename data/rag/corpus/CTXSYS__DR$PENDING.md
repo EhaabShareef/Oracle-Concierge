@@ -1,0 +1,11 @@
+# CTXSYS.DR$PENDING
+
+## Columns
+- `PND_CID` (NUMBER) **NOT NULL**
+- `PND_PID` (NUMBER) **NOT NULL**
+- `PND_ROWID` (ROWID) **NOT NULL**
+- `PND_TIMESTAMP` (DATE)
+- `PND_LOCK_FAILED` (CHAR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

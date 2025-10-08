@@ -1,0 +1,11 @@
+# OPERA.FS_REQUEST_ATTRIBUTE
+
+## Columns
+- `REQ_ID` (NUMBER) **NOT NULL**
+- `SRC` (VARCHAR2) **NOT NULL**
+- `ROW_NO` (NUMBER) **NOT NULL**
+- `ATR` (VARCHAR2) **NOT NULL**
+- `ATR_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

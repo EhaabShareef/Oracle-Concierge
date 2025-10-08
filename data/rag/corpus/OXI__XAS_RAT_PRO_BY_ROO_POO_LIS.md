@@ -1,0 +1,11 @@
+# OXI.XAS_RAT_PRO_BY_ROO_POO_LIS
+
+> XML Element: [RateProgramByRoomPool].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `RATE_PROGRAM_BY_ROOM_POOL` (XAS_RAT_PRO_BY_ROO_POO_TYP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

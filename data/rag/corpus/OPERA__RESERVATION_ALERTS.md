@@ -1,0 +1,151 @@
+# OPERA.RESERVATION_ALERTS
+
+> This table is used to store Alert messages for the reservation.
+
+## Columns
+- `RESV_ALERT_ID` (NUMBER) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `RESV_NAME_ID` (NUMBER) **NOT NULL**
+- `AREA` (VARCHAR2) **NOT NULL** – Area where alert will be displayed (Reservation, Check In or Check Out)
+- `ALERT_CODE` (VARCHAR2) **NOT NULL** – Alert code
+- `DESCRIPTION` (VARCHAR2) – Dscription of alert
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+- `MEMBERSHIP_CARD_NO` (VARCHAR2) – Membership Card Number
+- `VALUE_RATING` (VARCHAR2) – Value Rating
+- `VIP_STATUS` (VARCHAR2) – VIP Status Code
+- `LANGUAGE` (VARCHAR2) – Language Code
+- `BRAND_STAY_CNT` (NUMBER) – Brand Stay Count
+- `PROPERTY_STAY_CNT` (NUMBER) – Property Stay Count
+- `LAST_STAY_LOCATION` (VARCHAR2) – Last Stay Location
+- `LAST_STAY_DATE` (DATE) – Last Stay Date
+- `COMMENTS` (VARCHAR2) – Comments
+- `PREF_1` (VARCHAR2) – Preference 1
+- `PREF_2` (VARCHAR2) – Preference 2
+- `PREF_3` (VARCHAR2) – Preference 3
+- `QUERY_ID` (NUMBER) – Data extraction query associated with current record.
+- `SCREEN_YN` (VARCHAR2) – Use this alert to display notifications on the screen.
+- `PRINTER_YN` (VARCHAR2) – Use this alert to print notification.
+- `REPORT_NAME` (VARCHAR2) – Name of the report which will be used for printing.
+- `PRINTER_NAME` (VARCHAR2) – Name of the printer where alert will be printed.
+- `PROPERTY_STAY_DATE` (DATE) – Previous Stay Date at this property for repeat guests.
+- `EXTERNAL_ALERT_ID` (VARCHAR2) – Unique ID in External System.
+- `HAS_TAGS_YN` (VARCHAR2) – Indicates if the current alert can contain tags.
+- `MEMBERSHIP_ALERT_YN` (VARCHAR2) – Indicate if the current alert belongs to a membership module.
+- `ALERT_TEXT` (VARCHAR2) – Text of the alert.
+- `ORDER_BY` (NUMBER) – Display sequence to show reservation alerts.
+- `EMAIL_YN` (VARCHAR2) – Use this alert to email a notification.
+- `EMAIL_ADDRESS` (VARCHAR2) – The email address to where the notification will be send.
+- `SMS_YN` (VARCHAR2) – Use this alert to text a notification.
+- `SMS_NUMBER` (VARCHAR2) – The phone number to where the notification will be send.
+- `DEPARTMENT` (VARCHAR2) – The department to be used to retrieve the email address.
+- `VALIDATION_ALERT_YN` (VARCHAR2) – Indicates if this alert will be used to perform a validation.
+- `UDFC01` (VARCHAR2) – User defined character column.
+- `UDFC02` (VARCHAR2) – User defined character column.
+- `UDFC03` (VARCHAR2) – User defined character column.
+- `UDFC04` (VARCHAR2) – User defined character column.
+- `UDFC05` (VARCHAR2) – User defined character column.
+- `UDFC06` (VARCHAR2) – User defined character column.
+- `UDFC07` (VARCHAR2) – User defined character column.
+- `UDFC08` (VARCHAR2) – User defined character column.
+- `UDFC09` (VARCHAR2) – User defined character column.
+- `UDFC10` (VARCHAR2) – User defined character column.
+- `UDFC11` (VARCHAR2) – User defined character column.
+- `UDFC12` (VARCHAR2) – User defined character column.
+- `UDFC13` (VARCHAR2) – User defined character column.
+- `UDFC14` (VARCHAR2) – User defined character column.
+- `UDFC15` (VARCHAR2) – User defined character column.
+- `UDFC16` (VARCHAR2) – User defined character column.
+- `UDFC17` (VARCHAR2) – User defined character column.
+- `UDFC18` (VARCHAR2) – User defined character column.
+- `UDFC19` (VARCHAR2) – User defined character column.
+- `UDFC20` (VARCHAR2) – User defined character column.
+- `UDFC21` (VARCHAR2) – User defined character column.
+- `UDFC22` (VARCHAR2) – User defined character column.
+- `UDFC23` (VARCHAR2) – User defined character column.
+- `UDFC24` (VARCHAR2) – User defined character column.
+- `UDFC26` (VARCHAR2) – User defined character column.
+- `UDFC27` (VARCHAR2) – User defined character column.
+- `UDFC28` (VARCHAR2) – User defined character column.
+- `UDFC29` (VARCHAR2) – User defined character column.
+- `UDFC30` (VARCHAR2) – User defined character column.
+- `UDFC31` (VARCHAR2) – User defined character column.
+- `UDFC32` (VARCHAR2) – User defined character column.
+- `UDFC33` (VARCHAR2) – User defined character column.
+- `UDFC34` (VARCHAR2) – User defined character column.
+- `UDFC35` (VARCHAR2) – User defined character column.
+- `UDFC36` (VARCHAR2) – User defined character column.
+- `UDFC37` (VARCHAR2) – User defined character column.
+- `UDFC38` (VARCHAR2) – User defined character column.
+- `UDFC39` (VARCHAR2) – User defined character column.
+- `UDFC40` (VARCHAR2) – User defined character column.
+- `UDFN01` (NUMBER) – User defined number column.
+- `UDFN02` (NUMBER) – User defined number column.
+- `UDFN03` (NUMBER) – User defined number column.
+- `UDFN04` (NUMBER) – User defined number column.
+- `UDFN05` (NUMBER) – User defined number column.
+- `UDFN06` (NUMBER) – User defined number column.
+- `UDFN07` (NUMBER) – User defined number column.
+- `UDFN08` (NUMBER) – User defined number column.
+- `UDFN09` (NUMBER) – User defined number column.
+- `UDFN10` (NUMBER) – User defined number column.
+- `UDFN11` (NUMBER) – User defined number column.
+- `UDFN12` (NUMBER) – User defined number column.
+- `UDFN13` (NUMBER) – User defined number column.
+- `UDFN14` (NUMBER) – User defined number column.
+- `SKIP_GUEST_OVERVIEW_YN` (VARCHAR2) – Indicates if the guest overview screen should be suppressed.
+- `UDFN19` (NUMBER) – User defined number column.
+- `UDFN20` (NUMBER) – User defined number column.
+- `UDFN21` (NUMBER) – User defined number column.
+- `UDFN22` (NUMBER) – User defined number column.
+- `UDFN23` (NUMBER) – User defined number column.
+- `UDFN24` (NUMBER) – User defined number column.
+- `UDFN25` (NUMBER) – User defined number column.
+- `UDFN26` (NUMBER) – User defined number column.
+- `UDFN27` (NUMBER) – User defined number column.
+- `UDFN28` (NUMBER) – User defined number column.
+- `UDFN29` (NUMBER) – User defined number column.
+- `UDFN30` (NUMBER) – User defined number column.
+- `UDFN31` (NUMBER) – User defined number column.
+- `UDFN32` (NUMBER) – User defined number column.
+- `UDFN33` (NUMBER) – User defined number column.
+- `UDFN34` (NUMBER) – User defined number column.
+- `UDFN35` (NUMBER) – User defined number column.
+- `UDFN36` (NUMBER) – User defined number column.
+- `UDFN37` (NUMBER) – User defined number column.
+- `UDFN38` (NUMBER) – User defined number column.
+- `UDFN39` (NUMBER) – User defined number column.
+- `UDFN40` (NUMBER) – User defined number column.
+- `UDFD01` (DATE) – User defined date column.
+- `UDFD02` (DATE) – User defined date column.
+- `UDFD03` (DATE) – User defined date column.
+- `UDFD04` (DATE) – User defined date column.
+- `UDFD05` (DATE) – User defined date column.
+- `UDFD06` (DATE) – User defined date column.
+- `UDFD07` (DATE) – User defined date column.
+- `UDFD08` (DATE) – User defined date column.
+- `UDFD09` (DATE) – User defined date column.
+- `UDFD10` (DATE) – User defined date column.
+- `UDFD11` (DATE) – User defined date column.
+- `UDFD13` (DATE) – User defined date column.
+- `UDFD14` (DATE) – User defined date column.
+- `UDFD15` (DATE) – User defined date column.
+- `UDFD16` (DATE) – User defined date column.
+- `UDFD17` (DATE) – User defined date column.
+- `UDFD18` (DATE) – User defined date column.
+- `UDFD19` (DATE) – User defined date column.
+- `UDFD20` (DATE) – User defined date column.
+- `WELCOME_OFFER_YN` (VARCHAR2) – Indicates if this alert is related to a Welcome Offer.
+- `UDFN16` (NUMBER) – User defined number column.
+- `UDFN18` (NUMBER) – User defined number column.
+- `VALIDATION_OVERRIDE_PERMISSION` (VARCHAR2) – The user permission required in order to override a validation alert.
+- `UDFC25` (VARCHAR2) – User defined character column.
+- `UDFN15` (NUMBER) – User defined number column.
+- `UDFN17` (NUMBER) – User defined number column.
+- `UDFD12` (DATE) – User defined date column.
+- `WELCOME_OFFER_CODE` (VARCHAR2) – Offer code if this alert is linked to a guest welcome offer.
+
+## Synonyms
+- opera (weight 4.789999999999991)

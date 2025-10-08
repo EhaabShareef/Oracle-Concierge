@@ -1,0 +1,9 @@
+# OXI.XML_AWARD_CAPS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `AWARD_CAP` (XML_AWARD_CAP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

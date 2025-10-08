@@ -1,0 +1,8 @@
+# OXI.XML_DATAMART_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `DATAMART` (XML_DATAMART)
+
+## Synonyms
+- opera (weight 4.789999999999991)

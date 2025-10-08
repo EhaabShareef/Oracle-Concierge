@@ -1,0 +1,19 @@
+# OPERA.STAGE_PROFILE_RATES
+
+## Columns
+- `VALID_YN` (VARCHAR2)
+- `ERROR_DESC` (VARCHAR2)
+- `BEGIN_DATE` (DATE)
+- `END_DATE` (DATE)
+- `RESORT_RATE` (VARCHAR2)
+- `RESORT_NAME_ID` (VARCHAR2) **NOT NULL**
+- `RATE_CODE` (VARCHAR2) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `COMMISSION_CODE` (VARCHAR2) – The commission code for negotiated travel agents and source.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.STAGE_PROFILE_RATES.RESORT **constraint** OPERA.STAGE_PROFILES.RESORT (confidence 0.9)
+- OPERA.STAGE_PROFILE_RATES.RESORT_NAME_ID **constraint** OPERA.STAGE_PROFILES.RESORT_NAME_ID (confidence 0.9)

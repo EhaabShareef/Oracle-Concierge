@@ -1,0 +1,9 @@
+# OXI.XML_CAT_REVENUES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `CAT_REVENUE` (XML_CAT_REVENUE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

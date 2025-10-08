@@ -1,0 +1,9 @@
+# VISION.LASAG_C39_TAG_TABLE
+
+## Columns
+- `NAME` (VARCHAR2)
+- `VALUE` (VARCHAR2)
+- `SESSION_NO` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

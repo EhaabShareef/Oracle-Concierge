@@ -1,0 +1,10 @@
+# OXI.V6_FSETUP
+
+## Columns
+- `DESC_ORG` (VARCHAR2)
+- `FLAG_YN_ORG` (CHAR)
+- `VARIABLE_ORG` (VARCHAR2)
+- `PASSWORD_ORG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

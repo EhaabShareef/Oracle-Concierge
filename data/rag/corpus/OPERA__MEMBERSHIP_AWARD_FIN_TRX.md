@@ -1,0 +1,20 @@
+# OPERA.MEMBERSHIP_AWARD_FIN_TRX
+
+## Columns
+- `AWARD_TYPE` (VARCHAR2) **NOT NULL** – Award Type
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – ASP chain code.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property code.
+- `TRX_CODE` (VARCHAR2) – Transaction code.
+- `INSERT_USER` (NUMBER) – Insert user.
+- `INSERT_DATE` (DATE) – insert date.
+- `UPDATE_USER` (NUMBER) – Update user.
+- `UPDATE_DATE` (DATE) – Update date.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Membership type.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_AWARD_FIN_TRX.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_AWARDS.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_AWARD_FIN_TRX.AWARD_TYPE **constraint** OPERA.MEMBERSHIP_AWARDS.AWARD_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_AWARD_FIN_TRX.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_AWARDS.CHAIN_CODE (confidence 0.9)

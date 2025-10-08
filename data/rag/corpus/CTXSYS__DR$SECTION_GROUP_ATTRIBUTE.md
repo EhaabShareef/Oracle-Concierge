@@ -1,0 +1,9 @@
+# CTXSYS.DR$SECTION_GROUP_ATTRIBUTE
+
+## Columns
+- `SGA_ID` (NUMBER)
+- `SGA_SGAT_ID` (NUMBER)
+- `SGA_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

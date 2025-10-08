@@ -1,0 +1,15 @@
+# OPERA.AMANDA_OFFICE_CODES
+
+## Columns
+- `AMADEUS_OFFICE_CODE` (VARCHAR2) **NOT NULL** – Amadeus Office Code.
+- `PRINTER_ID` (VARCHAR2) **NOT NULL** – Device number.
+- `INSERT_USER` (NUMBER)
+- `INSERT_DATE` (DATE)
+- `UPDATE_USER` (NUMBER)
+- `UPDATE_DATE` (DATE)
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.AMANDA_INFO.AMADEUS_OFFICE_CODE **constraint** OPERA.AMANDA_OFFICE_CODES.AMADEUS_OFFICE_CODE (confidence 0.9)

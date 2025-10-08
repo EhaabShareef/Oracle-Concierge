@@ -1,0 +1,60 @@
+# OPERA.DM_SC_EVENT_INFO
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – Property Code this record belongs to.
+- `BOOK_ID` (NUMBER) **NOT NULL** – Business Block ID.
+- `EVENT_ID` (NUMBER) **NOT NULL** – Event Unique Identifier.
+- `EV_RESORT` (VARCHAR2) **NOT NULL** – Event Property.
+- `MASTER_YN` (VARCHAR2) – Is this a Master Event?
+- `MASTER_EVENT_ID` (NUMBER) – Master Event ID.
+- `EV_NAME` (VARCHAR2) – Event Name.
+- `EV_TYPE` (VARCHAR2) – Event Type.
+- `START_DATE` (DATE) – Event Start Date/Time.
+- `END_DATE` (DATE) – Event End Date/Time.
+- `SETUP_TIME` (NUMBER) – SetUp Time in Minutes.
+- `SETDOWN_TIME` (NUMBER) – SetDown Time in Minutes.
+- `EV_STATUS` (VARCHAR2) – Event Status Code.
+- `EV_STATUS_DESC` (VARCHAR2) – Event Status Description.
+- `ATTENDEES` (NUMBER) – Expected Event Attendees.
+- `SET_ATTENDEES` (NUMBER) – For how many people to set the room for (water, pads, etc...) separate from menu set.
+- `GUARANTEED` (NUMBER) – Guaranteed Number of Attendees.
+- `ACTUAL_ATTENDEES` (NUMBER) – Actual Event Attendees.
+- `FBA_ID` (NUMBER) – Linked F&B Agenda ID.
+- `BLOCKEND` (DATE) – Block End Date.
+- `BLOCKSTART` (DATE) – Block Start Date.
+- `DONT_MOVE_YN` (VARCHAR2) – Don�t allow Room Move.
+- `DOORCARD` (VARCHAR2) – Doorcard Signage.
+- `DOORCARD_YN` (VARCHAR2) – Display Doorcard Y/N.
+- `EVENT_LINK_ID` (NUMBER) – Alternate master event ID for alternate events or Master Event ID for sub events.
+- `EVENT_LINK_TYPE` (VARCHAR2) – ALTERNATE for Alternate events or SUB EVENT for sub events.
+- `FORECAST_REVENUE_ONLY_YN` (VARCHAR2) – Even though resources may be booked, only the forecasted values will drive reporting revenue and production revenues.
+- `PROBLEM_YN` (VARCHAR2) – Noisy Event?
+- `PROGRAM_ID` (NUMBER) – Event Programme ID.
+- `PROGRAM_DESC` (VARCHAR2) – Programme Description.
+- `PKG_ID` (NUMBER) – The Package ID linked to GEM$EVENT_PACKAGE.
+- `PKG_NAME` (VARCHAR2) – Package name if the event is attached to a package.
+- `PKG_EV_ID` (NUMBER) – The package event configuration ID from SC_PKG_EVENT.
+- `PKG_ACT_ATTENDEES` (NUMBER) – Actual number of attendees booked via package.
+- `RATE_CODE` (VARCHAR2) – Event Reservation Rate Code.
+- `RATE_CODE_DESC` (VARCHAR2) – Event Reservation Rate Code Description
+- `ROOM` (VARCHAR2) – Reserved Function Space Code.
+- `ROOM_DESC` (VARCHAR2) – Reserved Function Space Description.
+- `ROOM_SETUP` (VARCHAR2) – Room Setup Code.
+- `ROOM_SETUP_DESC` (VARCHAR2) – Room Setup Description.
+- `TURNTO_STATUS_DESC` (VARCHAR2) – Event Status Description.
+- `WAITLIST_YN` (VARCHAR2) – Event is waitlisted?
+- `WL_IGNORE_YN` (VARCHAR2) – Ignore Waitlist Flag?
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `DM_PROCESSED` (DATE) – Stores the date this record has been processed by DataMart
+- `DM_PROCESSED_YN` (VARCHAR2) – Indicates if the record has been processed by Datamart Processor.
+- `PKG_GUA_ATTENDEES` (NUMBER) – Guaranteed number of attendees booked via package.
+- `PKG_LINK` (NUMBER) – The package configuration ID from SC$PACKAGE.
+- `EXCLUDE_FROM_FORECAST_YN` (VARCHAR2) – Determines if the Event revenues will be included in forecast calculations.
+- `PKG_EXP_ATTENDEES` (NUMBER) – Expected number of attendees booked via package.
+- `TURNTO_STATUS` (VARCHAR2) – Event Status when Room becomes available after waitlist.
+
+## Synonyms
+- opera (weight 4.789999999999991)

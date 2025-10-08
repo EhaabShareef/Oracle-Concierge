@@ -1,0 +1,24 @@
+# OPERA.ENROLLMENT_PAYMENT_METHODS
+
+## Columns
+- `ENROLL_PAYMENT_ID` (NUMBER) **NOT NULL** – Internal Payment Id.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Membership Type.
+- `MEMBERSHIP_LEVEL` (VARCHAR2) **NOT NULL** – Membership Level.
+- `PMT_METHOD` (VARCHAR2) – Payment Method.
+- `MPCODE` (VARCHAR2) – Marketing program code.
+- `DESCRIPTION` (VARCHAR2) – Description.
+- `PMT_AMOUNT` (NUMBER) – Payment Amount.
+- `PMT_DESC` (VARCHAR2) – Payment Description.
+- `SOURCE_CODE` (VARCHAR2) – Source Code.
+- `POINT_FACTOR` (NUMBER) – Point Factor.
+- `ENROLLMENT_FEE` (NUMBER) – Enrollment Fee.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `ALLOW_ENROLL_YN` (VARCHAR2) – Enrollment allowed Y/N.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.ENROLLMENT_PAYMENT_METHODS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_LEVELS.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.ENROLLMENT_PAYMENT_METHODS.MEMBERSHIP_LEVEL **constraint** OPERA.MEMBERSHIP_LEVELS.MEMBERSHIP_LEVEL (confidence 0.9)
+- OPERA.ENROLLMENT_PAYMENT_METHODS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_LEVELS.CHAIN_CODE (confidence 0.9)

@@ -1,0 +1,71 @@
+# OPERA.OCRM_CAMPAIGN_EMAIL_FACT_DTL
+
+## Columns
+- `FACT_DTL_REC_ID` (NUMBER) **NOT NULL** – Record seq ID.
+- `RECORD_LOCATOR` (VARCHAR2) – Key to locate the record from ESP. i.e. Subscriber Key
+- `CAMPAIGN_ID` (NUMBER) – Campaign ID.
+- `OCRM_EVENTTYPE` (VARCHAR2) – Event type for OCRM.
+- `OCRM_BOUNCETYPE` (VARCHAR2) – Bounce type for OCRM.
+- `OCRM_PROFILE_ID` (NUMBER) – Link to profile ID for OCRM.
+- `INTERFACE_ID` (VARCHAR2) – Interface ID used for upload.
+- `RESORT` (VARCHAR2) – The property this record belongs to.
+- `EXTERNAL_RESORT_ID` (VARCHAR2) – External system property code.
+- `EVENTDATE` (DATE) – Event Date
+- `IMPORT_DATE` (DATE) – Date record is imported.
+- `IMPORT_BATCH_ID` (NUMBER) – Import Batch ID.
+- `PROCESS_BATCH_ID` (NUMBER) – Process Batch ID.
+- `ESP_EVENTTYPE` (VARCHAR2) – Event Type.
+- `ESP_EVENTCOUNT` (NUMBER) – Event Count.
+- `ESP_BOUNCECATEGORY` (VARCHAR2) – Bounce Category.
+- `URL` (VARCHAR2) – URL for clicks.
+- `ESP_SCHEDTIME` (DATE) – Scheduled Time.
+- `ESP_JOBSTATUS` (VARCHAR2) – ESP Job Status.
+- `EMAILADDRESS` (VARCHAR2) – Email Address.
+- `EMAILNAME` (VARCHAR2) – Email Name.
+- `FROMNAME` (VARCHAR2) – From Name.
+- `FROMEMAIL` (VARCHAR2) – From Email.
+- `EMAIL_SUBJECT` (VARCHAR2) – Email Subject.
+- `EMAIL_PREVIEWURL` (VARCHAR2) – Preview URL of sent Job.
+- `ESPBATCHID` (VARCHAR2) – ESP Batch ID.
+- `SENDURLID` (VARCHAR2) – Send URL ID.
+- `CAMPAIGN_CODE` (VARCHAR2) – Code for the campaign.
+- `MAIL_LIST_FLG` (VARCHAR2) – Mail List Flag (Y/N)?
+- `THIRD_PARTY_FLG` (VARCHAR2) – Third Party Flag (Y/N)?
+- `AUTOENROLL_MEMBER_FLG` (VARCHAR2) – Auto Enroll Member Flag (Y/N)?
+- `EMAIL_FLG` (VARCHAR2) – Email Flag (Y/N)?
+- `GUEST_PRIV_FLG` (VARCHAR2) – Guest Privacy Flag (Y/N)?
+- `PHONE_FLG` (VARCHAR2) – Phone Flag (Y/N)?
+- `SMS_FLG` (VARCHAR2) – Text Message Flag (Y/N)?
+- `URLID` (VARCHAR2) – URL ID.
+- `UDFC01` (VARCHAR2) – UDF Field.
+- `UDFC02` (VARCHAR2) – UDF Field.
+- `UDFC03` (VARCHAR2) – UDF Field.
+- `UDFC04` (VARCHAR2) – UDF Field.
+- `UDFC05` (VARCHAR2) – UDF Field.
+- `UDFC06` (VARCHAR2) – UDF Field.
+- `UDFC07` (VARCHAR2) – UDF Field.
+- `UDFC08` (VARCHAR2) – UDF Field.
+- `UDFC09` (VARCHAR2) – UDF Field.
+- `UDFC10` (VARCHAR2) – UDF Field.
+- `UDFN01` (VARCHAR2) – UDF Field.
+- `UDFN02` (NUMBER) – UDF Field.
+- `UDFN03` (NUMBER) – UDF Field.
+- `UDFN04` (NUMBER) – UDF Field.
+- `UDFN05` (NUMBER) – UDF Field.
+- `UDFD01` (VARCHAR2) – UDF Field.
+- `UDFD02` (DATE) – UDF Field.
+- `UDFD03` (DATE) – UDF Field.
+- `UDFD04` (DATE) – UDF Field.
+- `UDFD05` (DATE) – UDF Field.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `ESP_REF_NO` (VARCHAR2) – Client ID.
+- `ESP_REF_REC_NO` (VARCHAR2) – Send ID.
+- `URL_ALIAS` (VARCHAR2) – Alias for URL clicks.
+- `SEG_BATCH_ID` (NUMBER) – Internal key for the segment batch.
+- `MARKET_RESEARCH_FLG` (VARCHAR2) – Market Research Flag (Y/N)?
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,21 @@
+# OXI.HX_RC_RT_SPECIALS
+
+## Columns
+- `REC_SEQ_NO` (NUMBER) **NOT NULL**
+- `INTERFACE_ID` (VARCHAR2) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `ROOM_TYPE` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `TRACE_DEPT` (VARCHAR2)
+- `TRACE_DAYS_IN_ADV` (NUMBER)
+- `TRACE_TEXT` (VARCHAR2)
+- `SPECIALS` (VARCHAR2)
+- `DESCRIPTION` (VARCHAR2)
+- `INSERT_DATE` (DATE)
+- `INSERT_USER` (NUMBER)
+- `UPDATE_DATE` (DATE)
+- `UPDATE_USER` (NUMBER)
+- `TRACE_BASED_ON` (VARCHAR2) – identifies the trace days based on whether it is advance from arrival or days after booking.
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,128 @@
+# OPERA.RATE_SET
+
+## Columns
+- `RATE_SET_ID` (NUMBER) **NOT NULL** – Internal rate set ID.
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RATE_CODE` (VARCHAR2) **NOT NULL** – The rate code for which this record applies
+- `SEASON_CODE` (VARCHAR2) – Season code
+- `END_DATE` (DATE) – The day this record ceases to be valid for use by the system.
+- `DAY1` (VARCHAR2) – Day the rate set applies (Sunday)
+- `DAY2` (VARCHAR2) – Day the rate set applies (Monday)
+- `DAY3` (VARCHAR2) – Day the rate set applies (Tuesday)
+- `DAY4` (VARCHAR2) – Day the rate set applies (Wednesday)
+- `DAY5` (VARCHAR2) – Day the rate set applies (Thursday)
+- `DAY6` (VARCHAR2) – Day the rate set applies (Friday)
+- `DAY7` (VARCHAR2) – Day the rate set applies (Saturday)
+- `CURRENCY_CODE` (VARCHAR2) – Not used
+- `AMOUNT_1` (NUMBER) – Amount for 1 adult
+- `AMOUNT_2` (NUMBER) – Amount for 2 adults
+- `AMOUNT_3` (NUMBER) – Amount for 3 adults
+- `AMOUNT_4` (NUMBER) – Amount for 4 adults
+- `AMOUNT_5` (NUMBER) – Amount for 5 adults
+- `ADULT_CHARGE` (NUMBER) – Amount charge for extra adult
+- `CHILDREN_CHARGE` (NUMBER) – Amount per extra child
+- `PACKAGE_RATE_STAY_OVER` (NUMBER) – Not used
+- `DEPOSIT_REQUIERED_YN` (VARCHAR2) – Deposit required Y/N
+- `MARKET_CODE` (VARCHAR2) – Market code
+- `SOURCE_CODE` (VARCHAR2) – Default Source code
+- `MINIMUM_CLOSING_PROBABILITY` (NUMBER) – Not used
+- `RATES_ACTIVE_YN` (VARCHAR2) – Indicates if the rate amounts are activated.
+- `GLOBAL_RATE_UPDATE_YN` (VARCHAR2) – Indicates if Rate set created by Global Rate Update
+- `CALCULATION_FLAG` (VARCHAR2) – Indicates Global rate update was (P)ercent or (F)lat
+- `FLAT_INCREASE` (NUMBER) – Flat Increase Amount
+- `PERCENT_INCREASE` (NUMBER) – Not used
+- `ROUND_TO_NEAREST` (NUMBER) – Type of rounding after rate_update
+- `ADD_AFTER_ROUNDING` (NUMBER) – Amount to be added after rounding
+- `INSERT_USER` (NUMBER) – The user that created the record
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `INSERT_DATE` (DATE) – The date the record was created
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `POINTS_REQUIRED` (NUMBER)
+- `CHILD_CHARGE_1` (NUMBER)
+- `CHILD_CHARGE_2` (NUMBER)
+- `CHILD_CHARGE_3` (NUMBER)
+- `CHILD_OWN_CHARGE_1` (NUMBER)
+- `CHILD_OWN_CHARGE_2` (NUMBER)
+- `CHILD_OWN_CHARGE_3` (NUMBER)
+- `CHILD_OWN_CHARGE_4` (NUMBER)
+- `TIER_ID` (NUMBER) – Tier ID for the Rate Detail.
+- `RATE_RULE` (VARCHAR2)
+- `LOS1_AMT` (NUMBER) – LOS1 amount for prevailing rate code.
+- `LOS2_AMT` (NUMBER) – LOS2 amount for prevailing rate code.
+- `LOS3_AMT` (NUMBER) – LOS3 amount for prevailing rate code.
+- `LOS4_AMT` (NUMBER) – LOS4 amount for prevailing rate code.
+- `LOS5_AMT` (NUMBER) – LOS5 amount for prevailing rate code.
+- `LOS6_AMT` (NUMBER) – LOS6 amount for prevailing rate code.
+- `LOS7_AMT` (NUMBER) – LOS7 amount for prevailing rate code.
+- `LOS8_AMT` (NUMBER) – LOS8 amount for prevailing rate code.
+- `LOS9_AMT` (NUMBER) – LOS9 amount for prevailing rate code.
+- `LOS10_AMT` (NUMBER) – LOS10 amount for prevailing rate code.
+- `LOS11_AMT` (NUMBER) – LOS11 amount for prevailing rate code.
+- `LOS12_AMT` (NUMBER) – LOS12 amount for prevailing rate code.
+- `LOS13_AMT` (NUMBER) – LOS13 amount for prevailing rate code.
+- `LOS14_AMT` (NUMBER) – LOS14 amount for prevailing rate code.
+- `NUM_CHILDREN_STAY_FREE` (NUMBER) – Number of children that will stay free.
+- `MIN_CHILDREN_FOR_FREE_STAY` (NUMBER) – Represents every x number of children to get free "num_children_stay_free"
+- `ADULTS_THRESHOLD` (NUMBER) – Threshold for number of adults on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `CHILDREN_THRESHOLD` (NUMBER) – Threshold for number of children on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `OCCUPANTS_THRESHOLD` (NUMBER) – Threshold for number of occupants on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `OCCUPANTS_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for occupants when the number of occupants, on the reservation, exceed the occupant threshold.
+- `CHILDREN_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for children when the number of children, on the reservation, exceed the children threshold.
+- `ADULTS_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for adults when the number of adults, on the reservation, exceed the adult threshold.
+- `ADV_BASE_FLT_PCT` (VARCHAR2) – Calculate as Flat [FLT] or Percentage [PCT] amount of the advanced dynamic base rate code.
+- `ADV_BASE_AMOUNT` (NUMBER) – Indicates either Flat amount or Percentage increase or decrease from the advanced dynamic base rate.
+- `CHILD_EXC_THRESHOLD_1` (VARCHAR2) – Indicates whether the child 1 count will be excluded while calculating the total occupants threshold excess amount.
+- `PACKAGE_ADULT_STAY_OVER` (NUMBER) – Not used
+- `ROOM_COST` (NUMBER) – Not used
+- `AMOUNT_1_TYPE` (VARCHAR2) – Indicate the amount type for the 1 Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `DIFF_PERCENTAGE_1_YN` (VARCHAR2) – Indicate if percentage value for 1 Adult differential should be used.
+- `DIFF_PERCENTAGE_2_YN` (VARCHAR2) – Indicate if percentage value for 2 Adult differential should be used.
+- `DIFF_PERCENTAGE_3_YN` (VARCHAR2) – Indicate if percentage value for 3 Adult differential should be used.
+- `DIFF_PERCENTAGE_4_YN` (VARCHAR2) – Indicate if percentage value for 4 Adult differential should be used.
+- `DIFF_PERCENTAGE_5_YN` (VARCHAR2) – Indicate if percentage value for 5 Adult differential should be used.
+- `DIFF_PERCENTAGE_EXTRA_ADULT_YN` (VARCHAR2) – Indicate if percentage value for Extra Adult differential should be used.
+- `DIFF_AMOUNT_1` (NUMBER) – Contains a flat/percentage value for 1 Adult differential.
+- `DIFF_AMOUNT_2` (NUMBER) – Contains a flat/percentage value for 2 Adult differential.
+- `DIFF_AMOUNT_3` (NUMBER) – Contains a flat/percentage value for 3 Adult differential.
+- `DIFF_AMOUNT_4` (NUMBER) – Contains a flat/percentage value for 4 Adult differential.
+- `DIFF_AMOUNT_5` (NUMBER) – Contains a flat/percentage value for 5 Adult differential.
+- `DIFF_AMOUNT_EXTRA_ADULT` (NUMBER) – Contains a flat/percentage value for Extra Adult differential.
+- `AMOUNT_2_TYPE` (VARCHAR2) – Indicate the amount type for the 2 Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `AMOUNT_3_TYPE` (VARCHAR2) – Indicate the amount type for the 3 Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `AMOUNT_4_TYPE` (VARCHAR2) – Indicate the amount type for the 4 Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `AMOUNT_5_TYPE` (VARCHAR2) – Indicate the amount type for the 5 Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `CAT_PKG_PRICE_CODE` (VARCHAR2) – Stores the catering package price code for the package linked to the rate code in rate header.
+- `BAR_AMOUNT` (NUMBER) – Stores the Percentage or Amount difference between BAR Rate code and this Rate Code.
+- `BAR_FLT_PCT` (VARCHAR2) – Identifies if the amount column represents a Flat [FLT] or Percentage [PCT] value.
+- `BAR_ROUNDING` (VARCHAR2) – Identifies the rounding formula for the BBAR Rate calculation.
+- `MINIMUM_AMOUNT_1` (NUMBER) – Minimum rate amount value for 1 adult.
+- `MINIMUM_AMOUNT_2` (NUMBER) – Minimum rate amount value for 2 adults.
+- `MAXIMUM_AMOUNT_1` (NUMBER) – Maximum rate amount value for 1 adult.
+- `MAXIMUM_AMOUNT_2` (NUMBER) – Maximum rate amount value for 2 adults.
+- `ADV_DAILY_BASE_RATE_CODE` (VARCHAR2) – Identifies the Advanced Daily Base Rate Code from which this rate detail was copied.
+- `CHILD_EXC_THRESHOLD_3` (VARCHAR2) – Indicates whether the child 3 count will be excluded while calculating the total occupants threshold excess amount.
+- `BAR_YN` (VARCHAR2) – Indicates that the current rate set should be based on the BAR rate code.
+- `BEGIN_DATE` (DATE) – The day this record becomes valid for use by the system.
+- `PACKAGE_CHILDREN_STAY_OVER` (NUMBER) – Not used
+- `LINK_RATE_SET_ID` (NUMBER) – Rate set id of the base rates rate set.
+- `CHILD_EXC_THRESHOLD_2` (VARCHAR2) – Indicates whether the child 2 count will be excluded while calculating the total occupants threshold excess amount.
+- `EXTRA_ADULT_TYPE` (VARCHAR2) – Indicate the amount type for the Extra Adult. A [FLAT] or [DIFFERENTIAL] amount.
+- `EXTERNAL_RATE_SET_ID` (NUMBER) – This field is required by OXI to store the external system rate_set_id, to be used for locating the record in rate_set table during an update.
+- `ADV_BASE_COMPARE_YN` (VARCHAR2) – Identifies if during an Availability check the calculated based amount should be compared to the rate detail of BAR rate code.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.RATE_SET.RESORT **constraint** OPERA.RESORT$_MARKETS.RESORT (confidence 0.9)
+- OPERA.RATE_SET.MARKET_CODE **constraint** OPERA.RESORT$_MARKETS.MARKET_CODE (confidence 0.9)
+- OPERA.RATE_SET.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_SET.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_SET.RESORT **constraint** OPERA.RESORT_ORIGINS_OF_BOOKING.RESORT (confidence 0.9)
+- OPERA.RATE_SET.SOURCE_CODE **constraint** OPERA.RESORT_ORIGINS_OF_BOOKING.SOURCE_CODE (confidence 0.9)
+- OPERA.RATE_SET.RESORT **constraint** OPERA.RATE_SEASON.RESORT (confidence 0.9)
+- OPERA.RATE_SET.SEASON_CODE **constraint** OPERA.RATE_SEASON.SEASON_CODE (confidence 0.9)
+- OPERA.RATE_SET_ROOM_CATEGORIES.RATE_SET_ID **constraint** OPERA.RATE_SET.RATE_SET_ID (confidence 0.9)
+- OPERA.YM_RATE_SET_ADJUSTMENTS.RATE_SET_ID **constraint** OPERA.RATE_SET.RATE_SET_ID (confidence 0.9)
+- OPERA.RATE_SET_PRODUCTS.RATE_SET_ID **constraint** OPERA.RATE_SET.RATE_SET_ID (confidence 0.9)

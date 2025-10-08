@@ -1,0 +1,8 @@
+# OXI.XML_HURDLEC_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `HURDLEC` (XML_HURDLE_COLLECTION)
+
+## Synonyms
+- opera (weight 4.789999999999991)

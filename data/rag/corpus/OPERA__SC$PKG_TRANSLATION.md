@@ -1,0 +1,14 @@
+# OPERA.SC$PKG_TRANSLATION
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `PKG_ID` (NUMBER) **NOT NULL**
+- `LANGUAGE` (VARCHAR2) **NOT NULL**
+- `FIELD` (VARCHAR2) **NOT NULL**
+- `TEXT` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.SC$PKG_TRANSLATION.PKG_ID **constraint** OPERA.SC$PACKAGE.PKG_ID (confidence 0.9)

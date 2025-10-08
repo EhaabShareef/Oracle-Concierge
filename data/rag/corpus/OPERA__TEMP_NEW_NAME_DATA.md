@@ -1,0 +1,148 @@
+# OPERA.TEMP_NEW_NAME_DATA
+
+## Columns
+- `NAME_ID` (NUMBER) **NOT NULL** – The primary key for this table.
+- `ACCOUNTSOURCE` (VARCHAR2) – Used in S&C Module.
+- `ACCOUNT_TYPE` (VARCHAR2) – Account Type of this Profile.
+- `ACTIONCODE` (VARCHAR2) – Mailing action Codes.
+- `ACTIVE_YN` (VARCHAR2) – Profile is active or not.
+- `COMMISSION_CODE` (VARCHAR2) – Commission Code for the Commission Percentage.
+- `COMPETITION_CODE` (VARCHAR2) – Competition code.
+- `DEPARTMENT` (VARCHAR2) – Used in S&C Module.
+- `ENVELOPE_GREETING` (VARCHAR2) – Field which stores the envelop greeting used in S&C
+- `FIRST` (VARCHAR2) – The first name of an individual name.
+- `HISTORY_YN` (VARCHAR2) – Keep guest in history Y/N.
+- `HOLD_CODE` (VARCHAR2) – Hold code for the Commission handling purposes.
+- `INFLUENCE` (VARCHAR2) – Used in S&C Module.
+- `KEYWORD` (VARCHAR2) – Used in S&C Module.
+- `LANGUAGE` (VARCHAR2) – Primary language used for the profile.
+- `LAST` (VARCHAR2) – The last name of the individual Profile and Search name ofr the other Types of Profiles (Group, Travel Agent & Source) are stored in this column.
+- `LETTER_GREETING` (VARCHAR2) – Used in S&C Module.
+- `MAIL_LIST` (VARCHAR2) – This indicates whether the mailing list must be sent to the guest.
+- `MARKETS` (VARCHAR2) – Used in S&C Module.
+- `MIDDLE` (VARCHAR2) – The middle name of this individual.
+- `NAME2` (VARCHAR2) – Not Used.
+- `NAME3` (VARCHAR2) – Not used.
+- `NAME_TYPE` (VARCHAR2) – The type of Profile.
+- `PRIORITY` (VARCHAR2) – Priority of the account.
+- `PRODUCT_INTEREST` (VARCHAR2) – Used in S&C Module.
+- `ROOMS_POTENTIAL` (VARCHAR2) – Potential no of rooms per year for a account.
+- `SCOPE` (VARCHAR2) – Scope of the account.
+- `SCOPE_CITY` (VARCHAR2) – Scope City.
+- `SREP_CODE` (VARCHAR2) – Used in QMS Module.
+- `SUMM_REF_CC` (VARCHAR2) – Summary Reference Currency for the Folio Generation.
+- `TERRITORY` (VARCHAR2) – Territory of an account.
+- `TRACECODE` (VARCHAR2) – Code to Trace a record for all Triggered actions.
+- `UDFC01` (VARCHAR2) – User defined character field.
+- `UDFC02` (VARCHAR2) – User defined character field.
+- `UDFC03` (VARCHAR2) – User defined character field.
+- `UDFC04` (VARCHAR2) – User defined character field.
+- `UDFC05` (VARCHAR2) – User defined character field.
+- `UDFC06` (VARCHAR2) – User defined character field.
+- `UDFC07` (VARCHAR2) – User defined character field.
+- `UDFC08` (VARCHAR2) – User defined character field.
+- `UDFC09` (VARCHAR2) – User defined character field.
+- `UDFC10` (VARCHAR2) – User defined character field.
+- `UDFC11` (VARCHAR2) – User defined character field.
+- `UDFC12` (VARCHAR2) – User defined character field.
+- `UDFC13` (VARCHAR2) – User defined character field.
+- `UDFC14` (VARCHAR2) – User defined character field.
+- `UDFC15` (VARCHAR2) – User defined character field.
+- `UDFC16` (VARCHAR2) – User defined character field.
+- `UDFC17` (VARCHAR2) – User defined character field.
+- `UDFC18` (VARCHAR2) – User defined character field.
+- `UDFC19` (VARCHAR2) – User defined character field.
+- `UDFC20` (VARCHAR2) – User defined character field.
+- `UDFC21` (VARCHAR2) – User defined character field.
+- `UDFC22` (VARCHAR2) – User defined character field.
+- `UDFC23` (VARCHAR2) – User defined character field.
+- `UDFC24` (VARCHAR2) – User defined character field.
+- `UDFC25` (VARCHAR2) – User defined character field.
+- `BIRTH_DATE` (DATE) – Date of Birth of the Individual Profiles.
+- `BL_MSG` (VARCHAR2) – Any Message for the Restricted profile.
+- `UDFC29` (VARCHAR2) – User defined character field.
+- `UDFC31` (VARCHAR2) – User defined character field.
+- `UDFC32` (VARCHAR2) – User defined character field.
+- `UDFC33` (VARCHAR2) – User defined character field.
+- `UDFC34` (VARCHAR2) – User defined character field.
+- `UDFC35` (VARCHAR2) – User defined character field.
+- `UDFC36` (VARCHAR2) – User defined character field.
+- `UDFC37` (VARCHAR2) – User defined character field.
+- `UDFC38` (VARCHAR2) – User defined character field.
+- `UDFC39` (VARCHAR2) – User defined character field.
+- `UDFC40` (VARCHAR2) – User defined character field.
+- `UDFD01` (DATE) – User defined date field.
+- `UDFD02` (DATE) – User defined date field.
+- `UDFD03` (DATE) – User defined date field.
+- `UDFD04` (DATE) – User defined date field.
+- `UDFD05` (DATE) – User defined date field.
+- `UDFD06` (DATE) – User defined date field.
+- `UDFD07` (DATE) – User defined date field.
+- `UDFD08` (DATE) – User defined date field.
+- `UDFD09` (DATE) – User defined date field.
+- `UDFD10` (DATE) – User defined date field.
+- `UDFD11` (DATE) – User defined date field.
+- `UDFD12` (DATE) – User defined date field.
+- `UDFD13` (DATE) – User defined date field.
+- `UDFD14` (DATE) – User defined date field.
+- `UDFD15` (DATE) – User defined date field.
+- `UDFD16` (DATE) – User defined date field.
+- `UDFD17` (DATE) – User defined date field.
+- `UDFD18` (DATE) – User defined date field.
+- `UDFD19` (DATE) – User defined date field.
+- `UDFD20` (DATE) – User defined date field.
+- `UDFN01` (NUMBER) – User defined number field.
+- `UDFN02` (NUMBER) – User defined number field.
+- `UDFN04` (NUMBER) – User defined number field.
+- `UDFN05` (NUMBER) – User defined number field.
+- `UDFN06` (NUMBER) – User defined number field.
+- `UDFN07` (NUMBER) – User defined number field.
+- `UDFN08` (NUMBER) – User defined number field.
+- `UDFN09` (NUMBER) – User defined number field.
+- `UDFN10` (NUMBER) – User defined number field.
+- `UDFN11` (NUMBER) – User defined number field.
+- `UDFN12` (NUMBER) – User defined number field.
+- `UDFN13` (NUMBER) – User defined number field.
+- `UDFN14` (NUMBER) – User defined number field.
+- `UDFN15` (NUMBER) – User defined number field.
+- `UDFN16` (NUMBER) – User defined number field.
+- `UDFN17` (NUMBER) – User defined number field.
+- `UDFN18` (NUMBER) – User defined number field.
+- `UDFN19` (NUMBER) – User defined number field.
+- `UDFN20` (NUMBER) – User defined number field.
+- `UDFN21` (NUMBER) – User defined number field.
+- `UDFN22` (NUMBER) – User defined number field.
+- `UDFN23` (NUMBER) – User defined number field.
+- `UDFN24` (NUMBER) – User defined number field.
+- `UDFN25` (NUMBER) – User defined number field.
+- `UDFN26` (NUMBER) – User defined number field.
+- `UDFN27` (NUMBER) – User defined number field.
+- `UDFN28` (NUMBER) – User defined number field.
+- `UDFC27` (VARCHAR2) – User defined character field.
+- `UDFC28` (VARCHAR2) – User defined character field.
+- `UDFN32` (NUMBER) – User defined number field.
+- `UDFN33` (NUMBER) – User defined number field.
+- `UDFN34` (NUMBER) – User defined number field.
+- `UDFN36` (NUMBER) – User defined number field.
+- `UDFN37` (NUMBER) – User defined number field.
+- `UDFN38` (NUMBER) – User defined number field.
+- `UDFN39` (NUMBER) – User defined number field.
+- `UDFN40` (NUMBER) – User defined number field.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `COMPANY` (VARCHAR2) – Stores the name of Company Profiles.
+- `UDFN30` (NUMBER) – User defined number field.
+- `UDFN31` (NUMBER) – User defined number field.
+- `AR_NO` (VARCHAR2) – Central Account Receivable No. of this profile.
+- `INDUSTRY_CODE` (VARCHAR2) – The Industry this profile belongs to. Used only for the Non-Individual Profiles.
+- `UDFC26` (VARCHAR2) – User defined character field.
+- `UDFC30` (VARCHAR2) – User defined character field.
+- `UDFN03` (NUMBER) – User defined number field.
+- `UDFN29` (NUMBER) – User defined number field.
+- `UDFN35` (NUMBER) – User defined number field.
+- `CASH_BL_IND` (VARCHAR2) – Normal, Restricted and Cash Only informations are stored in this column.
+
+## Synonyms
+- opera (weight 4.789999999999991)

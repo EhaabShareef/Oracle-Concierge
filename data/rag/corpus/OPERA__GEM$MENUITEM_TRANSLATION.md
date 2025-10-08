@@ -1,0 +1,15 @@
+# OPERA.GEM$MENUITEM_TRANSLATION
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `MIT_ID` (NUMBER) **NOT NULL** – Menu Item ID
+- `LANGUAGE` (VARCHAR2) **NOT NULL** – Language Code
+- `FIELD` (VARCHAR2) **NOT NULL** – Translatable Fields: DESCRIPTIONNAME1NAME2NAME3ORIGIN_1ORIGIN_2ORIGIN_3PORTIONfrom GEM$MENUITEM
+- `TEXT` (VARCHAR2) – Translation
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GEM$MENUITEM_TRANSLATION.RESORT **constraint** OPERA.GEM$MENUITEM.RESORT (confidence 0.9)
+- OPERA.GEM$MENUITEM_TRANSLATION.MIT_ID **constraint** OPERA.GEM$MENUITEM.MIT_ID (confidence 0.9)

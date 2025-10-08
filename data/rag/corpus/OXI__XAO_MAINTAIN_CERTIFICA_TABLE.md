@@ -1,0 +1,10 @@
+# OXI.XAO_MAINTAIN_CERTIFICA_TABLE
+
+> XML Element: [MaintainCertificates].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `MAINTAIN_CERTIFICA` (XAO_MAINTAIN_CERTIFICATES_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

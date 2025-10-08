@@ -1,0 +1,18 @@
+# V5INFAP_WLS.BEARM
+
+## Columns
+- `DOMN` (VARCHAR2) **NOT NULL**
+- `REALMN` (VARCHAR2) **NOT NULL**
+- `CN` (VARCHAR2) **NOT NULL**
+- `CTS` (TIMESTAMP(6))
+- `AN` (VARCHAR2)
+- `MN` (VARCHAR2)
+- `PN` (VARCHAR2)
+- `RN` (VARCHAR2)
+- `WCN` (VARCHAR2)
+- `WCI` (VARCHAR2)
+- `MTS` (TIMESTAMP(6))
+- `PM_CN` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

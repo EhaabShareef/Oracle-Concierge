@@ -1,0 +1,9 @@
+# OXI.XML_RTSTATS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RTSTAT` (XML_RTSTAT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

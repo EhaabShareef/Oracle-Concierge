@@ -1,0 +1,10 @@
+# OPERA.TEMP_STAY_DATES
+
+## Columns
+- `STAY_DATE` (DATE) **NOT NULL**
+- `DAY_TYPE` (VARCHAR2)
+- `MULTIPLIER` (NUMBER)
+- `ADDER` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

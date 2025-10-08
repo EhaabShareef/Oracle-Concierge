@@ -1,0 +1,10 @@
+# OXI.XGP_MANAGE_EMAIL_SUBSCR_TABLE
+
+> XML Element: [ManageEmailSubscription].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `MANAGE_EMAIL_SUBSCR` (XGP_MANAG_EMAIL_SUBSC_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

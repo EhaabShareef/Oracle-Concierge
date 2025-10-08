@@ -1,0 +1,9 @@
+# OXI.XML_ROOM_REPAIRS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ROOM_REPAIR` (XML_ROOM_REPAIR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

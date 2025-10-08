@@ -1,0 +1,8 @@
+# DBSNMP.MGMT_DB_SIZE_GTT
+
+## Columns
+- `TABLESPACE_NAME` (VARCHAR2) **NOT NULL**
+- `SZ` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,11 @@
+# V5INFAP_WLS.BEASAMLRP_AU
+
+## Columns
+- `DOMN` (VARCHAR2)
+- `REALMN` (VARCHAR2)
+- `REGN` (VARCHAR2)
+- `CN` (VARCHAR2)
+- `SAU` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

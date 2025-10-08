@@ -1,0 +1,9 @@
+# OXI.XML_STAY_REVENUES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `STAY_REVENUE` (XML_STAY_REVENUE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

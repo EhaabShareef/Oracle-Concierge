@@ -1,0 +1,9 @@
+# OXI.XML_RESORT_LIST
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RESORT_LIST` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

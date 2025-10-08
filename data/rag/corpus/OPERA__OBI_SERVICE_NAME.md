@@ -1,0 +1,9 @@
+# OPERA.OBI_SERVICE_NAME
+
+## Columns
+- `INST_ID` (NUMBER) **NOT NULL**
+- `INSTANCE_NAME` (VARCHAR2)
+- `SERVICE_NAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

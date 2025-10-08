@@ -1,0 +1,9 @@
+# XDB.JSON$USER_CREDENTIALS
+
+## Columns
+- `ID` (RAW) **NOT NULL**
+- `CREDENTIAL_TYPE` (VARCHAR2) **NOT NULL**
+- `CREDENTIAL` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

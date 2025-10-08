@@ -1,0 +1,10 @@
+# OXI.V6_RFACTOR
+
+## Columns
+- `DAYTYPE_ORG` (VARCHAR2)
+- `MULTIPLIER_ORG` (NUMBER)
+- `ADDER_ORG` (NUMBER)
+- `NOTES_ORG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

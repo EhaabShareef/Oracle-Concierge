@@ -1,0 +1,10 @@
+# CTXSYS.DR$INDEX_OBJECT
+
+## Columns
+- `IXO_IDX_ID` (NUMBER) **NOT NULL**
+- `IXO_CLA_ID` (NUMBER) **NOT NULL**
+- `IXO_OBJ_ID` (NUMBER)
+- `IXO_ACNT` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

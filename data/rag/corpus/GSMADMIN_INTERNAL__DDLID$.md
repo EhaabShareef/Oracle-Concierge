@@ -1,0 +1,9 @@
+# GSMADMIN_INTERNAL.DDLID$
+
+## Columns
+- `DDLID` (NUMBER) **NOT NULL**
+- `MINOBJ_NUM` (NUMBER)
+- `MAXOBJ_NUM` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

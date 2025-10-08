@@ -1,0 +1,8 @@
+# OXI.XML_CALENDAR_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `CALENDAR` (XML_CALENDAR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

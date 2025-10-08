@@ -1,0 +1,11 @@
+# OXI.XHG_PARTNER_RESPONSES
+
+> XML Element: [PartnerResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PARTNER_RESPONSE` (XHG_PARTNER_RESPONSE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

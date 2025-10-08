@@ -1,0 +1,261 @@
+# OPERA.REP_MANAGER
+
+## Columns
+- `BUSINESS_DATE` (DATE) **NOT NULL** – System date
+- `ROOM_CLASS` (VARCHAR2) **NOT NULL** – Room Class
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `OCC_ROOM` (NUMBER) – Number of rooms In-House with a Front Office status of OCC
+- `COMP_ROOM` (NUMBER) – Number of rooms that have a rate code marked as comp
+- `HOUSE_USE_ROOM` (NUMBER) – Number of Rooms In-House that have a rate code marked as House Use
+- `AVAIL_ROOM` (NUMBER) – Total rooms in hotel, minus rooms occupied
+- `OOO_ROOMS` (NUMBER) – Number of Rooms marked as Out of Order for today
+- `OS_ROOMS` (NUMBER) – Number of Rooms marked as Out of Service for today
+- `PER_OCCUPANCY` (NUMBER) – Rooms Occupied, divided by Total Rooms in Hotel, multiplied by 100
+- `PER_OCC_WO_COMP_HOUSE_OO` (NUMBER) – Rooms Occupied minus Comp, House and Out of Order, divided by Total Rooms in Hotel, multiplied by 100
+- `ARRIVAL_ROOM` (NUMBER) – Number of Rooms with an arrival date today
+- `ARRIVAL_PRS` (NUMBER) – Number of adults and children arriving today
+- `DEPARTURE_ROOM` (NUMBER) – Number of rooms with a departure date equal to today
+- `DEPARTURE_PRS` (NUMBER) – Number of persons with a departure date equal to today
+- `EXT_STAY_ROOM` (NUMBER) – Number of rooms  where an original departure date equal to today
+- `EXT_STAY_PRS` (NUMBER) – Number of persons where an original departure date equal to today
+- `EARLY_DEP_ROOM` (NUMBER) – Number of  checked out rooms with an original departure date greater than today
+- `EARLY_DEP_PRS` (NUMBER) – Number of persons for checked out rooms with an original departure date greater than today
+- `WALKIN_ROOM` (NUMBER) – Number of Rooms where the Walk-In button was used to make the reservation.
+- `WALKIN_PRS` (NUMBER) – Number of Adults and Children where the Walk-In button was used to make the reservation.
+- `NOSHOW_ROOM` (NUMBER) – Number of Rooms with a Reservation Status of No Show
+- `NOSHOW_PRS` (NUMBER) – Number of Adults and Children with a Reservation Status of No Show
+- `CANCEL_RESERVATION` (NUMBER) – Number of cancelled reservations with an arrival date today.
+- `CANCEL_ROOMS` (NUMBER) – Number of cancelled rooms with an arrival date today.
+- `LATE_CANCEL_RESERVATION` (NUMBER) – Number of Reservations that were cancelled today, with an arrival date equal to today.
+- `LATE_CANCEL_ROOMS` (NUMBER) – Number of rooms that were cancelled today, with an arrival date equal to today.
+- `RESERVATION` (NUMBER) – Number of Reservations that were created today for any date.
+- `TURNAWAY` (NUMBER) – Number of Turnaways recorded today for any date.
+- `TOMORROW_ARRIVAL_ROOM` (NUMBER) – Number of Rooms with an Arrival Date equal to tomorrow
+- `TOMORROW_ARRIVAL_PRS` (NUMBER) – Number of Adults and Children with an Arrival Date equal to tomorrow
+- `TOMORROW_DEPARTURE_ROOM` (NUMBER) – Number of Rooms with a Departure Date equal to tomorrow
+- `TOMORROW_DEPARTURE_PRS` (NUMBER) – Number of Adults and Children with a Departure Date equal to tomorrow
+- `FOOD_BEV_REVENUE` (NUMBER) – Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage .
+- `OCC_WEEK` (NUMBER) – Total number of rooms reserved starting tomorrow for 7 days.
+- `OCC_MONTH` (NUMBER) – Total number of rooms reserved starting tomorrow for 1 calendar month.
+- `OCC_YEAR` (NUMBER) – Total number of rooms reserved starting tomorrow for 1 calendar year.
+- `ROOM_REVENUE` (NUMBER) – Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging .
+- `CLEAN_ROOM` (NUMBER) – Number of clean rooms
+- `INSPECTED_ROOM` (NUMBER) – Number of Rooms that have a Housekeeping Status of IP
+- `PAYMENT` (NUMBER) – Total amount of postings today that have a Transaction Code linked to a Group of Payment
+- `GROUP_REVENUE` (NUMBER) – Total amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached
+- `GROUP_ROOM` (NUMBER) – Number of Rooms that have a block code attached to the reservation.
+- `VIP_GUEST` (NUMBER) – Number of Adults and Children for Rooms In-House with a VIP code attached to the profile.
+- `NO_OF_GROUP` (NUMBER) – Number of Blocks where todays date falls between the start date and end date
+- `GROUP_PRS` (NUMBER) – Number of Adults and Children for Rooms In-House with a Block code attached to the reservation
+- `ADULTS_IN_HOUSE` (NUMBER) – Number of Adults in House
+- `CHILDREN_IN_HOUSE` (NUMBER) – Number of children in-house
+- `OTHER_REVENUE` (NUMBER) – Total amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging, Food and Beverage, Tax, or Non Hotel Supplies
+- `AVERAGE_DAILY_REVENUE` (NUMBER) – Not used
+- `GUEST_IN_HOUSE` (NUMBER) – Number of Adults and Children for Rooms In-House
+- `SINGLE_OCC_ROOM` (NUMBER) – All rooms with total of 1 guest
+- `MULTI_OCC_ROOM` (NUMBER) – All rooms with guests greater than 1
+- `FOOD_BEV_TAX` (NUMBER) – Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is  Food and Beverage .
+- `OTHER_TAX` (NUMBER) – Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Code Type is  not Lodging, Food and Beverage, Tax, or Non Hotel Supplies
+- `TOTAL_TAX` (NUMBER) – Total tax amount of Room Revenue, Food and Beverage Revenue and Other Revenue
+- `GROUP_TAX` (NUMBER) – Total tax  amount of postings today where the Transaction Code is marked as Revenue for reservations that have a Block Code attached
+- `GROUP_ROOM_TAX` (NUMBER) – Total tax amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached
+- `FIT_GUESTS_TODAY` (NUMBER) – Number of Adults and Children for Rooms In-House with no Block code attached to the reservation
+- `AGENT_ROOMS_TODAY` (NUMBER) – Number of rooms in house that have a Travel Agent attached to the reservation.
+- `COMPANY_ROOMS_TODAY` (NUMBER) – Number of rooms that have a company profile attached to the reservation
+- `SOURCE_ROOMS_TODAY` (NUMBER) – Number of Rooms that have a Source profile attached to the reservation.
+- `DEF_ARRIVALS_TODAY` (NUMBER) – Number of rooms with an arrival date euqal to today, with a reservation type of deduct
+- `TNT_ARRIVALS_TODAY` (NUMBER) – Number of arrivals with a previous status of non-deduct prior to check-in.
+- `DIRTY_ROOMS_TODAY` (NUMBER) – Number of rooms with a houskeeping status of DI
+- `BIRTHDAYS` (NUMBER) – Number of rooms with birthday field equal to today
+- `DBLS_AS_SGLS_TODAY` (NUMBER) – Number of rooms where each room has occupancy max greater than 1 and numbe of persons in-house is 1
+- `CANCELLATIONS_MADE_TODAY` (NUMBER) – Number of Cancellations that were taken today for any date
+- `ROOM_NIGHTS_RESERVED_TODAY` (NUMBER) – Total number of nights from all Reservations Made Today
+- `FIT_REVENUE_TODAY` (NUMBER) – Total amount of postings today where the Transaction Code is marked as Revenue for reservations that do not have a Block Code attached
+- `MEM_REVENUE_TODAY` (NUMBER) – Total amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_DEP_TODAY` (NUMBER) – Number of Rooms with a Departure Date equal to today and no block code attached to the reservation.
+- `FIT_DEP_PRS_TODAY` (NUMBER) – Number of persons with a departure date equal to today and no block code attached
+- `MEM_DEP_PRS_TODAY` (NUMBER) – Number of Adults and Children with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_MEM_DEP_PRS` (NUMBER) – Number of Adults and Children with a Departure Date equal to today, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `MEM_INHOUSE_PRS_TODAY` (NUMBER) – Number of Adults and Children for Rooms In-House with a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `BEDS_AVL_TODAY` (NUMBER) – Not Used
+- `CRIBS_TODAY` (NUMBER) – Not Used
+- `AVERAGE_AGE_TODAY` (NUMBER) – Not Used
+- `ROLLAWAYS_TODAY` (NUMBER) – Not Used
+- `ADULTS_FREE_TODAY` (NUMBER) – Not Used
+- `CHILDREN_FREE_TODAY` (NUMBER) – Not Used
+- `RACK_RATE_OCC` (NUMBER) – Amount of Brochure Rate on each room, with a Front Office status of OCC
+- `YIELD_ALL_ROOMS` (NUMBER) – Amount of Room Revenue, divided by Brochure Rate on each room, multiplied by 100
+- `OWNER_ROOMS` (NUMBER) – Owners who are in rooms that are not part of the Rental Program.
+- `PHYSICAL_ROOM` (NUMBER) – Rooms in the Hotel
+- `OCC_TOMMORROW` (NUMBER) – Number of Rooms Occupied tomorrow, divided by Total Rooms in Hotel, multiplied by 100
+- `GROUP_ROOMS_TODAY` (NUMBER) – Number of Rooms that have a Group profile attached to the reservation.
+- `MEM_DEP_ROOMS_TODAY` (NUMBER) – Number of Rooms with a Departure Date equal to today and a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_ROOM_REVENUE` (NUMBER) – Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that do not have a Block Code attached
+- `INHOUSE_MAX_OCCUPANCY` (NUMBER) – Amount of all MAX_OCCUPANCY columns from all rooms.
+- `EXT_NOSHOW_PRS` (NUMBER) – Number of Persons Arrival extended to next day due to No Show.
+- `EXT_NOSHOW_ROOM` (NUMBER) – Number of Rooms Arrival extended to next day due to No Show.
+- `EXT_NOSHOW_RES` (NUMBER) – Number of Reservations Arrival extended to next day due to No Show.
+- `CHILDREN1` (NUMBER) – Number of persons in rate bucket 1.
+- `CHILDREN2` (NUMBER) – Number of persons in rate bucket 2.
+- `CHILDREN3` (NUMBER) – Number of persons in rate bucket 3.
+- `CHILDREN4` (NUMBER) – Number of persons in rate bucket 4.
+- `CHILDREN5` (NUMBER) – Number of persons in rate bucket 5.
+- `OCC_NEXT_31_DAYS` (NUMBER) – Total number of rooms reserved starting tomorrow for 31 days.
+- `OCC_NEXT_365_DAYS` (NUMBER) – Total number of rooms reserved starting tomorrow for 365 days.
+- `OCC_REST_OF_MONTH` (NUMBER) – Total number of rooms reserved starting tomorrow for the remainder of the current calendar month.
+- `OCC_REST_OF_YEAR` (NUMBER) – Total number of rooms reserved starting tomorrow for the remainder of the current calendar year.
+- `COMPANY_ROOM_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation.
+- `COMPANY_ROOM_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a company profile attached to the reservation.
+- `COMPANY_TOTAL_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation.
+- `COMPANY_TOTAL_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a company profile attached to the reservation.
+- `AGENT_ROOM_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation.
+- `AGENT_ROOM_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as room revenue for reservations that have a travel agent profile attached to the reservation.
+- `AGENT_TOTAL_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation.
+- `AGENT_TOTAL_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as revenue for reservations that have a travel agent profile attached to the reservation.
+- `REPEAT_ROOMS` (NUMBER) – Number of rooms occupied by a repeating guest
+- `REPEAT_PERSONS` (NUMBER) – Number of persons in-house that are repeating guests
+- `REPEAT_ROOM_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest.
+- `REPEAT_ROOM_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as room revenue for reservations made by a repeating guest.
+- `REPEAT_TOTAL_REVENUE` (NUMBER) – Total amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest.
+- `REPEAT_TOTAL_TAX` (NUMBER) – Total tax amount of postings today where the transaction code is marked as revenue for reservations made by a repeating guest.
+- `NOSHOW_RESERVATIONS` (NUMBER) – Number of noshow reservations with an arrival date of today.
+- `DAY_USE_RESERVATIONS` (NUMBER) – Number of day-use reservations with an arrival date of today.
+- `ARRIVAL_RESERVATIONS` (NUMBER) – Number of reservations with an arrival date of today.
+- `ROOMS_CANCELLED_TODAY` (NUMBER) – Number of rooms that were cancelled today for any date.
+- `RACK_RATE_ALL` (NUMBER) – Amount of Brochure Rate on each room
+- `FIT_ROOMS_TODAY` (NUMBER) – Number of Rooms that do not have a block code attached to the reservation.
+- `FF_ROOM_REVENUE` (NUMBER) – Lodging Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program. (Revenue defined as lodging)
+- `FF_OTHER_REVENUE` (NUMBER) – Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the transaction Codes are defined as 'other'.
+- `FF_FOOD_BEV_REVENUE` (NUMBER) – Food and Beverage Revenue generated by Authorized Users who are in rooms that are not part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'.
+- `CENTRAL_CURRENCY_CODE` (VARCHAR2) – Central Currency Code used for currency conversion.
+- `CENTRAL_EXCHANGE_RATE` (NUMBER) – Exchange Rate between Central Currency and Property Currency Code.
+- `PHYSICAL_BEDS` (NUMBER) – Total beds of all rooms in the property
+- `OCC_BEDS` (NUMBER) – Total beds in occupied rooms
+- `COMP_BEDS` (NUMBER) – Total beds in rooms that have a rate code marked as comp
+- `HOUSE_USE_BEDS` (NUMBER) – Total beds in rooms that have a rate code marked as house use
+- `OOO_BEDS` (NUMBER) – Total beds in rooms marked as out of order for today
+- `OS_BEDS` (NUMBER) – Total beds in rooms marked as out of service for today
+- `COMP_ADULTS` (NUMBER) – Total adults of reservations with a rate code marked as complimentary
+- `COMP_CHILDREN` (NUMBER) – Total children of reservations with a rate code marked as complimentary
+- `HOUSE_USE_ADULTS` (NUMBER) – Total adults of reservations with a rate code marked as house use
+- `HOUSE_USE_CHILDREN` (NUMBER) – Total children of reservations with a rate code marked as house use
+- `FIT_MEM_ROOMS` (NUMBER) – Number of rooms with a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_MEM_ROOM_REVENUE` (NUMBER) – Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_MEM_TOTAL_REVENUE` (NUMBER) – Total amount of all postings today where the transaction code is marked as Revenue, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_MEM_TOTAL_REVENUE_TAX` (NUMBER) – Total tax amount of all postings today where the transaction code is marked as Revenue, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `FIT_MEM_LOS_NIGHTS` (NUMBER) – Number of nights for all reservations that are considered for Rooms Occupied, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay.
+- `FIT_MEM_LOS_RESV` (NUMBER) – Counts all reservations that are considered for Rooms Occupied, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay.
+- `BLK_MEM_ROOMS` (NUMBER) – Number of rooms with a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `BLK_MEM_ROOM_REVENUE` (NUMBER) – Total amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `DAYUSE_NEXT_365_DAYS` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for 365 days.
+- `DAYUSE_NEXT_31_DAYS` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for 31 days.
+- `OWNER_OTHER_REVENUE` (NUMBER) – Other Revenue generated by an owner who is not in the Rental Program where the transaction codes are defined as 'other'.
+- `FF_ROOMS` (NUMBER) – Authorized Users who are in rooms that are not part of the Rental Program.
+- `BLK_MEM_LOS_NIGHTS` (NUMBER) – Number of Nights for all reservations that are considered for Rooms Occupied, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay.
+- `BLK_MEM_LOS_RESV` (NUMBER) – Counts all reservations that are considered for Rooms Occupied, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered. Used for Calculation of Average Length of Stay.
+- `ADV_FOOD_REVENUE` (NUMBER) – Distributed Food Revenue
+- `ADV_NON_REVENUE` (NUMBER) – Distributed Non Revenue
+- `ADV_OTHER_REVENUE` (NUMBER) – Distributed Other Revenue
+- `ADV_ROOM_REVENUE` (NUMBER) – Distributed Room Revenue
+- `ADV_TOTAL_FOOD_TAX` (NUMBER) – Distributed Total food tax.
+- `ADV_TOTAL_NON_REVENUE_TAX` (NUMBER) – Distributed Total non-revenue tax.
+- `ADV_TOTAL_OTHER_TAX` (NUMBER) – Distributed Total other tax.
+- `ADV_TOTAL_REVENUE` (NUMBER) – Distributed Total Revenue
+- `ADV_TOTAL_ROOM_TAX` (NUMBER) – Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `ADV_TOTAL_TAX` (NUMBER) – Distributed Total Tax amount for the current record's key value.
+- `FF_RENT_FOOD_BEV_REV` (NUMBER) – Food and Beverage Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the Transaction Code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'.
+- `FF_RENT_OTHER_REV` (NUMBER) – Revenue generated by Authorized Users who are in rooms that are part of the Rental Program where the transaction Codes are defined as 'other'.
+- `FF_RENT_ROOMS` (NUMBER) – Authorized Users who are in rooms that are part of the Rental Program.
+- `FF_RENT_ROOM_REV` (NUMBER) – Lodging Revenue generated by Authorized Users who are in rooms that are part of the Rental Program. (Revenue defined as lodging)
+- `OWNER_RENT_FOOD_BEV_REV` (NUMBER) – Food and Beverage Revenue generated by an owner who is in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'.
+- `OWNER_RENT_OTHER_REV` (NUMBER) – Other Revenue generated by an owner who is in the Rental Program where the transaction codes are defined as 'other'.
+- `OWNER_RENT_ROOMS` (NUMBER) – Owners who are in rooms that are part of the Rental Program.
+- `OWNER_RENT_ROOMS_OOO` (NUMBER) – Rooms that are part of the Rental Program that are out of order.
+- `OWNER_RENT_ROOM_REV` (NUMBER) – Lodging Revenue generated by owners who are in the Rental Program. (Revenue defined as lodging)
+- `OWNER_ROOMS_OOO` (NUMBER) – Rooms that are not part of the Rental Program that are out of order.
+- `FLGD_ROOM_REVENUE` (NUMBER) – Flagged Total Room Revenue.
+- `FLGD_FOOD_REVENUE` (NUMBER) – Flagged Total Food Revenue.
+- `FLGD_NON_REVENUE` (NUMBER) – Flagged Total Non Revenue
+- `FLGD_OTHER_REVENUE` (NUMBER) – Flagged Total Other Revenue.
+- `FLGD_TOTAL_ROOM_TAX` (NUMBER) – Flagged Total Room Tax.
+- `FLGD_TOTAL_FOOD_TAX` (NUMBER) – Flagged Total Food Tax.
+- `FLGD_TOTAL_NON_REVENUE_TAX` (NUMBER) – Flagged Total Non Revenue Tax.
+- `FLGD_TOTAL_OTHER_TAX` (NUMBER) – Flagged Total Other Tax.
+- `FLGD_TOTAL_REVENUE` (NUMBER) – Flagged Total Revenue.
+- `FLGD_TOTAL_TAX` (NUMBER) – Flagged Total Tax.
+- `FLGD_PAYMENT` (NUMBER) – Flagged Total Payments.
+- `DAYUSE_REST_OF_YEAR` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar year.
+- `DAYUSE_REST_OF_MONTH` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for the remainder of the current calendar month.
+- `BLK_MEM_TOTAL_REVENUE_TAX` (NUMBER) – Total tax amount of all postings today where the transaction code is marked as Revenue, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `OWNER_ROOMS_IN_HOTEL` (NUMBER) – Number of Rooms in Hotel that are linked to an active OVOS contract.
+- `DAYUSE_TOMORROW` (NUMBER) – Total number of day-use rooms reserved for tomorrow.
+- `COMP_REST_OF_YEAR` (NUMBER) – Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar year.
+- `COMP_NEXT_365_DAYS` (NUMBER) – Total number of rooms reserved having a rate code marked as comp starting tomorrow for 365 days.
+- `COMP_NEXT_31_DAYS` (NUMBER) – Total number of rooms reserved having a rate code marked as comp starting tomorrow for 31 days.
+- `COMP_WEEK` (NUMBER) – Total number of rooms reserved having a rate code marked as comp starting tomorrow for 7 days.
+- `COMP_TOMORROW` (NUMBER) – Total number of rooms reserved having a rate code marked as comp for tomorrow.
+- `HOUSE_USE_REST_OF_YEAR` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar year.
+- `HOUSE_USE_REST_OF_MONTH` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use starting tomorrow for the remainder of the current calendar month.
+- `HOUSE_USE_NEXT_365_DAYS` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 365 days.
+- `HOUSE_USE_NEXT_31_DAYS` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 31 days.
+- `HOUSE_USE_WEEK` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use starting tomorrow for 7 days.
+- `HOUSE_USE_TOMORROW` (NUMBER) – Total number of rooms reserved having a rate code marked as house-use for tomorrow.
+- `OOO_ROOMS_REST_OF_YEAR` (NUMBER) – Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar year.
+- `OOO_ROOMS_REST_OF_MONTH` (NUMBER) – Total number of rooms marked as Out of Order starting tomorrow for the remainder of the current calendar month.
+- `OOO_ROOMS_NEXT_365_DAYS` (NUMBER) – Total number of rooms marked as Out of Order starting tomorrow for 365 days.
+- `OOO_ROOMS_NEXT_31_DAYS` (NUMBER) – Total number of rooms marked as Out of Order starting tomorrow for 31 days.
+- `OOO_ROOMS_WEEK` (NUMBER) – Total number of rooms marked as Out of Order starting tomorrow for 7 days.
+- `OOO_ROOMS_TOMORROW` (NUMBER) – Total number of rooms marked as Out of Order for tomorrow.
+- `OS_ROOMS_REST_OF_YEAR` (NUMBER) – Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar year.
+- `OS_ROOMS_REST_OF_MONTH` (NUMBER) – Total number of rooms marked as Out of Service starting tomorrow for the remainder of the current calendar month.
+- `OS_ROOMS_NEXT_365_DAYS` (NUMBER) – Total number of rooms marked as Out of Service starting tomorrow for 365 days.
+- `OS_ROOMS_NEXT_31_DAYS` (NUMBER) – Total number of rooms marked as Out of Service starting tomorrow for 31 days.
+- `OS_ROOMS_WEEK` (NUMBER) – Total number of rooms marked as Out of Service starting tomorrow for 7 days.
+- `OS_ROOMS_TOMORROW` (NUMBER) – Total number of rooms marked as Out of Service for tomorrow.
+- `DAYUSE_ADULTS` (NUMBER) – Total number of adults of day-use reservations.
+- `DAYUSE_CHILDREN` (NUMBER) – Total number of children of day-use reservations.
+- `ES_OCC_ROOMS` (NUMBER) – Extended stay occupied rooms.
+- `ES_COMP_ROOMS` (NUMBER) – Extended stay complimentary rooms.
+- `ES_HOUSE_USE_ROOMS` (NUMBER) – Extended stay house-use rooms.
+- `ES_TOTAL_REVENUE` (NUMBER) – Extended stay total revenue.
+- `ES_ROOM_REVENUE` (NUMBER) – Extended stay room revenue.
+- `ES_FOOD_REVENUE` (NUMBER) – Extended stay food and beverage revenue.
+- `ES_OTHER_REVENUE` (NUMBER) – Extended stay other revenue.
+- `ES_NON_REVENUE` (NUMBER) – Extended stay non-revenue.
+- `ES_TOTAL_TAX` (NUMBER) – Extended stay total taxes.
+- `ES_ROOM_TAX` (NUMBER) – Extended stay room taxes.
+- `ES_FOOD_TAX` (NUMBER) – Extended stay food and beverage taxes.
+- `ES_OTHER_TAX` (NUMBER) – Extended stay other taxes.
+- `DAYUSE_MONTH` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for 1 calendar month
+- `DAYUSE_WEEK` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for 7 days.
+- `ES_ADV_FOOD_REVENUE` (NUMBER) – Extended stay distributed food and beverage revenue.
+- `ES_ADV_OTHER_REVENUE` (NUMBER) – Extended stay distributed other revenue.
+- `ES_ADV_NON_REVENUE` (NUMBER) – Extended stay distributed non-revenue.
+- `ES_ADV_TOTAL_TAX` (NUMBER) – Extended stay distributed total taxes.
+- `ES_ADV_ROOM_TAX` (NUMBER) – Extended stay distributed room taxes.
+- `ES_ADV_FOOD_TAX` (NUMBER) – Extended stay distributed food and beverage taxes.
+- `ES_ADV_OTHER_TAX` (NUMBER) – Extended stay distributed other taxes.
+- `ES_ADV_NON_REVENUE_TAX` (NUMBER) – Extended stay distributed non-revenue taxes.
+- `ES_ADV_TOTAL_REVENUE` (NUMBER) – Extended stay distributed total revenue.
+- `ES_ADV_ROOM_REVENUE` (NUMBER) – Extended stay distributed room revenue.
+- `ADR_ROOM_WO_COMP_HOUSE` (NUMBER) – Average Daily Rate without Comp & House
+- `PER_OCC_WO_COMP_HOUSE` (NUMBER) – Rooms Occupied minus Comp & House, divided by Total Rooms in Hotel, multiplied by 100
+- `TOTAL_REVENUE` (NUMBER) – Total amount of Room Revenue, Food and Beverage Revenue and Other Revenue
+- `ROOM_TAX` (NUMBER) – Total tax amount of all postings today where the Transaction Code is marked as Revenue and the Transaction Type is Lodging
+- `MEMBER_TOTAL_TAX` (NUMBER) – Total tax amount of postings today where the Transaction Code is marked as Revenue  for reservations that have a membership number of the default membership type attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `YIELD_OCC_ROOMS` (NUMBER) – Amount of Room Revenue, divided by Brochure Rate on each room listed as a Front Office status of OCC, multiplied by 100
+- `FIT_MEM_DEP_ROOMS` (NUMBER) – Number of Rooms with a Departure Date equal to today, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `OWNER_ROOM_REVENUE` (NUMBER) – Lodging Revenue generated by owners who are not in the Rental Program. (Revenue defined as lodging)
+- `OWNER_FOOD_BEV_REVENUE` (NUMBER) – Food and Beverage Revenue generated by an owner who is not in the Rental Program where the transaction code is marked as 'Revenue' and the Transaction Type is 'Food and Beverage'.
+- `BLK_MEM_ROOM_REVENUE_TAX` (NUMBER) – Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `DAYUSE_YEAR` (NUMBER) – Total number of day-use rooms reserved starting tomorrow for 1 calendar year.
+- `ES_NON_REVENUE_TAX` (NUMBER) – Extended stay non-revenue taxes.
+- `DAYUSE_ROOM` (NUMBER) – Number of reservations where the arrival date and departure date equal today
+- `GROUP_ROOM_REV` (NUMBER) – Total amount of postings today where the Transaction Code is marked as Revenue  and a Transaction Code Type is Lodging for reservations that have a Block Code attached
+- `FIT_MEM_ROOM_REVENUE_TAX` (NUMBER) – Total tax amount of all postings today where the transaction code is marked as Revenue and the transaction type is Lodging, a membership number of the default membership type attached to the reserveration, with no block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+- `EXT_NOSHOW_CRS_RES` (NUMBER) – Number of CRS Reservations Arrival extended to next day due to No Show, counting share reservations as one.
+- `COMP_REST_OF_MONTH` (NUMBER) – Total number of rooms reserved having a rate code marked as comp starting tomorrow for the remainder of the current calendar month.
+- `BLK_MEM_TOTAL_REVENUE` (NUMBER) – Total amount of all postings today where the transaction code is marked as Revenue, a membership number of the default membership type attached to the reserveration, with a block code attached to the reservation. If no default membership type is defined then any membership attached to the reservation will be considered.
+
+## Synonyms
+- opera (weight 4.789999999999991)

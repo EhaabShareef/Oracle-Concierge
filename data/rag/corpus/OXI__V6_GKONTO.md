@@ -1,0 +1,14 @@
+# OXI.V6_GKONTO
+
+## Columns
+- `ARTNR_ORG` (NUMBER)
+- `WG_ORG` (VARCHAR2)
+- `TEXT_ORG` (VARCHAR2)
+- `DATUM_ORG` (DATE)
+- `UTAG_ORG` (NUMBER)
+- `UMON_ORG` (NUMBER)
+- `UJAHR_ORG` (NUMBER)
+- `UVJAHR_ORG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,13 @@
+# OPERA.EXTERNAL_REPORT_REQUEST_PARAMS
+
+## Columns
+- `OPERA_REQUEST_ID` (NUMBER) **NOT NULL** – Links to table EXTERNAL_REPORT_REQUESTS.
+- `PARAMETER_VALUE` (VARCHAR2) – Comma separated list of  values.
+- `RESORT` (VARCHAR2) **NOT NULL** – The property this record belongs to.
+- `PARAMETER_NAME` (VARCHAR2) **NOT NULL** – Possible values are: BEGIN_DATE, END_DATE, BLOCK_CODE, RATE_CODE, ROOM_TYPE
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.EXTERNAL_REPORT_REQUEST_PARAMS.OPERA_REQUEST_ID **constraint** OPERA.EXTERNAL_REPORT_REQUESTS.OPERA_REQUEST_ID (confidence 0.9)

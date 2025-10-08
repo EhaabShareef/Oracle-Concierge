@@ -1,0 +1,8 @@
+# OXI.XML_BLKSTAT_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `BLKSTAT` (XML_DAYBLKSTAT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

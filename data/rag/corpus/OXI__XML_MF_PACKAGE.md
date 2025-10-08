@@ -1,0 +1,9 @@
+# OXI.XML_MF_PACKAGE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `MF_PACKAGE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

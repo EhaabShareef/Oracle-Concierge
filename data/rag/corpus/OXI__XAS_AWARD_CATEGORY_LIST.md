@@ -1,0 +1,11 @@
+# OXI.XAS_AWARD_CATEGORY_LIST
+
+> XML Element: [AwardCategory].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AWARD_CATEGORY` (XAS_AWARD_CATEGORY_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,87 @@
+# OPERA.AR$_ACCOUNT
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `ACCOUNT_CODE` (NUMBER) **NOT NULL** – Internal number to represent the AR Account.
+- `ACCOUNT_NO` (VARCHAR2) – Account number.
+- `ACCOUNT_TYPE_ID` (NUMBER) **NOT NULL** – Internal number to represent account type.
+- `ACCOUNT_NAME` (VARCHAR2) **NOT NULL** – Name on the account
+- `COMPANY_NAME` (VARCHAR2) – Name of the company
+- `ACCOUNT_SNAME` (VARCHAR2) – Name on the account in upper case.
+- `STATUS` (VARCHAR2) – To show the status on the account status.
+- `ADDRESS1` (VARCHAR2) – Address1.
+- `ADDRESS2` (VARCHAR2) – Address2.
+- `ADDRESS3` (VARCHAR2) – Address3.
+- `CITY` (VARCHAR2) – City
+- `STATE` (VARCHAR2) – State
+- `COUNTRY` (VARCHAR2) – Country
+- `ZIP` (VARCHAR2) – Zip code.
+- `PHONE` (VARCHAR2) – Phone number.
+- `FAX` (VARCHAR2) – Fax number.
+- `CONTACT` (VARCHAR2) – Contact information.
+- `BATCH_STMT_YN` (VARCHAR2) – Include the account in batch statement
+- `SUM_CUR_CODE` (VARCHAR2) – Summary Currency Code
+- `CREDIT_LIMIT` (NUMBER) – Credit limit on the account
+- `AGE` (NUMBER) – Age.
+- `REMARKS` (VARCHAR2) – Remarks.
+- `NAME_ID` (NUMBER) **NOT NULL** – Internal number to represent the profile.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `LAST_STMT_FAX_NO` (VARCHAR2) – Fax number to which the last statement was sent.
+- `LAST_REM_FAX_NO` (VARCHAR2) – Fax number to which the last reminder letter was sent.
+- `NO_OF_PERSONS` (NUMBER) – No of persons currently using the account
+- `BALANCE` (NUMBER) – Balance on the account.
+- `LST_REM_PRT_DATE` (DATE) – Date on which the last reminder letter was printed.
+- `ACCOUNT_STATUS` (VARCHAR2) – Status of an account. (Normal, Restricted)
+- `EMAIL_ADDRESS` (VARCHAR2) – Email address of the Account.
+- `ACCOUNT_STATUS_MSG` (VARCHAR2) – Message prompt when the AR Account is defined as restricted.
+- `BEGIN_DATE` (DATE) – Begin Date of Trust Account.
+- `END_DATE` (DATE) – End Date of Trust Account.
+- `LST_STMT_NO_SENT` (NUMBER) – Stores the statement number of the last statement sent for a particular AR account.
+- `AGENT_USER_ID` (NUMBER) – Application User ID of the Account Controller/Agent
+- `REVENUE_POOL` (VARCHAR2) – Revenue Pool that the account belongs to.
+- `ADDRESS_ID` (NUMBER) – Internal Address ID for the account's primary address.
+- `PHONE_ID` (NUMBER) – Internal Phone ID for the account's primary phone number.
+- `FAX_ID` (NUMBER) – Internal Fax ID for the account's primary fax number.
+- `EMAIL_ID` (NUMBER) – Internal Email ID for the account's primary email address.
+- `PRIMARY_YN` (VARCHAR2) – Indicates if this account is the primary account.
+- `PAYMENT_DUE_DAYS` (NUMBER) – Number of days a payment is due for the account.
+- `CREDIT_LIMIT_UPDATED_ON` (DATE) – Date when the Credit Limit was updated.
+- `FLAGGED_REASON_CODE` (VARCHAR2) – The flagged reason code from table AR$_FLAGGED_REASONS.
+- `LAST_ACTIVITY_DATE` (DATE) – Date of Last Activity on the AR Account in regards to: transfers between accounts, payments applied (not unallocated), un-applied, reversed and invoice compressions, un-compressions on the account.
+- `MONTH_END_CALC_YN` (VARCHAR2) – If Y the Payment due date calculation begins from the last day of the month of invoice generation date, if N  then calculation starts from the day of the invoice generation.
+- `ACCOUNT_CREDIT_LIMIT_YN` (VARCHAR2) – Indicates if a Credit Limit amount will be required, "Y" will take precedence over the credit limit amount on Profile level.
+- `EMAIL_OPT_IN_YN` (VARCHAR2) – Indicates if the email address can be used to send Statements and Reminders by default.
+- `SUPER_SEARCH_INDEX_TEXT` (VARCHAR2) – Used for Oracle Text Index.
+- `LST_STMT_SENT` (DATE) – Date of Last reminderletter sent
+- `LST_REM_TEXT` (VARCHAR2) – Name of the reminder letter
+- `PERM_ACCT_YN` (VARCHAR2) – Status indicator to show the account as a permanent account. User will not be able to delete the account if it is Y
+- `LST_REM_SENT` (DATE) – Date on which the last reminder letter was sent.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `ACC_TYPE_FLAG` (VARCHAR2) – Indicates type of account. Possible values: [O]wner Account, [T]rust Account or Revenue Pool Account, [F] Reserve Account, [NULL/R] Normal AR Account.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.AR$_ACCOUNT.FAX_ID **constraint** OPERA.NAME_PHONE.PHONE_ID (confidence 0.9)
+- OPERA.AR$_ACCOUNT.PHONE_ID **constraint** OPERA.NAME_PHONE.PHONE_ID (confidence 0.9)
+- OPERA.AR$_ACCOUNT.RESORT **constraint** OPERA.AR$_ACCOUNT_TYPES.RESORT (confidence 0.9)
+- OPERA.AR$_ACCOUNT.ACCOUNT_TYPE_ID **constraint** OPERA.AR$_ACCOUNT_TYPES.ACCOUNT_TYPE_ID (confidence 0.9)
+- OPERA.AR$_ACCOUNT.ADDRESS_ID **constraint** OPERA.NAME_ADDRESS.ADDRESS_ID (confidence 0.9)
+- OPERA.AR$_NOTES.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.CR_CARD_SETTLE.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.CR_CARD_SETTLE.AR_NUMBER **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.RESERVATION_RECEIPTS_JRNL.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.RESERVATION_RECEIPTS_JRNL.AR_NUMBER **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.AR$_NOTES.ACCOUNT_CODE **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.AR$_TRACES.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.RESERVATION_RECEIPTS.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.RESERVATION_RECEIPTS.AR_NUMBER **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.AR_INVOICE_HEADER.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.AR_INVOICE_HEADER.ACCOUNT_CODE **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.AR$_ACCOUNT.EMAIL_ID **constraint** OPERA.NAME_PHONE.PHONE_ID (confidence 0.9)
+- OPERA.AR$_ACCOUNT.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.AR$_TRACES.ACCOUNT_CODE **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)

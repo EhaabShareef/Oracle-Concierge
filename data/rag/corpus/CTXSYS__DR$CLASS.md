@@ -1,0 +1,10 @@
+# CTXSYS.DR$CLASS
+
+## Columns
+- `CLA_ID` (NUMBER) **NOT NULL**
+- `CLA_NAME` (VARCHAR2)
+- `CLA_DESC` (VARCHAR2)
+- `CLA_SYSTEM` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_LEAD_HISTORIES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LEAD_HISTORY` (XML_LEAD_HISTORY)
+
+## Synonyms
+- opera (weight 4.789999999999991)

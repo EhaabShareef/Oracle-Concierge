@@ -1,0 +1,11 @@
+# WMSYS.WM$VT_ERRORS_TABLE$
+
+## Columns
+- `WM$FLAG` (NUMBER)
+- `VTID#` (NUMBER) **NOT NULL**
+- `INDEX_TYPE` (NUMBER)
+- `INDEX_FIELD` (NUMBER)
+- `ERROR_MSG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

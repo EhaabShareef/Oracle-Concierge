@@ -1,0 +1,74 @@
+# OPERA.CACHED$_OWSAVAIL_RESULTS
+
+## Columns
+- `MERCHANT_CODE` (VARCHAR2) **NOT NULL** – Channel Merchant code
+- `PROPERTY_CODE` (VARCHAR2) **NOT NULL** – Property code
+- `ARRIVAL_DATE` (DATE) **NOT NULL** – Arrival Date
+- `NIGHTS` (NUMBER) **NOT NULL** – Nights
+- `ADULTS` (NUMBER) **NOT NULL** – No of people
+- `CHILDREN` (NUMBER) **NOT NULL** – No of children
+- `CHILDREN2` (NUMBER) **NOT NULL** – No of children2
+- `CHILDREN3` (NUMBER) **NOT NULL** – No of children3
+- `MAX_RATE` (NUMBER) **NOT NULL** – Maximum Rate Amount
+- `MIN_RATE` (NUMBER) **NOT NULL** – Minimum Rate Amount
+- `ALLOTMENT_CODE` (VARCHAR2) **NOT NULL** – Block Code
+- `PROMO_CODE` (VARCHAR2) **NOT NULL** – Promotion code
+- `QUALIFIED_TYPES` (VARCHAR2) **NOT NULL** – List of qualified types seprated by pipe
+- `QUALIFIED_CODES` (VARCHAR2) **NOT NULL** – List of qualified codes seprated by pipe
+- `RATE_CODES` (VARCHAR2) **NOT NULL** – List of rate codes seprated by pipe
+- `PAGING_KEY` (VARCHAR2) **NOT NULL** – Paging Key
+- `BEST_AVAILABLE_YN` (VARCHAR2) **NOT NULL** – Best available yn
+- `CHILD_AGES` (VARCHAR2) **NOT NULL** – List of child ages seprated by pipe
+- `MEMBERSHIP_ID` (NUMBER) **NOT NULL** – Membership Id
+- `USER_NAME` (VARCHAR2) **NOT NULL** – On behalf or authetication User name 
+- `PASSWORD` (VARCHAR2) **NOT NULL** – On behalf or authetication User password
+- `COMPANY_ID` (NUMBER) **NOT NULL** – On behalf user master company id or travel agent id
+- `LANGUAGE_CODE` (VARCHAR2) **NOT NULL** – Language code
+- `ROOM_TYPES` (VARCHAR2) **NOT NULL** – List of room types seprated by pipe
+- `RATE_CALCULATION` (VARCHAR2) **NOT NULL** – Rate calculation method
+- `EXTRA_BED_PREFIX` (VARCHAR2) **NOT NULL** – Extra bed prefix
+- `AVAIL_ROOM_TYPES` (VARCHAR2) **NOT NULL** – List of available room types
+- `CHANNEL_CODE` (VARCHAR2) – Requested channel code
+- `RESORT` (VARCHAR2) – Requested Resort
+- `RETURN_VALUE` (NUMBER) – Return value
+- `ERROR_ID` (VARCHAR2) – Error Id
+- `ERROR_CODE` (VARCHAR2) – Error Code
+- `ERROR_TEXT` (VARCHAR2) – Error Text
+- `ORA_ERROR_TEXT` (VARCHAR2) – Ora Error Text
+- `MARKETING_TEXT` (VARCHAR2) – Marketing Text
+- `PROPERTY_CHECKIN_TIME` (VARCHAR2) – Property check in time
+- `PROPERTY_CHECKOUT_TIME` (VARCHAR2) – Property check out time
+- `PROPERTY_NAME` (VARCHAR2) – Property Name
+- `PROPERTY_ADDRESS` (VARCHAR2) – Property Address
+- `PROPERTY_CITY` (VARCHAR2) – Property City
+- `PROPERTY_STATE` (VARCHAR2) – Property State
+- `PROPERTY_COUNTRY` (VARCHAR2) – Property Country
+- `PROPERTY_POSTCODE` (VARCHAR2) – Property Post Code
+- `PROPERTY_PHONE` (VARCHAR2) – Property Phone
+- `PROPERTY_FAX` (VARCHAR2) – Property Fax
+- `PROPERTY_EMAIL` (VARCHAR2) – Property Email
+- `PROPERTY_DIRECTION` (VARCHAR2) – Property Direction
+- `REGRET_CODE` (VARCHAR2) – Regret Code
+- `RATECHANGE_RESULT_SET` (ANYDATASET) – Rate Change ref cursor result
+- `SOURCE_CODE` (VARCHAR2) **NOT NULL** – Channel Source code
+- `LAST_UPDATE_TIME` (DATE) **NOT NULL** – Last update user
+- `LAST_UPDATE_USER` (NUMBER) **NOT NULL**
+- `ALLOTMENT_ID` (NUMBER) – Allotment Id
+- `V1` (VARCHAR2) – For future use
+- `V2` (VARCHAR2) – For future use
+- `V3` (VARCHAR2) – For future use
+- `N1` (NUMBER) – For future use
+- `N2` (NUMBER) – For future use
+- `N3` (NUMBER) – For future use
+- `D1` (DATE) – For future use
+- `D2` (DATE) – For future use
+- `RESULT_SET1` (ANYDATASET) – For future use
+- `RESULT_SET2` (ANYDATASET) – For future use
+- `TOTALPRICE_RESULT_SET` (ANYDATASET) – Total pricing ref cursor result
+- `CHILDREN1` (NUMBER) **NOT NULL** – No of children1
+- `RATEROOM_RESULT_SET` (ANYDATASET) – Rate room rate ref cursor result
+- `ALTERNATE_DATES` (VARCHAR2) – Requested List of alternate dates seprated by pipe
+- `ALTERNATE_RESULT_SET` (ANYDATASET) – Alternate property list ref cursor result
+
+## Synonyms
+- opera (weight 4.789999999999991)

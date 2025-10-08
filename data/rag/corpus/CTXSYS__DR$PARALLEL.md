@@ -1,0 +1,12 @@
+# CTXSYS.DR$PARALLEL
+
+## Columns
+- `P_ERROR` (VARCHAR2)
+- `P_IDX_ID` (NUMBER) **NOT NULL**
+- `P_SLAVE_ID` (NUMBER) **NOT NULL**
+- `P_JOB` (NUMBER)
+- `P_PARTITION` (VARCHAR2)
+- `P_STATUS` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

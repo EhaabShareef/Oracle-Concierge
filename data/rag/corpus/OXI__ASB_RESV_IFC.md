@@ -1,0 +1,18 @@
+# OXI.ASB_RESV_IFC
+
+> Apartment Billing InputTable
+
+## Columns
+- `CONFIRMATION_NO` (VARCHAR2) **NOT NULL**
+- `RESV_NAME_ID` (NUMBER) **NOT NULL**
+- `START_DATE` (DATE) **NOT NULL**
+- `END_DATE` (DATE) **NOT NULL**
+- `RATE_AMOUNT` (NUMBER) **NOT NULL**
+- `RESORT` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `ROWSEQ` (NUMBER)
+- `STATUS` (VARCHAR2)
+- `MSG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

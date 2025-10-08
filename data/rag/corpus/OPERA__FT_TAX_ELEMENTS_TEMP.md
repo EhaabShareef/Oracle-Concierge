@@ -1,0 +1,9 @@
+# OPERA.FT_TAX_ELEMENTS_TEMP
+
+## Columns
+- `TEMP_ROW_ID` (ROWID)
+- `TRX_NO` (NUMBER) **NOT NULL**
+- `TAX_ELEMENTS` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

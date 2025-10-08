@@ -1,0 +1,9 @@
+# V5INFAP_IAU.IAU_LOCALE_MAP_TL
+
+## Columns
+- `IAU_LOC_LANG` (VARCHAR2)
+- `IAU_LOC_CNTRY` (VARCHAR2)
+- `IAU_LOC_STR` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

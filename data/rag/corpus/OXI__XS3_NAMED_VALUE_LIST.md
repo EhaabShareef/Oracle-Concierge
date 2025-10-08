@@ -1,0 +1,11 @@
+# OXI.XS3_NAMED_VALUE_LIST
+
+> XML Element: [NamedValue].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `NAMED_VALUE` (XS3_EXTEN_NAMED_VALUE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

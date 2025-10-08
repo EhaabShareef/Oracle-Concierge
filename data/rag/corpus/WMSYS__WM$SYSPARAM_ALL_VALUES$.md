@@ -1,0 +1,9 @@
+# WMSYS.WM$SYSPARAM_ALL_VALUES$
+
+## Columns
+- `NAME` (VARCHAR2) **NOT NULL**
+- `VALUE` (VARCHAR2) **NOT NULL**
+- `WM$FLAG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

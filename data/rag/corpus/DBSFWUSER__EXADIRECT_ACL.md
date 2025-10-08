@@ -1,0 +1,9 @@
+# DBSFWUSER.EXADIRECT_ACL
+
+## Columns
+- `SERVICE_NAME` (VARCHAR2) **NOT NULL**
+- `VM_UUID` (VARCHAR2) **NOT NULL**
+- `VM_SGID` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

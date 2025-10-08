@@ -1,0 +1,15 @@
+# OXI.V6_FA_TRACE
+
+## Columns
+- `CREATED_ORG` (DATE)
+- `CUST_NUM_ORG` (VARCHAR2)
+- `DATE_ORG` (DATE)
+- `TRACE_ORG` (VARCHAR2)
+- `USERID_ORG` (VARCHAR2)
+- `ID1` (NUMBER)
+- `ID2` (NUMBER)
+- `ID3` (NUMBER)
+- `ID4` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

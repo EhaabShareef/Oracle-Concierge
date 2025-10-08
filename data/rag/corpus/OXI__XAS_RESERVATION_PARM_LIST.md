@@ -1,0 +1,11 @@
+# OXI.XAS_RESERVATION_PARM_LIST
+
+> XML Element: [ReservationParm].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `RESERVATION_PARM` (XAS_RESERVATION_PARM_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

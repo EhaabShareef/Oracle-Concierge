@@ -1,0 +1,9 @@
+# OPERA.SCREEN_PARAMETERS
+
+## Columns
+- `FORM_NAME` (VARCHAR2) **NOT NULL** – Not used
+- `PARAMETER_NAME` (VARCHAR2) **NOT NULL** – Not used
+- `PARAMETER_VALUE` (VARCHAR2) **NOT NULL** – Not used
+
+## Synonyms
+- opera (weight 4.789999999999991)

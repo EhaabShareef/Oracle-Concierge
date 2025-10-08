@@ -1,0 +1,9 @@
+# GSMADMIN_INTERNAL.FILES
+
+## Columns
+- `FILE_NAME` (VARCHAR2) **NOT NULL**
+- `CONTENT` (CLOB) **NOT NULL**
+- `POOL_NAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

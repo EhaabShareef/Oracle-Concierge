@@ -1,0 +1,9 @@
+# OXI.XML_BLOCK_ALIASES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `BLOCK_ALIASES` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

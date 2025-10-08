@@ -1,0 +1,10 @@
+# OXI.XGP_ACTIVATE_PROFILE_TABLE
+
+> XML Element: [ActivateProfile].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `ACTIVATE_PROFILE` (XGP_ACTIVATE_PROFILE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

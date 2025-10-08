@@ -1,0 +1,9 @@
+# WMSYS.WM$UDTRIG_DISPATCH_PROCS$
+
+## Columns
+- `VTID#` (NUMBER) **NOT NULL**
+- `PROC#` (NUMBER)
+- `WM$FLAG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

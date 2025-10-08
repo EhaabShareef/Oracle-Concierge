@@ -1,0 +1,10 @@
+# OXI.XGP_STALE_DATA_FAULT_TABLE
+
+> XML Element: [StaleDataFault].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `STALE_DATA_FAULT` (XGP_STALE_DATA_FAULT_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

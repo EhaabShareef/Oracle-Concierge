@@ -1,0 +1,9 @@
+# XDB.XDB$XIDX_PARAM_T
+
+## Columns
+- `USERID` (NUMBER)
+- `PARAM_NAME` (VARCHAR2)
+- `PARAMSTR` (CLOB)
+
+## Synonyms
+- opera (weight 4.789999999999991)

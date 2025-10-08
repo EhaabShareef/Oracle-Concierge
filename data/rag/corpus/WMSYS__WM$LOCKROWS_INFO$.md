@@ -1,0 +1,9 @@
+# WMSYS.WM$LOCKROWS_INFO$
+
+## Columns
+- `WORKSPACE#` (NUMBER) **NOT NULL**
+- `VTID#` (NUMBER)
+- `WHERE_CLAUSE` (CLOB)
+
+## Synonyms
+- opera (weight 4.789999999999991)

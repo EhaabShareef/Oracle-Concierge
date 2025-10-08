@@ -1,0 +1,137 @@
+# OPERA.WORK_ORDERS
+
+## Columns
+- `WO_NUMBER` (NUMBER) **NOT NULL** – This is a unique number generated from sequence workorder_seqno.generated work_order number
+- `ACT_TYPE` (VARCHAR2) – Activity Type
+- `MASTER_SUB` (VARCHAR2) – Decides whether a particular workorder is a master or sub or none.
+- `CREATED_DATE` (DATE) **NOT NULL** – Date on which this workorder is created
+- `CREATED_BY` (NUMBER) **NOT NULL** – Empnumber of the person who created this workorder
+- `PROBLEM_DESC` (VARCHAR2) – Description of the Problem reported
+- `NOTES` (VARCHAR2) – Notes about the problem.which can be used by different employees working on this problem
+- `ASSIGNED_BY` (NUMBER) – Emp number of the person to who has assigned this workorder to some one else
+- `ASSIGNED_ON_DATE` (DATE) – Date on which this work order was assigned to someone else
+- `ASSIGNED_TO` (NUMBER) – Emp number of the person to whom this work order is assigned to
+- `TAKEN_BY` (NUMBER) – Empnumber of the person who has accepted this workorder
+- `TAKEN_DATE` (DATE) – Date on which an employee has accepted this workorder
+- `RELEASED_BY` (NUMBER) – Emp number of the person who has released this workorder
+- `RELEASED_DATE` (DATE) – Date on which a work orderwas released
+- `COMPLETED_BY` (NUMBER) – Emp number of the person who has completed the workorder
+- `COMPLETED_DATE` (DATE) – Date on which the work order was completed
+- `DUE_DATE` (DATE) – Date by which the work order is supposed to be completed
+- `SHOW_ON` (DATE) – Scheduled workorder .reminder to display on date
+- `TOTAL_LABOR_COST` (NUMBER) – Calculated Labor cost spent for this workorder
+- `TOTAL_PARTS_COST` (NUMBER) – Calculate total parts cost spent for this workorder
+- `USER_EXT` (VARCHAR2) – Extension of the user
+- `DEPT_OF_ACTION` (VARCHAR2) – Dept to which the employee who created the work order belongs
+- `GUEST_ROOM_YN` (VARCHAR2) – Whether the work order is from a guest room
+- `PRIORITY_CHANGED_YN` (VARCHAR2) – Whether the priority was manually changed or not
+- `EST_TIME_TO_COMPLETE` (NUMBER) – Time estimated to complete the work order
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `CATEGORY_CODE` (VARCHAR2) – Work category to which the work order/task belongs to
+- `PARENT_WO_NUMBER` (NUMBER) – Wo_number to which current work order is a sub work ordergenerated work_order number
+- `STATUS_CODE` (VARCHAR2) – Status of a work order, also used for Meeting Requests.
+- `TASK_CODE` (NUMBER) – The actual task code(work to be performed)
+- `TASKITEM_NUMBER` (NUMBER) – Preventive Maintenance Task No. which was generated as this workorder automatically
+- `TYPE_CODE` (VARCHAR2) **NOT NULL** – Type of work order
+- `PLANT_ITEM_CODE` (VARCHAR2) – Plant asset name on which work order was created
+- `EST_UOT_CODE` (VARCHAR2) – Unit of time for estimated time
+- `ROOM` (VARCHAR2) – Room(sort of location)  where the work order needs to be worked on
+- `GUEST_ORIGINATED_YN` (VARCHAR2) – Whether the work order is guest originated or not
+- `START_DATE` (DATE) – Activity Start Date/Time
+- `END_DATE` (DATE) – Activity End Date/Time
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `PRIVATE_YN` (VARCHAR2) – Private workorder/activity?
+- `FO_ROOM_STATUS` (VARCHAR2) – Room status at the tome of creation of work order if it happens to be in a room
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `DOWNLOAD_RESORT` (VARCHAR2) – Resort which has downloaded the record
+- `DOWNLOAD_DATE` (DATE) – Date on which the record was downloaded
+- `DOWNLOAD_SREP` (NUMBER) – Owner of the record who downloaded.
+- `UPLOAD_DATE` (DATE) – Date the record was uploaded
+- `LAPTOP_CHANGE` (NUMBER) – Laptop change indicator
+- `TRACECODE` (VARCHAR2) – Activity Trace Code
+- `SURVEY_ID` (NUMBER) – Linked Survey ID
+- `INACTIVE_DATE` (DATE) – Date this record was inactivated
+- `ATTENDEES` (NUMBER) – Number of attendees for the spa activity
+- `EXTERNAL_SYSTEM_ID` (VARCHAR2) – External System ID.
+- `EXTERNAL_SYSTEM` (VARCHAR2) – External System Code.
+- `SEND_METHOD` (VARCHAR2)
+- `COMPLETED_YN` (VARCHAR2)
+- `ACT_CLASS` (VARCHAR2) – Activity Class like TODO, APPOINTMENT
+- `AUTHOR` (NUMBER) – Author of the activity.
+- `ATTACHMENT` (BLOB) – Stores attachments.
+- `GENERATED_BY_FREQ_ID` (NUMBER) – The frequency ID which generated this activity.
+- `BFILE_LOCATOR` (BFILE) – Holds the BFILE locator for the file this record is pointing to.
+- `EST_RM_NIGHTS` (NUMBER) – Store the estimated room nights for Campaign Management.
+- `EST_RM_REVENUE` (NUMBER) – Stores the estimated room revenue for Campaign Management.
+- `EST_CAT_REVENUE` (NUMBER) – Stores the estimated catering revenue for Campaign Management.
+- `EST_OTHER_REVENUE` (NUMBER) – Stores the estimated other revenue for Campaign Management.
+- `REQUEST_TEMPLATE_ID` (NUMBER) – Stores the request template ID for Campaign Management.
+- `REQUEST_TYPE_ID` (VARCHAR2) – Stores the request type ID for Campaign Management
+- `CAMPAIGN_STATUS_CODE` (VARCHAR2) – Stores the status codes for Campaign Management
+- `GENERATED_BY_CAMPAIGN` (VARCHAR2) – Indicates if a Campain generated this activity.
+- `RESULT` (VARCHAR2) – Activity result. This field is available when activity is completed.
+- `REQUEST_TYPE_TEMPLATES_ID` (NUMBER) – Stores the Campaign Type Template ID used for a campaign.
+- `NOTIFIED_YN` (VARCHAR2) – Has the user been notified about this activity ?
+- `DEPOSIT_AMOUNT` (NUMBER) – Deposit Amount taken for the Work Order.
+- `DEPOSIT_OWNER` (VARCHAR2) – Owner of the Deposit. It can be Opera (O) or Cencept (C).
+- `ACTIVITY_AMOUNT` (NUMBER) – Total amount for the specific Activity.
+- `GUEST_TYPE` (VARCHAR2) – Identify Guest Type For Activity Bookings.
+- `ATTACHMENT_LOCATION` (VARCHAR2) – Indicates the attachment storage location: BFILE or BLOB.
+- `LOCATION_CODE` (VARCHAR2) – Location where work needs to be done
+- `PRIORITY_CODE` (VARCHAR2) – Priority of the current work order
+- `MINUTES_BEFORE_ALERT` (NUMBER) – Number of minutes before the activity start time, when the alert will be raised.
+- `GLOBAL_YN` (VARCHAR2) – Indicates a Global Attachment visible to all properties.
+- `TIMEZONE_CONVERTED_YN` (VARCHAR2) – Indicated if the activity times are converted to database time zone.
+- `ORIG_WO_NUMBER` (NUMBER) – Stores the original WORK_NUMBER prior to a migration.
+- `PROPOSAL_SENT_DATE` (DATE) – The date/time when the proposal was last send out in webProposal for this activity.
+- `PROPOSAL_VIEW_TOKEN` (VARCHAR2) – The webProposal token to view the proposal.
+- `CHAIN_CODE` (VARCHAR2) – Chain code.
+- `HIGH_PRIORITY_YN` (VARCHAR2) – Whether the work order is having high priority or not.
+- `EMAIL_ATTACHMENT_ID` (NUMBER) – Email Attachment ID for external emails.
+- `SENDER_EMAIL` (VARCHAR2) – Sender's email for external emails.
+- `SENDER_LASTNAME` (VARCHAR2) – Sender's last name for external emails.
+- `SENDER_FIRSTNAME` (VARCHAR2) – Sender's first name for external emails.
+- `RECIPIENTS` (VARCHAR2) – List of Email TO: recipients separated by ";".
+- `HAS_ATTACHMENTS_YN` (VARCHAR2) – Indicates if the Email body has attachments included.
+- `DATABASE_ID` (VARCHAR2) – Central system database ID.
+- `ATTACHMENT_OWNER` (VARCHAR2) – Owner who created this attachment. [ACCOUNT, CONTACT, ACTIVITY or BOOKING]
+- `REASON_CODE` (VARCHAR2) – The reason for various actions; (REL-release, CAN-cancelled)
+- `DEPENDING_ON_WO_NUMBER` (NUMBER) – This defines the oprder of execution between two sub work orders as one of them may be dependent on the other.
+- `INTERNAL_YN` (VARCHAR2) – Identifies an activity as local to not get transported via OXI.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.STATUS$CODE.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.STATUS_CODE **constraint** OPERA.STATUS$CODE.STATUS_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.TASKITEMS.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.TASKITEM_NUMBER **constraint** OPERA.TASKITEMS.TASKITEM_NUMBER (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.TASK_TYPES.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.TYPE_CODE **constraint** OPERA.TASK_TYPES.TYPE_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.PRIORITIES.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.PRIORITY_CODE **constraint** OPERA.PRIORITIES.PRIORITY_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.REASONS.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.REASON_CODE **constraint** OPERA.REASONS.REASON_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.WORK_CATEGORIES.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.CATEGORY_CODE **constraint** OPERA.WORK_CATEGORIES.CATEGORY_CODE (confidence 0.9)
+- OPERA.WORKORDER_PAGER.RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.WORKORDER_PAGER.WO_NUMBER **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.PARTS_USED.WO_NUMBER **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.PARTS_USED.RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.LABOR_USED.WO_NUMBER **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.LABOR_USED.RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.ACTIVITY$LINK.ACT_ID **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.ACTIVITY$LINK.ACT_RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS_RESV.RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.ROOM_INSPECTION_DETAILS.RESORT **constraint** OPERA.WORK_ORDERS.RESORT (confidence 0.9)
+- OPERA.ROOM_INSPECTION_DETAILS.WO_GENERATED **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.WORK_ORDERS.PARENT_WO_NUMBER **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.TASKS.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.TASK_CODE **constraint** OPERA.TASKS.TASK_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.RESORT **constraint** OPERA.LOCATIONS.RESORT (confidence 0.9)
+- OPERA.WORK_ORDERS.LOCATION_CODE **constraint** OPERA.LOCATIONS.LOCATION_CODE (confidence 0.9)
+- OPERA.WORK_ORDERS.REQUEST_TYPE_TEMPLATES_ID **constraint** OPERA.REQUEST_TYPE_TEMPLATES.ID (confidence 0.9)
+- OPERA.WORK_ORDERS_RESV.WO_NUMBER **constraint** OPERA.WORK_ORDERS.WO_NUMBER (confidence 0.9)

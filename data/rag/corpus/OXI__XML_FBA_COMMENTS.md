@@ -1,0 +1,9 @@
+# OXI.XML_FBA_COMMENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ALLOTMENT_NOTE` (XML_ALLOTMENT_NOTE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

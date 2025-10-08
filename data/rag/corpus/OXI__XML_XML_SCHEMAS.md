@@ -1,0 +1,9 @@
+# OXI.XML_XML_SCHEMAS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `XML_SCHEMA` (XML_XML_SCHEMA)
+
+## Synonyms
+- opera (weight 4.789999999999991)

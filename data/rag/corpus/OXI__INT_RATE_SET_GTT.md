@@ -1,0 +1,70 @@
+# OXI.INT_RATE_SET_GTT
+
+## Columns
+- `PARENT` (NUMBER)
+- `KEYNUMBER` (NUMBER)
+- `REC_NUM` (NUMBER)
+- `RATE_SET_ID` (NUMBER)
+- `EXSTNG_RECORD` (VARCHAR2)
+- `RESORT` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `BEGIN_DATE` (DATE)
+- `END_DATE` (DATE)
+- `DAY1` (VARCHAR2)
+- `DAY2` (VARCHAR2)
+- `DAY3` (VARCHAR2)
+- `DAY4` (VARCHAR2)
+- `DAY5` (VARCHAR2)
+- `DAY6` (VARCHAR2)
+- `DAY7` (VARCHAR2)
+- `CURRENCY_CODE` (VARCHAR2)
+- `AMOUNT_1` (NUMBER)
+- `AMOUNT_2` (NUMBER)
+- `AMOUNT_3` (NUMBER)
+- `AMOUNT_4` (NUMBER)
+- `AMOUNT_5` (NUMBER)
+- `ADULT_CHARGE` (NUMBER)
+- `CHILDREN_CHARGE` (NUMBER)
+- `CHILD_CHARGE_1` (NUMBER)
+- `CHILD_CHARGE_2` (NUMBER)
+- `CHILD_CHARGE_3` (NUMBER)
+- `RATES_ACTIVE_YN` (VARCHAR2)
+- `MARKET_CODE` (VARCHAR2)
+- `SOURCE_CODE` (VARCHAR2)
+- `INSERT_USER` (NUMBER)
+- `UPDATE_USER` (NUMBER)
+- `INSERT_DATE` (DATE)
+- `UPDATE_DATE` (DATE)
+- `CHILD_OWN_CHARGE_1` (NUMBER)
+- `CHILD_OWN_CHARGE_2` (NUMBER)
+- `CHILD_OWN_CHARGE_3` (NUMBER)
+- `CHILD_OWN_CHARGE_4` (NUMBER)
+- `TIER_ID` (NUMBER)
+- `INACTIVE_DATE` (DATE) – Based on Inactive Date, delete or keep the rate set records in OPERA
+- `MIN_CHILDREN_FOR_FREE_STAY` (NUMBER) – Column added by OVOS, used to calculate free Nights and free children based on number of nights stayed, it corresponds to payingChildren tag in XML
+- `NUM_CHILDREN_STAY_FREE` (NUMBER) – Column added by OVOS, used to calculate free Nights and free children based on number of nights stayed, it corresponds to freeChildren tag in XML
+- `ADULTS_THRESHOLD` (NUMBER) – Threshold for number of adults on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `CHILDREN_THRESHOLD` (NUMBER) – Threshold for number of children on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `OCCUPANTS_THRESHOLD` (NUMBER) – Threshold for number of occupants on a reservation. Additional charge will be added when reservation exceeds this threshold.
+- `ADULTS_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for adults when the number of adults, on the reservation, exceed the adult threshold.
+- `CHILDREN_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for children when the number of children, on the reservation, exceed the children threshold.
+- `OCCUPANTS_THRESHOLD_CHARGE` (NUMBER) – Amount used to calculate price for occupants when the number of occupants, on the reservation, exceed the occupant threshold.
+- `ADV_BASE_FLT_PCT` (VARCHAR2) – Calculate as Flat [FLT] or Percentage [PCT] amount of the advanced dynamic base rate code.
+- `ADV_BASE_AMOUNT` (NUMBER) – Indicates either Flat amount or Percentage increase or decrease from the advanced dynamic base rate.
+- `POINTS_REQUIRED` (NUMBER) – Redemption points required, used only for Redemption rate codes.
+- `CHILD_EXC_THRESHOLD_1` (VARCHAR2) – Exclude child 1 count, used while calculating the total occupants threshold excess amount.
+- `CHILD_EXC_THRESHOLD_2` (VARCHAR2) – Exclude child 2 count, used while calculating the total occupants threshold excess amount.
+- `CHILD_EXC_THRESHOLD_3` (VARCHAR2) – Exclude child 3 count, used while calculating the total occupants threshold excess amount.
+- `BAR_YN` (VARCHAR2) – Indicates that the current rate set should be based on the BAR rate code.
+- `BAR_AMOUNT` (NUMBER) – Stores the Percentage or Amount difference between BAR Rate code and this Rate Code.
+- `BAR_FLT_PCT` (VARCHAR2) – Identifies if the amount column represents a Flat [FLT] or Percentage [PCT] value.
+- `BAR_ROUNDING` (VARCHAR2) – Identifies the rounding formula for the BBAR Rate calculation.
+- `MINIMUM_AMOUNT_1` (NUMBER) – Minimum rate amount value for 1 adult.
+- `MINIMUM_AMOUNT_2` (NUMBER) – Minimum rate amount value for 2 adults.
+- `MAXIMUM_AMOUNT_1` (NUMBER) – Maximum rate amount value for 1 adult.
+- `MAXIMUM_AMOUNT_2` (NUMBER) – Maximum rate amount value for 2 adults.
+- `ADV_DAILY_BASE_RATE_CODE` (VARCHAR2) – Identifies the Advanced Daily Base Rate Code from which this rate detail was copied.
+- `ADV_BASE_COMPARE_YN` (VARCHAR2) – Identifies if during an Availability check the calculated based amount should be compared to the rate detail of BAR rate code.
+
+## Synonyms
+- opera (weight 4.789999999999991)

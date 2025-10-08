@@ -1,0 +1,9 @@
+# OXI.XML_REMOTE_OWNERS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `REMOTE_OWNER` (XML_REMOTE_OWNER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

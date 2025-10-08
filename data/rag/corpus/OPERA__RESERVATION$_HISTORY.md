@@ -1,0 +1,263 @@
+# OPERA.RESERVATION$_HISTORY
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `COMPUTED_RESV_STATUS` (VARCHAR2) – Arrived value of the Reservation Status.
+- `RESV_STATUS` (VARCHAR2) – This is a status of the reservation.
+- `ARRIVAL` (DATE) – Arrival Date of the Reservation.
+- `ARRIVAL_TIME` (VARCHAR2) – Arrival Time of the Reservation.
+- `NIGHTS` (NUMBER) – Total number of  Nights the guest stayed in that hotel for that reservation.
+- `DEPARTURE` (DATE) – The day the guest check out from the Hotel.
+- `DEPARTURE_TIME` (VARCHAR2) – The actual time the guest departed or checked out from the Hotel.
+- `CONFIRMATION_LETTER` (VARCHAR2) – Confirmation letter name is stored.
+- `PAYMENT_METHOD` (VARCHAR2) – The method of payment.
+- `WL_PRIORITY` (VARCHAR2) – Waiting List Priority Reason Code.
+- `PRINT_RATE_YN` (VARCHAR2) – Used only in case of conversion.
+- `CONFIRMATION_NO` (VARCHAR2) – The confirmation number for the Reservation made.
+- `GUEST_NAME` (VARCHAR2) – Last name of the Guest who stayed in this hotel for this reservation.
+- `SGUEST_NAME` (VARCHAR2) – Upper case of Last name of the Guest who stayed in this hotel for this reservation.This is for the Search purposes.
+- `GUEST_FIRST_NAME` (VARCHAR2) – First name of the Guest who stayed in this hotel for this reservation.
+- `SFIRST_GUEST_NAME` (VARCHAR2) – Upper case of First name of the Guest who stayed in this hotel for this reservation. This is used  forthe Search purposes.
+- `GUEST_TITLE` (VARCHAR2) – Title of the Guest. (Mr. , Mrs. , Dr. etc.)
+- `GUEST_MIDDLE_NAME` (VARCHAR2) – Middle name of the Guest who stayed in this hotel for this reservation.
+- `GUEST_LANGUAGE` (VARCHAR2) – The code of the Guest Language,  for reporting purposes.
+- `GUEST_LANGUAGE_DESC` (VARCHAR2) – The Description of the Language Code. Used only during the Conversion process.
+- `GUEST_PHONE` (VARCHAR2) – Not used.
+- `GUEST_COUNTRY` (VARCHAR2) – Not used.
+- `GUEST_NAME_ID` (NUMBER) **NOT NULL** – The Name Id the Guest who is staying for this reservation.
+- `NAME_USAGE_TYPE` (VARCHAR2) **NOT NULL** – To store the Guest type.
+- `ROOM_PLAN_COLOR` (VARCHAR2) – The color to display this reservation on room grid displays.Used only in the Conversion Process.
+- `DO_NOT_MOVE_ROOM` (VARCHAR2) – Not used.
+- `FIXED_RATE_YN` (VARCHAR2) – Not used.
+- `ARRIVAL_TRANSPORT_TYPE` (VARCHAR2) – This is the mode of transportation.
+- `ARRIVAL_STATION_CODE` (VARCHAR2) – This is the Identification of guest arrival station.
+- `ARRIVAL_CARRIER_CODE` (VARCHAR2) – Guest's carrier code for arrival.
+- `ARRIVAL_TRANSPORT_CODE` (VARCHAR2) – The transportation code number.
+- `ARRIVAL_DATE_TIME` (DATE) – Guest's arrival date and time for each reservation.
+- `ARRIVAL_ESTIMATE_TIME` (DATE) – This is the arrival estimate time of the carrier or mode of transport.
+- `ARRIVAL_TRANPORTATION_YN` (VARCHAR2) – Indicates if arrival transportion is required or not ? Y/N.
+- `ARRIVAL_COMMENTS` (VARCHAR2) – Comments regarding arrival of the guest.
+- `DEPARTURE_TRANSPORT_TYPE` (VARCHAR2) – This is the mode of transportation for the departure of the guest.
+- `DEPARTURE_STATION_CODE` (VARCHAR2) – This is the Identification of guest departure station.
+- `DEPARTURE_CARRIER_CODE` (VARCHAR2) – Guest's carrier code for departure.
+- `DEPARTURE_TRANSPORT_CODE` (VARCHAR2) – The transportation code number.
+- `DEPARTURE_DATE_TIME` (DATE) – Guest's departure date and time for each reservation.
+- `DEPARTURE_ESTIMATE_TIME` (DATE) – This is the departure estimate time of the carrier or mode of transport.
+- `DEPARTURE_TRANSPORTATION_YN` (VARCHAR2) – Indicates if departure transportion is required or not ? Y/N.
+- `DEPARTURE_COMMENTS` (VARCHAR2) – Comments regarding departure of the guest.
+- `PHONE_ID` (NUMBER) – Unique key for referring the Guest's primary Phone number.
+- `ADDRESS_ID` (NUMBER) – Unique key for referring the Guest's primary Address.
+- `CANCELLATION_NO` (NUMBER) – Both cancellation number and confirmation number are based on user defined algorithms and is customized at site .
+- `CANCELLATION_DATE` (DATE) – Date on which the reservation was canceled.
+- `CANCELLATION_REASON_CODE` (VARCHAR2) – Reason for the Cancellation.
+- `WL_REASON_CODE` (VARCHAR2) – Waiting List Reason Code.
+- `UDFN10` (NUMBER) – User-Defined Number Field.
+- `CREDIT_CARD_TYPE` (VARCHAR2) – The credit card code if the payment method is by credit card (VA = VISA, MS = MASTER, AX = AMEX etc.).
+- `POSTING_ALLOWED_YN` (VARCHAR2) – Used only in case of conversion.
+- `ORIGINAL_END_DATE` (VARCHAR2) – - Retrofitted
+- `GUARANTEE_CODE` (VARCHAR2) – Guarantee code for the guest's reservation.
+- `GUARANTEE_CODE_DESC` (VARCHAR2) – The Description of the Guarantee code.
+- `COMMENTS` (VARCHAR2) – Not used.
+- `SPECIAL_REQUESTS` (VARCHAR2) – Preferences for the reservation requested by the Guest.
+- `PRODUCTS` (VARCHAR2) – Not used.
+- `CONSUMER_YN` (VARCHAR2) – Future use . Indicates if a consumer of the product is in reservation_detail.
+- `INTERMEDIARY_YN` (VARCHAR2) – Not used.
+- `PARENT_RESV_NAME_ID` (NUMBER) – This reservation name id connects this reservation with its parent reservation.
+- `PARTY_CODE` (VARCHAR2) – Not Used.
+- `CREDIT_LIMIT` (NUMBER) – Not used.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `NAME_TAX_TYPE` (VARCHAR2) – Not used.
+- `ADULTS` (NUMBER) – Number of Adults who stayed in the hotel for this reservation.
+- `CHILDREN` (NUMBER) – Number of children who stayed in the hotel for this reservation.
+- `SHARE_AMOUNT` (NUMBER) – The daily rate of the room for which the guest stayed during this reservation.
+- `MY_ROOM_RATE` (NUMBER) – Not used.
+- `SHARE_PRCNT` (NUMBER) – Not used.
+- `COMPANY_ID` (NUMBER) – The ID of the Company attached to that reservation, if any.
+- `COMPANY_NAME` (VARCHAR2) – The Name of the Company attached to that reservation, if any.
+- `TRAVEL_AGENT_NAME` (VARCHAR2) – The Name of the Travel Agent attached to that reservation, if any.
+- `TRAVEL_AGENT_ID` (NUMBER) – The ID of the Travel Agent attached to that reservation, if any.
+- `GROUP_NAME` (VARCHAR2) – The Name of the Group attached to that reservation, if any.
+- `GROUP_ID` (NUMBER) – The ID of the Group attached to that reservation, if any.
+- `SOURCE_NAME` (VARCHAR2) – The Name of the Source attached to that reservation, if any.
+- `SOURCE_ID` (NUMBER) – The ID of the Source attached to that reservation, if any.
+- `ORIGIN_OF_BOOKING` (VARCHAR2) – Similar to market code but shows the origin like local market or intranet, etc.
+- `ORIGIN_OF_BOOKING_DESC` (VARCHAR2) – Description of the Origin of Booking code.
+- `MARKET_CODE` (VARCHAR2) – Identifies the market segment associated with the rate code on the reservation.
+- `MARKET_DESC` (VARCHAR2) – Description of the Market Code.
+- `RATE_CODE` (VARCHAR2) – The rate code of the rate selected for this reservation segment.
+- `ALLOTMENT_HEADER_ID` (NUMBER) – This column is used to identify whether it is a Group reservation or not. It is also used as a link to the Groups module.
+- `BLOCK_CODE` (VARCHAR2) – Block Code of a Group reservation, if this reservation is a group reservation.
+- `ROOM_CATEGORY` (VARCHAR2) – The room category that is booked for this reservation segment.
+- `ROOM_CATEGORY_LABEL` (VARCHAR2) – The Description of the room category that is booked for this reservation segment.
+- `BOOKED_ROOM_CATEGORY` (VARCHAR2) – This column holds the category of the room category originally booked, not necessarily the one in which the guest stayed.
+- `UDFC09` (VARCHAR2) – User defined Character Field.
+- `ACTUAL_CHECK_IN_DATE` (DATE) – The actual date the guest checked into the hotel for that Reservation.
+- `ACTUAL_CHECK_OUT_DATE` (DATE) – The actual date the guest checked out from the hotel for that Reservation.
+- `ROOM` (VARCHAR2) – The Room Number in which the Guest stayed during this reservation.
+- `ORIGINAL_BASE_RATE` (NUMBER) – Not used.
+- `BASE_RATE_AMOUNT` (NUMBER) – The rate to charge the guest, before any discounts.
+- `ROOM_COST` (NUMBER) – Not used.
+- `EFFECTIVE_RATE_AMOUNT` (NUMBER) – Not used.
+- `CURRENCY_CODE` (VARCHAR2) – Idendifies the currency code in which the reservation was confirmed.
+- `EXCHANGE_RATE` (NUMBER) – The exchange rate in effect when this reservation was confirmed.
+- `RESERVATION_DATE` (DATE) **NOT NULL** – The date on which this reservation was made (booked).
+- `HAS_ANY_SHARE_FIXED_RATE_YN` (VARCHAR2) – Not used.
+- `SHARE_ID` (NUMBER) – This column identifies any shared reservations existing with this reservation. The Corresponding Share id is stored in this column.
+- `SYS_STATUS` (CHAR) – Not used.
+- `MULTIPLE_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_ROOM_CATEGORY_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_ROOM_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_BOOKED_ROOM_CAT_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_RATE_CODE_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_MARKET_CODE_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_ORIGIN_OF_BOOKING_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_SHARE_AMOUNT_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_ADULTS_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_CHILDREN_YN` (VARCHAR2) – Not used.
+- `SHARED_YN` (VARCHAR2) – Identifies if this reservation is shared or not. Y/N
+- `ACCOMPANYING_YN` (VARCHAR2) – Identifies if this reservation has accompanying guests Y/N
+- `MESSAGE_YN` (VARCHAR2) – Identifies if there were any messages for the Guest on this reservation.
+- `TRACE_YN` (VARCHAR2) – Identifies if there were any traces for the Guest on this reservation.
+- `ROUTING_YN` (VARCHAR2) – Not used.
+- `LOCATOR_YN` (VARCHAR2) – Not used.
+- `MEALPLAN_YN` (VARCHAR2) – Not used.
+- `AUTHORISED_BILLING_YN` (VARCHAR2) – Not used.
+- `MULTIPLE_COMMENTS_YN` (VARCHAR2) – Not used.
+- `PREFERRED_ROOM_TYPE` (VARCHAR2) – Not used.
+- `LAST_ROOM` (VARCHAR2) – Not used.
+- `VIP` (VARCHAR2) – Not used.
+- `CONTACT_NAME_ID` (NUMBER) – Not used.
+- `CREDIT_CARD_ID` (NUMBER) – Unique identification of credit card that was used for this Reservation.
+- `FIXED_CHARGE` (NUMBER) – Not used.
+- `FB_REVENUE` (NUMBER) – Revenue earned by the Hotel from the Guest's usage of Food and Beverages.
+- `ROOM_REVENUE` (NUMBER) – Total Revenue earned by the Hotel due to the Guest's stay in the reserved room.
+- `TOTAL_REVENUE` (NUMBER) – Total Revenue earned by the Hotel for this reservation.
+- `UDFC01` (VARCHAR2) – User defined Character Field.
+- `UDFC02` (VARCHAR2) – User defined Character Field.
+- `UDFC03` (VARCHAR2) – User defined Character Field.
+- `UDFC04` (VARCHAR2) – User defined Character Field.
+- `UDFC05` (VARCHAR2) – User defined Character Field.
+- `UDFC06` (VARCHAR2) – User defined Character Field.
+- `UDFC07` (VARCHAR2) – User defined Character Field.
+- `UDFC08` (VARCHAR2) – User defined Character Field.
+- `PSUEDO_ROOM_TYPE` (VARCHAR2) – Not used.
+- `NO_OF_ROOMS` (NUMBER) – Number of Rooms reserved for this reservation.
+- `UDFC13` (VARCHAR2) – User defined Character Field.
+- `UDFC14` (VARCHAR2) – User defined Character Field.
+- `UDFC16` (VARCHAR2) – User defined Character Field.
+- `UDFC17` (VARCHAR2) – User defined Character Field.
+- `UDFC18` (VARCHAR2) – User defined Character Field.
+- `UDFC19` (VARCHAR2) – User defined Character Field.
+- `UDFC20` (VARCHAR2) – User defined Character Field.
+- `UDFC21` (VARCHAR2) – User defined Character Field.
+- `UDFC22` (VARCHAR2) – User defined Character Field.
+- `UDFC23` (VARCHAR2) – User defined Character Field.
+- `UDFC24` (VARCHAR2) – User defined Character Field.
+- `UDFC25` (VARCHAR2) – User defined Character Field.
+- `UDFC26` (VARCHAR2) – User defined Character Field.
+- `UDFC27` (VARCHAR2) – User defined Character Field.
+- `UDFC28` (VARCHAR2) – User defined Character Field.
+- `UDFC29` (VARCHAR2) – User defined Character Field.
+- `UDFC30` (VARCHAR2) – User defined Character Field.
+- `UDFC31` (VARCHAR2) – User defined Character Field.
+- `UDFC32` (VARCHAR2) – User defined Character Field.
+- `UDFC33` (VARCHAR2) – User defined Character Field.
+- `UDFC34` (VARCHAR2) – User defined Character Field.
+- `UDFC35` (VARCHAR2) – User defined Character Field.
+- `UDFC36` (VARCHAR2) – User defined Character Field.
+- `UDFC37` (VARCHAR2) – User defined Character Field.
+- `UDFC38` (VARCHAR2) – User defined Character Field.
+- `UDFC39` (VARCHAR2) – User defined Character Field.
+- `UDFC40` (VARCHAR2) – User defined Character Field.
+- `UDFD01` (DATE) – User-Defined Date field.
+- `UDFD02` (DATE) – - Retrofitted
+- `UDFD03` (DATE) – User-Defined Date field.
+- `UDFD04` (DATE) – User-Defined Date field.
+- `UDFD05` (DATE) – User-Defined Date field.
+- `UDFD06` (DATE) – User-Defined Date field.
+- `UDFD07` (DATE) – User-Defined Date field.
+- `UDFD08` (DATE) – User-Defined Date field.
+- `UDFD09` (DATE) – User-Defined Date field.
+- `UDFD10` (DATE) – User-Defined Date field.
+- `UDFD11` (DATE) – User-Defined Date field.
+- `UDFD13` (DATE) – User-Defined Date field.
+- `UDFD14` (DATE) – User-Defined Date field.
+- `UDFD15` (DATE) – User-Defined Date field.
+- `UDFD16` (DATE) – User-Defined Date field.
+- `UDFD17` (DATE) – User-Defined Date field.
+- `UDFD18` (DATE) – User-Defined Date field.
+- `UDFD19` (DATE) – User-Defined Date field.
+- `UDFD20` (DATE) – User-Defined Date field.
+- `UDFN01` (NUMBER) – User-Defined Number Field.
+- `UDFN02` (NUMBER) – User-Defined Number Field.
+- `UDFN03` (NUMBER) – User-Defined Number Field.
+- `UDFN04` (NUMBER) – User-Defined Number Field.
+- `UDFN05` (NUMBER) – User-Defined Number Field.
+- `UDFN06` (NUMBER) – User-Defined Number Field.
+- `UDFN07` (NUMBER) – User-Defined Number Field.
+- `UDFN08` (NUMBER) – User-Defined Number Field.
+- `UDFN09` (NUMBER) – User-Defined Number Field.
+- `UDFC11` (VARCHAR2) – User defined Character Field.
+- `UDFC12` (VARCHAR2) – User defined Character Field.
+- `UDFN14` (NUMBER) – User-Defined Number Field.
+- `UDFN15` (NUMBER) – User-Defined Number Field.
+- `UDFN16` (NUMBER) – User-Defined Number Field.
+- `UDFN17` (NUMBER) – User-Defined Number Field.
+- `UDFN18` (NUMBER) – User-Defined Number Field.
+- `UDFN19` (NUMBER) – User-Defined Number Field.
+- `UDFN20` (NUMBER) – User-Defined Number Field.
+- `UDFN21` (NUMBER) – User-Defined Number Field.
+- `UDFN22` (NUMBER) – User-Defined Number Field.
+- `UDFN23` (NUMBER) – User-Defined Number Field.
+- `UDFN24` (NUMBER) – User-Defined Number Field.
+- `UDFN25` (NUMBER) – User-Defined Number Field.
+- `UDFN26` (NUMBER) – User-Defined Number Field.
+- `UDFN27` (NUMBER) – User-Defined Number Field.
+- `UDFN28` (NUMBER) – User-Defined Number Field.
+- `UDFN29` (NUMBER) – User-Defined Number Field.
+- `UDFN31` (NUMBER) – User-Defined Number Field.
+- `UDFN32` (NUMBER) – User-Defined Number Field.
+- `UDFN33` (NUMBER) – User-Defined Number Field.
+- `UDFN34` (NUMBER) – User-Defined Number Field.
+- `UDFN35` (NUMBER) – User-Defined Number Field.
+- `UDFN36` (NUMBER) – User-Defined Number Field.
+- `UDFN37` (NUMBER) – User-Defined Number Field.
+- `UDFN38` (NUMBER) – User-Defined Number Field.
+- `UDFN39` (NUMBER) – User-Defined Number Field.
+- `UDFN40` (NUMBER) – User-Defined Number Field.
+- `FF_TYPE` (VARCHAR2) – Frequent flyer type
+- `FF_NO` (VARCHAR2) – Frequent flyer number
+- `CRS_NO` (VARCHAR2) – Used in CRS Module.
+- `CANCELLED_BY` (NUMBER) – The user who canceled this Reservation.
+- `COMMISSION_PAID` (NUMBER) – Indicates the commission amount paid for this reservation.
+- `COMMISSION_HOLD_CODE` (VARCHAR2) – Indicates the reservation's commission hold code if the commission amount must be placed on hold in the commission module.
+- `PREPAID_COMMISSION` (NUMBER) – The amount of commission that was prepaid for this reservation. The Commission module uses this information in its commission calculations.
+- `CHANNEL` (VARCHAR2)
+- `NON_REVENUE` (NUMBER) – Non revenue amount
+- `CREDIT_CARD_EXP_DATE_STR` (VARCHAR2) – Encrypted credit card expiration date.
+- `TMP_CCN` (VARCHAR2) – Temporary Credit Card number.
+- `TMP_EDS` (VARCHAR2) – Temporary Expiry Date.
+- `BONUS_CHECK_ID` (NUMBER) – Identifier for the Bonus Check.
+- `GUID` (RAW) – Unique Row Identifier.
+- `UDFN12` (NUMBER) – User-Defined Number Field.
+- `UDFN13` (NUMBER) – User-Defined Number Field.
+- `CREDIT_CARD_NUMBER` (VARCHAR2) – The credit card number, if the payment method is by credit card (VISA, MASTER, AMEX).
+- `CREDIT_CARD_EXP_DATE` (DATE) – The credit card expiration date, if the payment method is credit card (VISA, MASTER, AMEX).
+- `WL_REASON_DESCRIPTION` (VARCHAR2) – Waiting List Reason Code Description.
+- `BOOKED_ROOM_CATEGORY_LABEL` (VARCHAR2) – This column holds the label (description) of room category originally booked, not necessarily the one in which the guest stayed.
+- `PAYMENT_AMOUNT` (NUMBER) – The amount payed by the guest or the respective person for this reservation.
+- `UDFC10` (VARCHAR2) – User defined Character Field.
+- `UDFC15` (VARCHAR2) – User defined Character Field.
+- `UDFD12` (DATE) – User-Defined Date field.
+- `UDFN11` (NUMBER) – User-Defined Number Field.
+- `UDFN30` (NUMBER) – User-Defined Number Field.
+- `MODIFY_YN` (VARCHAR2) – Indicates whether this record is entered by the archival (conversion) process or from the profile form. - Retrofitted
+- `RESV_NAME_ID` (NUMBER) **NOT NULL** – Reservation Name ID is a system-generated number. Part of composite primary key that uniquely identifies a reservation.
+- `EXTERNAL_REFERENCE` (VARCHAR2) – External Reference identifies the source from which the reservation originated, e.g., Central Reservation System (one for every hotel chain like Hilton , Starwood, etc.) and CRS transactions are sent to PMS .
+- `FINANCIALLY_RESPONSIBLE_YN` (VARCHAR2) – Indicates if the registered guest (direct guest) is the person from whom payment is to be recovered.
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,8 @@
+# OPERA.USER_CHAIN_ACCESS_LINK
+
+## Columns
+- `APP_USER_ID` (NUMBER) **NOT NULL**
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,16 @@
+# OXI.V6_GE_ITMR
+
+## Columns
+- `NAME_ORG` (VARCHAR2)
+- `ID_ORG` (VARCHAR2)
+- `HOURLY_YN_ORG` (CHAR)
+- `HOURS_ORG` (NUMBER)
+- `R_CODE_ORG` (VARCHAR2)
+- `ITM_LNK_ORG` (VARCHAR2)
+- `ID1` (NUMBER)
+- `ID2` (NUMBER)
+- `ID3` (NUMBER)
+- `ID4` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

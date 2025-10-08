@@ -1,0 +1,9 @@
+# OXI.XML_MEMBERSHIPS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `MEMBERSHIP` (XML_MEMBERSHIP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

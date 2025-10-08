@@ -1,0 +1,10 @@
+# WMSYS.WM$HINT_TABLE$
+
+## Columns
+- `HINT_ID` (NUMBER) **NOT NULL**
+- `VTID#` (NUMBER)
+- `HINT_TEXT` (VARCHAR2)
+- `WM$FLAG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

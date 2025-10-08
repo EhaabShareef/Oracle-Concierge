@@ -1,0 +1,8 @@
+# V5INFAP_UMS.CLIENT_PARAMETER
+
+## Columns
+- `CLIENT_ID` (VARCHAR2) **NOT NULL**
+- `PARAMETER_ID` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

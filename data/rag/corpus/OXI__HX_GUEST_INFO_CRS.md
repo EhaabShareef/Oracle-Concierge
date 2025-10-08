@@ -1,0 +1,19 @@
+# OXI.HX_GUEST_INFO_CRS
+
+## Columns
+- `CHECK_IN_FLAG` (CHAR)
+- `CRS_NUMBER` (VARCHAR2)
+- `SEGMENT_NUMBER` (NUMBER)
+- `STATIC_NUMBER` (NUMBER)
+- `ARRIVAL_DATE` (DATE)
+- `NO_OF_ROOMS` (NUMBER)
+- `NO_OF_NIGHTS` (NUMBER)
+- `ROOM_TYPE` (VARCHAR2)
+- `SHARE_IND` (CHAR)
+- `BLOCK_CODE` (NUMBER)
+- `GUEST_NAME` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `SEGMENTS` (NUMBER) – Number of segments for the same Confirmation# in External System snapshot.
+
+## Synonyms
+- opera (weight 4.789999999999991)

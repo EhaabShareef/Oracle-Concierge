@@ -1,0 +1,7 @@
+# GSMADMIN_INTERNAL.CHUNKDATA_TMP
+
+## Columns
+- `DATAFILE_NAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

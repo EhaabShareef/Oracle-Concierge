@@ -1,0 +1,15 @@
+# OPERA.GEM$EVENTGROUP
+
+## Columns
+- `GROUP_ID` (NUMBER) **NOT NULL** – GEM_EVENTGROUP_SEQNO
+- `BOOK_ID` (NUMBER) **NOT NULL** – Business Block ID
+- `DESCRIPTION` (VARCHAR2) – Group Description
+- `RESORT` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GEM$EVENTGROUP.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.GEM$EVENTGROUP.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.GEM$EVENT.GROUP_ID **constraint** OPERA.GEM$EVENTGROUP.GROUP_ID (confidence 0.9)

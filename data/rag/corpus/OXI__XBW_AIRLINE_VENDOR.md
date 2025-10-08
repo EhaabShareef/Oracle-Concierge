@@ -1,0 +1,11 @@
+# OXI.XBW_AIRLINE_VENDOR
+
+> XML Element: [AirlineVendor].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AIRLINE_VENDOR` (XBW_BWI_AIRLINE_VENDOR_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

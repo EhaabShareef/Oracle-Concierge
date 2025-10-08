@@ -1,0 +1,9 @@
+# OXI.XML_FB_AGENDAS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `FB_AGENDA` (XML_FB_AGENDA)
+
+## Synonyms
+- opera (weight 4.789999999999991)

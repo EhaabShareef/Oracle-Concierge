@@ -1,0 +1,164 @@
+# OPERA.ROOMING_LIST_IMPORT
+
+> Stores Rooming List Import in Opera
+
+## Columns
+- `ROOMING_LIST_ID` (NUMBER) **NOT NULL** – Primary Key from Sequence.
+- `BATCH_ID` (NUMBER) **NOT NULL** – Batch Id.
+- `RECORD_NUMBER` (VARCHAR2) **NOT NULL** – External Record Number.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property Code.
+- `BLOCK_CODE` (VARCHAR2) **NOT NULL** – Block Code.
+- `GUEST_LAST_NAME` (VARCHAR2) **NOT NULL** – Last Name of Guest.
+- `GUEST_FIRST_NAME` (VARCHAR2) – First name of Guest.
+- `GUEST_TITLE` (VARCHAR2) – Title of Guest.
+- `GUEST_FIRST_ALTERNATE_NAME` (VARCHAR2) – Alternate First Name of Guest.
+- `ADDRESS1` (VARCHAR2) – Address Line 1.
+- `ADDRESS2` (VARCHAR2) – Address Line 2.
+- `ADDRESS3` (VARCHAR2) – Address Line 3.
+- `ADDRESS4` (VARCHAR2) – Address Line 4.
+- `CITY` (VARCHAR2) – City.
+- `STATE` (VARCHAR2) – State Code.
+- `COUNTRY` (VARCHAR2) – Country Code.
+- `ZIP_CODE` (VARCHAR2) – Postal Code.
+- `EMAIL` (VARCHAR2) – Email.
+- `PHONE` (VARCHAR2) – Primary Phone Number.
+- `ARRIVAL_DATE` (DATE) **NOT NULL** – Arrival date between Block dates.
+- `DEPARTURE_DATE` (DATE) **NOT NULL** – Departure date between Block dates.
+- `ROOM_TYPE` (VARCHAR2) – Room Type in Opera
+- `NUMBER_ROOMS` (NUMBER) **NOT NULL** – Number of Rooms.
+- `NUMBER_ADULTS` (NUMBER) **NOT NULL** – Number of Adults.
+- `NUMBER_CHILDREN` (NUMBER) **NOT NULL** – Number of Children.
+- `CREDIT_CARD_ID` (NUMBER) – Link ID used to store Credit Card Info.
+- `SHARE_RECORD_NUMBER` (VARCHAR2) – Record number of Primary Shared Record.
+- `RESV_NAME_ID` (NUMBER) – Opera Reservation ID.
+- `INSERT_DATE` (DATE) – Date the Record was Inserted.
+- `INSERT_USER` (NUMBER) – User who Inserted the Record.
+- `UPDATE_DATE` (DATE) – Date the Record was Updated.
+- `LANGUAGE` (VARCHAR2) – Guest Language.
+- `NATIONALITY` (VARCHAR2) – Nationality of the Guest.
+- `VIP_CODE` (VARCHAR2) – VIP Status of the Guest.
+- `PASSPORT` (VARCHAR2) – Passport Number.
+- `ARRIVAL_TIME` (VARCHAR2) – Start time of reservation.
+- `DEPARTURE_TIME` (VARCHAR2) – End time of Reservation.
+- `ARRIVAL_TRANSPORT_CODE` (VARCHAR2) – The actual code no. of the arrival transportation
+- `ARRIVAL_TRANSPORT_TYPE` (VARCHAR2) – Guest's Mode of transportation.
+- `ARRIVAL_DATE_TIME` (DATE) – Scheduled arrival time of the transport
+- `DEPARTURE_CARRIER_CODE` (VARCHAR2) – This is Departure carrier code
+- `DEPARTURE_STATION_CODE` (VARCHAR2) – The name of the station where the guest is departing from.
+- `DEPARTURE_TRANSPORT_CODE` (VARCHAR2) – The actual code no of the departure transportation
+- `DEPARTURE_TRANSPORT_TYPE` (VARCHAR2) – This is the mode of departure transportation.
+- `DEPARTURE_TRANSPORTATION_YN` (VARCHAR2) – Is departure transportion is required or not ? Y/N
+- `DEPARTURE_DATE_TIME` (DATE) – This is the same as end date with time component.
+- `KEYWORD_TYPE` (VARCHAR2) – Derived value based on the Type of the profile for the Search purpose.
+- `KEYWORD` (VARCHAR2) – The keyword to search on.
+- `UDFC01` (VARCHAR2) – User defined charater column
+- `UDFC02` (VARCHAR2) – User defined charater column
+- `UDFC03` (VARCHAR2) – User defined charater column
+- `UDFC04` (VARCHAR2) – User defined charater column
+- `UDFC05` (VARCHAR2) – User defined charater column
+- `UDFC06` (VARCHAR2) – User defined charater column
+- `UDFC07` (VARCHAR2) – User defined charater column
+- `UDFC08` (VARCHAR2) – User defined charater column
+- `UDFC09` (VARCHAR2) – User defined charater column
+- `UDFC10` (VARCHAR2) – User defined charater column
+- `UDFC11` (VARCHAR2) – User defined charater column
+- `UDFC12` (VARCHAR2) – User defined charater column
+- `UDFC13` (VARCHAR2) – User defined charater column
+- `UDFC14` (VARCHAR2) – User defined charater column
+- `UDFC15` (VARCHAR2) – User defined charater column
+- `UDFC16` (VARCHAR2) – User defined charater column
+- `UDFC17` (VARCHAR2) – User defined charater column
+- `UDFC18` (VARCHAR2) – User defined charater column
+- `UDFC19` (VARCHAR2) – User defined charater column
+- `UDFC20` (VARCHAR2) – User defined charater column
+- `UDFC21` (VARCHAR2) – User defined charater column
+- `UDFC22` (VARCHAR2) – User defined charater column
+- `UDFC23` (VARCHAR2) – User defined charater column
+- `UDFC24` (VARCHAR2) – User defined charater column
+- `UDFC25` (VARCHAR2) – User defined charater column
+- `UDFC26` (VARCHAR2) – User defined charater column
+- `UDFC27` (VARCHAR2) – User defined charater column
+- `UDFC28` (VARCHAR2) – User defined charater column
+- `UDFC29` (VARCHAR2) – User defined charater column
+- `UDFC30` (VARCHAR2) – User defined charater column
+- `UDFC31` (VARCHAR2) – User defined charater column
+- `UDFC32` (VARCHAR2) – User defined charater column
+- `TA_RECORD_LOCATOR` (VARCHAR2) – TA Record Locator.
+- `BIRTH_DATE` (DATE) – Date of Birth.
+- `UDFC36` (VARCHAR2) – User defined charater column
+- `UDFC37` (VARCHAR2) – User defined charater column
+- `UDFC38` (VARCHAR2) – User defined charater column
+- `UDFC39` (VARCHAR2) – User defined charater column
+- `UDFC40` (VARCHAR2) – User defined charater column
+- `UDFN01` (NUMBER) – User defined number column
+- `UDFN02` (NUMBER) – User defined number column
+- `UDFN03` (NUMBER) – User defined number column
+- `UDFN04` (NUMBER) – User defined number column
+- `UDFN05` (NUMBER) – User defined number column
+- `UDFN06` (NUMBER) – User defined number column
+- `UDFN07` (NUMBER) – User defined number column
+- `UDFN08` (NUMBER) – User defined number column
+- `UDFN10` (NUMBER) – User defined number column
+- `UDFN11` (NUMBER) – User defined number column
+- `UDFN12` (NUMBER) – User defined number column
+- `UDFN13` (NUMBER) – User defined number column
+- `UDFN14` (NUMBER) – User defined number column
+- `UDFN15` (NUMBER) – User defined number column
+- `UDFN16` (NUMBER) – User defined number column
+- `UDFN17` (NUMBER) – User defined number column
+- `UDFN18` (NUMBER) – User defined number column
+- `UDFN19` (NUMBER) – User defined number column
+- `UDFN20` (NUMBER) – User defined number column
+- `UDFN21` (NUMBER) – User defined number column
+- `UDFN22` (NUMBER) – User defined number column
+- `UDFN23` (NUMBER) – User defined number column
+- `UDFN24` (NUMBER) – User defined number column
+- `UDFN25` (NUMBER) – User defined number column
+- `UDFN26` (NUMBER) – User defined number column
+- `UDFN27` (NUMBER) – User defined number column
+- `UDFN28` (NUMBER) – User defined number column
+- `UDFN29` (NUMBER) – User defined number column
+- `UDFN30` (NUMBER) – User defined number column
+- `UDFN31` (NUMBER) – User defined number column
+- `UDFN32` (NUMBER) – User defined number column
+- `UDFN33` (NUMBER) – User defined number column
+- `UDFN34` (NUMBER) – User defined number column
+- `UDFN35` (NUMBER) – User defined number column
+- `UDFN36` (NUMBER) – User defined number column
+- `UDFN37` (NUMBER) – User defined number column
+- `UDFN38` (NUMBER) – User defined number column
+- `UDFN39` (NUMBER) – User defined number column
+- `UDFN40` (NUMBER) – User defined number column
+- `UDFD01` (DATE) – User defined date column
+- `UDFD03` (DATE) – User defined date column
+- `UDFD04` (DATE) – User defined date column
+- `UDFD05` (DATE) – User defined date column
+- `UDFD06` (DATE) – User defined date column
+- `UDFD07` (DATE) – User defined date column
+- `UDFD08` (DATE) – User defined date column
+- `UDFD09` (DATE) – User defined date column
+- `UDFD10` (DATE) – User defined date column
+- `UDFD11` (DATE) – User defined date column
+- `UDFD12` (DATE) – User defined date column
+- `UDFD13` (DATE) – User defined date column
+- `UDFC34` (VARCHAR2) – User defined charater column
+- `UDFC35` (VARCHAR2) – User defined charater column
+- `UDFD17` (DATE) – User defined date column
+- `UDFD18` (DATE) – User defined date column
+- `UDFD19` (DATE) – User defined date column
+- `ARRIVAL_CARRIER_CODE` (VARCHAR2) – This is Arrival carrier code
+- `SPECIAL_REQUESTS` (VARCHAR2) – Comma delimited list of special request codes.
+- `UDFD15` (DATE) – User defined date column
+- `UDFD16` (DATE) – User defined date column
+- `GUEST_LAST_ALTERNATE_NAME` (VARCHAR2) – Alternate Last Name of Guest.
+- `UPDATE_USER` (NUMBER) – User who updated the Record.
+- `ARRIVAL_STATION_CODE` (VARCHAR2) – This is the Identification of guest arrival station.
+- `UDFC33` (VARCHAR2) – User defined charater column
+- `UDFN09` (NUMBER) – User defined number column
+- `UDFD02` (DATE) – User defined date column
+- `UDFD14` (DATE) – User defined date column
+- `UDFD20` (DATE) – User defined date column
+- `ARRIVAL_TRANPORTATION_YN` (VARCHAR2) – Is arrival transportion is required or not ? Y/N
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OJVMSYS.OJDS$PERMISSIONS$
+
+## Columns
+- `NODE` (NUMBER)
+- `TYPE` (NUMBER)
+- `SCHEMA` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

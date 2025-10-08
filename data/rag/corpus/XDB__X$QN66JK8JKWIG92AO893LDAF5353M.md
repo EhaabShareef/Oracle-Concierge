@@ -1,0 +1,10 @@
+# XDB.X$QN66JK8JKWIG92AO893LDAF5353M
+
+## Columns
+- `NMSPCID` (RAW)
+- `LOCALNAME` (VARCHAR2)
+- `FLAGS` (RAW)
+- `ID` (RAW)
+
+## Synonyms
+- opera (weight 4.789999999999991)

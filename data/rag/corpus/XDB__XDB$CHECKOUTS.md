@@ -1,0 +1,10 @@
+# XDB.XDB$CHECKOUTS
+
+## Columns
+- `VCRUID` (RAW) **NOT NULL**
+- `WORKSPACEID` (NUMBER) **NOT NULL**
+- `VERSION` (RAW)
+- `ACTID` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

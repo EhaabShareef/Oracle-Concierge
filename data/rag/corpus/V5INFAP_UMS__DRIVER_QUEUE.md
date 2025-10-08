@@ -1,0 +1,8 @@
+# V5INFAP_UMS.DRIVER_QUEUE
+
+## Columns
+- `DRIVER_NAME` (VARCHAR2)
+- `QUEUE_ID` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

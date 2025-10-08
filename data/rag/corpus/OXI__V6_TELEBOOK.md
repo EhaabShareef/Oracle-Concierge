@@ -1,0 +1,10 @@
+# OXI.V6_TELEBOOK
+
+## Columns
+- `NAME_ORG` (VARCHAR2)
+- `CATEGORY_ORG` (VARCHAR2)
+- `PHONE_ORG` (VARCHAR2)
+- `NOTES_ORG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

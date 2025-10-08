@@ -1,0 +1,8 @@
+# OXI.XML_CCOMMENT_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `CCOMMENT` (XML_CENTRAL_COMMENT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

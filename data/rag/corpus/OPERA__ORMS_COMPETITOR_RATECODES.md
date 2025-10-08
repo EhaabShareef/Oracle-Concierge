@@ -1,0 +1,23 @@
+# OPERA.ORMS_COMPETITOR_RATECODES
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – Property Code.
+- `SHOPPER_CODE` (VARCHAR2) **NOT NULL** – Shopper Code.
+- `COMPETITOR_RESORT` (VARCHAR2) **NOT NULL** – Competitor Property Code.
+- `TRAVELSITE_CODE` (VARCHAR2) **NOT NULL** – Travel Site Code.
+- `TRAVELSITE_RATE_CODE` (VARCHAR2) **NOT NULL** – Travel Site Rate Code.
+- `TRAVELSITE_RATE_DESC` (VARCHAR2) **NOT NULL** – Travel Site Rate Description.
+- `OPERA_RATE_CODE` (VARCHAR2) – Opera Rate Code.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.ORMS_COMPETITOR_RATECODES.RESORT **constraint** OPERA.ORMS_COMPETITOR_TRAVELSITES.RESORT (confidence 0.9)
+- OPERA.ORMS_COMPETITOR_RATECODES.SHOPPER_CODE **constraint** OPERA.ORMS_COMPETITOR_TRAVELSITES.SHOPPER_CODE (confidence 0.9)
+- OPERA.ORMS_COMPETITOR_RATECODES.COMPETITOR_RESORT **constraint** OPERA.ORMS_COMPETITOR_TRAVELSITES.COMPETITOR_RESORT (confidence 0.9)
+- OPERA.ORMS_COMPETITOR_RATECODES.TRAVELSITE_CODE **constraint** OPERA.ORMS_COMPETITOR_TRAVELSITES.TRAVELSITE_CODE (confidence 0.9)

@@ -1,0 +1,7 @@
+# V5INFAP_OPSS.JPS_ENTITY_LOCK
+
+## Columns
+- `ENTITY_KEY` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

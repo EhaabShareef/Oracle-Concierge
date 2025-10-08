@@ -1,0 +1,87 @@
+# OPERA.RESERVATION_STAT_DAY_SUM
+
+> Summary table for reservation statistics
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The Hotel Name or the Property Name for which this record applies. Part of Primary Key.
+- `BUSINESS_DATE` (DATE) **NOT NULL** – The Business Date for which the current record applies. Part of Primary Key.
+- `ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – The Room Category to which the current record applies. Part of Primary Key.
+- `ROOM_CLASS` (VARCHAR2) **NOT NULL** – Room Class
+- `MARKET_CODE` (VARCHAR2) **NOT NULL** – Market Code
+- `MARKET_MAIN_GROUP` (VARCHAR2) **NOT NULL** – Market group associated with this market code
+- `SOURCE_CODE` (VARCHAR2) **NOT NULL** – Source code
+- `SOURCE_MAIN_GROUP` (VARCHAR2) **NOT NULL** – Source group associated with this source code
+- `CHANNEL` (VARCHAR2) – Channel code that this record corresponds to.
+- `RATE_CODE` (VARCHAR2) – Rate Code that this record corresponds to.
+- `RATE_CATEGORY` (VARCHAR2) – Rate Category that this record corresponds to.
+- `COUNTRY` (VARCHAR2) – Country code from the primary address.
+- `REGION_CODE` (VARCHAR2) – Region code from the primary address.
+- `PSUEDO_ROOM_YN` (VARCHAR2) **NOT NULL** – Pseudo room Y/N
+- `STAY_ROOMS` (NUMBER) – Number of occupied rooms for the current record's key value.
+- `STAY_PERSONS` (NUMBER) – Number of guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+- `STAY_ADULTS` (NUMBER) – Number of adults for the current record's key value, excluding Canceled/No-Show Reservations.
+- `STAY_CHILDREN` (NUMBER) – Number of children for the current record's key value, excluding Canceled/No-Show Reservations.
+- `ADULTS_TAX_FREE` (NUMBER) – Number of tax free adults for the current record's key value, excluding Canceled/No-Show Reservations.
+- `CHILDREN_TAX_FREE` (NUMBER) – Number of tax free children for the current record's key value, excluding Canceled/No-Show Reservations.
+- `CRIBS` (NUMBER) – Number of cribs for the current record's key value.
+- `EXTRA_BEDS` (NUMBER) – Number of extra beds for the current record's key value, excluding Canceled/No-Show Reservations.
+- `ARR_ROOMS` (NUMBER) – Number of arrival rooms for the current record's key value.
+- `ARR_PERSONS` (NUMBER) – Number of arrival guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+- `DEP_ROOMS` (NUMBER) – Number of departure rooms for the current record's key value.
+- `CANCELLED_ROOMS` (NUMBER) – Total number of rooms for which the reservation was canceled by the guest for the current record's key value.
+- `CANCELLED_PERSONS` (NUMBER) – Total number of guests for which the reservation was canceled by the guest for the current record's key value.
+- `NO_SHOW_ROOMS` (NUMBER) – Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value.
+- `NO_SHOW_PERSONS` (NUMBER) – Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value.
+- `SINGLE_OCCUPANCY` (NUMBER) – Number of Rooms occupied by one (and only one) guest for the current record's key value.
+- `MULTIPLE_OCCUPANCY` (NUMBER) – Number of Rooms occupied by more than one guest for the current record's key value.
+- `ROOM_REVENUE` (NUMBER) – Total net room revenue amount for the current record's key value.
+- `FOOD_REVENUE` (NUMBER) – Total net food/beverage revenue amount for the current record's key value.
+- `OTHER_REVENUE` (NUMBER) – Total of net revenue for the current record's key value, that does not fall under room/food/beverage category.
+- `TOTAL_REVENUE` (NUMBER) – Total net revenue amount for the current record's key value.
+- `ROOM_TAX` (NUMBER) – Total tax amount earned through room charges for the current record's key value.
+- `FOOD_TAX` (NUMBER) – Total tax amount earned through food/beverage charges for the current record's key value.
+- `OTHER_TAX` (NUMBER) – Total tax amount earned through any charge other than room/food/beverage charge for the current record's key value.
+- `TOTAL_TAX` (NUMBER) – Total tax amount for the current record's key value.
+- `PACKAGE_ROOM_REVENUE` (NUMBER) – Total room revenue earned through packages for the current record's key value.
+- `PACKAGE_FOOD_REVENUE` (NUMBER) – Total food/beverage revenue earned through packages for the current record's key value.
+- `PACKAGE_TOTAL_REVENUE` (NUMBER) – Total revenue earned through packages for the current record's key value.
+- `NON_REVENUE` (NUMBER)
+- `PACKAGE_NON_REVENUE` (NUMBER)
+- `NON_REVENUE_TAX` (NUMBER)
+- `CASH_ROOM_NTS` (NUMBER) – Number of room nights on billing windows 1 to 8.
+- `COMP_ROOM_NTS` (NUMBER) – Number of room nights on comp billing windows 101 to 108.
+- `CASH_ROOM_REVENUE` (NUMBER) – Room revenue on windows 1 to 8.
+- `COMP_ROOM_REVENUE` (NUMBER) – Room revenue on comp windows 101 to 108.
+- `CHILDREN1` (NUMBER) – Number of persons in rate bucket 1.
+- `CHILDREN2` (NUMBER) – Number of persons in rate bucket 2.
+- `CHILDREN3` (NUMBER) – Number of persons in rate bucket 3.
+- `CHILDREN4` (NUMBER) – Number of persons in rate bucket 4.
+- `CHILDREN5` (NUMBER) – Number of persons in rate bucket 5.
+- `ADV_FOOD_REVENUE` (NUMBER) – Distributed Food Revenue
+- `ADV_NON_REVENUE` (NUMBER) – Distributed Non Revenue
+- `ADV_OTHER_REVENUE` (NUMBER) – Distributed Other Revenue
+- `ADV_ROOM_REVENUE` (NUMBER) – Distributed Room Revenue
+- `ADV_TOTAL_FOOD_TAX` (NUMBER) – Distributed Total food tax.
+- `ADV_TOTAL_NON_REVENUE_TAX` (NUMBER) – Distributed Total non-revenue tax.
+- `ADV_TOTAL_OTHER_TAX` (NUMBER) – Distributed Total other tax.
+- `ADV_TOTAL_REVENUE` (NUMBER) – Distributed Total Revenue
+- `DAY_USE_ROOMS` (NUMBER) – Total number of rooms with Day-Use reservations for the current record's key value, excluding canceled/no-show reservations.
+- `DAY_USE_PERSONS` (NUMBER) – Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value, excluding Canceled/No-Show Reservations.
+- `FLGD_FOOD_REVENUE` (NUMBER) – Flagged Total Food Revenue.
+- `FLGD_NON_REVENUE` (NUMBER) – Flagged Total Non Revenue
+- `FLGD_OTHER_REVENUE` (NUMBER) – Flagged Total Other Revenue.
+- `FLGD_TOTAL_ROOM_TAX` (NUMBER) – Flagged Total Room Tax.
+- `FLGD_TOTAL_FOOD_TAX` (NUMBER) – Flagged Total Food Tax.
+- `FLGD_TOTAL_NON_REVENUE_TAX` (NUMBER) – Flagged Total Non Revenue Tax.
+- `FLGD_TOTAL_OTHER_TAX` (NUMBER) – Flagged Total Other Tax.
+- `FLGD_TOTAL_REVENUE` (NUMBER) – Flagged Total Revenue.
+- `FLGD_TOTAL_TAX` (NUMBER) – Flagged Total Tax.
+- `GUID` (RAW) – Unique Row Identifier.
+- `ADV_TOTAL_TAX` (NUMBER) – Distributed Total Tax amount for the current record's key value.
+- `FLGD_ROOM_REVENUE` (NUMBER) – Flagged Total Room Revenue.
+- `PACKAGE_OTHER_REVENUE` (NUMBER) – Total revenue earned through packages for the current record's key value, that cannot be categorized as room/food/beverage revenue.
+- `ADV_TOTAL_ROOM_TAX` (NUMBER) – Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `DEP_PERSONS` (NUMBER) – Number of departure guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+
+## Synonyms
+- opera (weight 4.789999999999991)

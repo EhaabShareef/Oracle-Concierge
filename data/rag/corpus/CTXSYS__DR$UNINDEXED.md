@@ -1,0 +1,9 @@
+# CTXSYS.DR$UNINDEXED
+
+## Columns
+- `UNX_IDX_ID` (NUMBER) **NOT NULL**
+- `UNX_IXP_ID` (NUMBER) **NOT NULL**
+- `UNX_ROWID` (ROWID) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

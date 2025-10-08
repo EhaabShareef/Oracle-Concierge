@@ -1,0 +1,9 @@
+# OXI.XML_OOO_FUNCTION_SPACE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `OOO_FUNCTION_SPACE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

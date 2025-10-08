@@ -1,0 +1,9 @@
+# OXI.XML_ROOM_REVENUES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ROOM_REVENUE` (XML_ROOM_REVENUE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

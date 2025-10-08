@@ -1,0 +1,10 @@
+# OXI.INT_OXA_CMF_DEFAULTS
+
+## Columns
+- `SEQ_NO` (NUMBER) **NOT NULL**
+- `PARENT_SEQ_NO` (NUMBER) **NOT NULL**
+- `XML_COLUMN` (VARCHAR2) **NOT NULL**
+- `XML_VALUE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_RESORT_DATA
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RESORT_DATUM` (XML_RESORT_DATUM)
+
+## Synonyms
+- opera (weight 4.789999999999991)

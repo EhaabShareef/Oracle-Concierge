@@ -1,0 +1,116 @@
+# OPERA.RATE_CODE_STAT_DAILY
+
+> Summary table. This table stores for each property statistical information about rate codes on a daily basis. ( The Column Descriptions for this table are the same as for the table AGENT_STAT_DAILY )
+
+## Columns
+- `BUSINESS_DATE` (DATE) **NOT NULL** – The Business Date for which the current record applies. Part of Primary Key.
+- `ROOM_TYPE` (VARCHAR2) **NOT NULL** – The Room Category to which the current record applies. Part of Primary Key.
+- `RATE_CODE` (VARCHAR2) **NOT NULL** – Rate Code that this record corresponds to.
+- `RATE_CATEGORY` (VARCHAR2) **NOT NULL** – Rate Category that this record corresponds to.
+- `NO_OF_DEFINITIE_ROOMS` (NUMBER) – Number of Occupied rooms for the current record's key value.
+- `NO_OF_GUESTS` (NUMBER) – Number of Guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+- `DAY_USE_ROOMS` (NUMBER) – Total number of rooms with Day-Use reservations for the current record's key value, excluding canceled/no-show reservations.
+- `NO_SHOW_PERSONS` (NUMBER) – Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value.
+- `SINGLE_OCCUPANCY` (NUMBER) – Number of Rooms occupied by one (and only one) guest for the current record's key value.
+- `MULTIPLE_OCCUPANCY` (NUMBER) – Number of Rooms occupied by more than one guest for the current record's key value.
+- `TOTAL_ROOM_REVENUE` (NUMBER) – Total Room Revenue Amount for the current record's key value.
+- `TOTAL_F_B_REVENUE` (NUMBER) – Total Food/Beverage Revenue Amount for the current record's key value.
+- `TOTAL_OTHER_REVENUE` (NUMBER) – Total of All Revenue for the current record's key value, that does not fall under Room/Food/Beverage category.
+- `TOTAL_REVENUE` (NUMBER) – Total Revenue Amount for the current record's key value.
+- `TOTAL_ROOM_TAX` (NUMBER) – Total Tax amount earned through Room Charges for the current record's key value.
+- `TOTAL_F_B_TAX` (NUMBER) – Total Tax amount earned through Food/Beverage charges for the current record's key value.
+- `TOTAL_OTHER_TAX` (NUMBER) – Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value.
+- `TOTAL_TAX` (NUMBER) – Total Tax amount for the current record's key value.
+- `TOTAL_PACKAGE_ROOM_REVENUE` (NUMBER) – Total Room Revenue earned through Packages for the current record's key value.
+- `TOTAL_PACKAGE_F_B_REVENUE` (NUMBER) – Total Food/Beverage Revenue earned through Packages for the current record's key value.
+- `TOTAL_PACKAGE_REVENUE` (NUMBER) – Total Revenue earned through Packages for the current record's key value.
+- `NO_OF_DEFINITE_ROOMS_MTD` (NUMBER) – Month-To-Date value of the corresponding column in this table, without the _MTD suffix.
+- `NO_OF_GUESTS_MTD` (NUMBER) – Month-to-Date Number of Guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+- `DAY_USE_ROOMS_MTD` (NUMBER) – Month-To-Date Total number of rooms with Day-Use reservations for the current record's key value, excluding canceled/no-show reservations.
+- `DAY_USE_PERSONS_MTD` (NUMBER) – Month-to-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value, excluding Canceled/No-Show Reservations.
+- `CANCEL_ROMMS_MTD` (NUMBER) – Month-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value.
+- `NO_SHOW_ROOMS_MTD` (NUMBER) – Month-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value.
+- `NO_SHOW_PERSONS_MTD` (NUMBER) – Month-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value.
+- `SINGLE_OCCUPANCY_MTD` (NUMBER) – Month-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value.
+- `MULTIPLE_OCCUPANCY_MTD` (NUMBER) – Month-To-Date Number of Rooms occupied by more than one guest for the current record's key value.
+- `TOTAL_ROOM_REVENUE_MTD` (NUMBER) – Month-To-Date Total Room Revenue Amount for the current record's key value.
+- `TOTAL_F_B_REVENUE_MTD` (NUMBER) – Month-To-Date Total Food/Beverage Revenue Amount for the current record's key value.
+- `TOTAL_OTHER_REVENUE_MTD` (NUMBER) – Month-To-Date Total of All Revenue for the current record's key value, that does not fall under Room/Food/Beverage category.
+- `TOTAL_REVENUE_MTD` (NUMBER) – Month-To-Date Total Revenue Amount for the current record's key value.
+- `TOTAL_ROOM_TAX_MTD` (NUMBER) – Month-To-Date Total Tax amount earned through Room Charges for the current record's key value.
+- `TOTAL_F_B_TAX_MTD` (NUMBER) – Month-To-Date Total Tax amount earned through Food/Beverage charges, for the current record's key value.
+- `TOTAL_OTHER_TAX_MTD` (NUMBER) – Month-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value.
+- `CANCEL_ROMMS` (NUMBER) – Total number of rooms for which the reservation was canceled by the guest for the current record's key value.
+- `NO_SHOW_ROOMS` (NUMBER) – Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value.
+- `TOTAL_PACKAGE_REVENUE_MTD` (NUMBER) – Month-To-Date Total Revenue earned through Packages for the current record's key value.
+- `NO_OF_DEFINITE_ROOMS_YTD` (NUMBER) – Year-To-Date Number of Occupied rooms for the current record's key value.
+- `NO_OF_GUESTS_YTD` (NUMBER) – Year-To-Date Number of Guests ( Adults + Children ) for the current record's key value, excluding Canceled/No-Show Reservations.
+- `DAY_USE_ROOMS_YTD` (NUMBER) – Year-To-Date Total number of rooms with Day-Use reservations for the current record's key value, excluding canceled/no-show reservations.
+- `DAY_USE_PERSONS_YTD` (NUMBER) – Year-To-Date Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value, excluding Canceled/No-Show Reservations.
+- `CANCEL_ROMMS_YTD` (NUMBER) – Year-To-Date Total number of rooms for which the reservation was canceled by the guest for the current record's key value.
+- `NO_SHOW_ROOMS_YTD` (NUMBER) – Year-To-Date Total number of rooms for which the reserved guest did not show up on the arrival date for the current record's key value.
+- `NO_SHOW_PERSONS_YTD` (NUMBER) – Year-To-Date Total number of persons ( Adults + Children ) who did not show up on the arrival date for the current record's key value.
+- `SINGLE_OCCUPANCY_YTD` (NUMBER) – Year-To-Date Number of Rooms occupied by one (and only one) guest for the current record's key value.
+- `MULTIPLE_OCCUPANCY_YTD` (NUMBER) – Year-To-Date Number of Rooms occupied by more than one guest for the current record's key value.
+- `TOTAL_ROOM_REVENUE_YTD` (NUMBER) – Year-To-Date Total Room Revenue Amount for the current record's key value.
+- `TOTAL_F_B_REVENUE_YTD` (NUMBER) – Year-To-Date Total Food/Beverage Revenue Amount for the current record's key value.
+- `TOTAL_OTHER_REVENUE_YTD` (NUMBER) – Year-To-Date Total of All Revenue for the current record's key value, that does not fall under Room/Food/Beverage category.
+- `TOTAL_REVENUE_YTD` (NUMBER) – Year-To-Date Total Revenue Amount for the current record's key value.
+- `TOTAL_ROOM_TAX_YTD` (NUMBER) – Year-To-Date Total Tax amount earned through Room Charges for the current record's key value.
+- `TOTAL_F_B_TAX_YTD` (NUMBER) – Year-To-Date Total Tax amount earned through Food/Beverage charges, for the current record's key value.
+- `TOTAL_OTHER_TAX_YTD` (NUMBER) – Year-To-Date Total Tax amount earned through any charge other than Room/Food/Beverage charge for the current record's key value.
+- `TOTAL_TAX_YTD` (NUMBER) – Year-To-Date Total Tax amount for the current record's key value.
+- `TOTAL_PACKAGE_ROOM_REVENUE_YTD` (NUMBER) – Year-To-Date Total Room Revenue earned through Packages for the current record's key value.
+- `TOTAL_PACKAGE_F_B_REVENUE_YTD` (NUMBER) – Year-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value.
+- `TOTAL_PACKAGE_OTHER_REV_YTD` (NUMBER) – Year-To-Date Total Revenue earned through Packages for the current record's key value, that cannot be categorized as Room/Food/Beverage revenue.
+- `TOTAL_PACKAGE_REVENUE_YTD` (NUMBER) – Year-To-Date Total Revenue earned through Packages for the current record's key value.
+- `TOTAL_NON_REVENUE` (NUMBER)
+- `TOTAL_NON_REVENUE_TAX` (NUMBER)
+- `TOTAL_PACKAGE_NON_REVENUE` (NUMBER)
+- `TOTAL_NON_REVENUE_MTD` (NUMBER)
+- `TOTAL_NON_REVENUE_TAX_MTD` (NUMBER)
+- `TOTAL_PACKAGE_NON_REVENUE_MTD` (NUMBER)
+- `TOTAL_NON_REVENUE_YTD` (NUMBER)
+- `TOTAL_NON_REVENUE_TAX_YTD` (NUMBER)
+- `TOTAL_PACKAGE_NON_REVENUE_YTD` (NUMBER)
+- `ROW_MIGRATED_FROM_V6_YN` (VARCHAR2) – Specifies if this row was migrated from Fidelio V6.
+- `ADV_TOTAL_FOOD_REVENUE` (NUMBER) – Distributed Total Food Revenue
+- `TOTAL_PACKAGE_ROOM_REVENUE_MTD` (NUMBER) – Month-To-Date Total Room Revenue earned through Packages for the current record's key value.
+- `TOTAL_PACKAGE_F_B_REVENUE_MTD` (NUMBER) – Month-To-Date Total Food/Beverage Revenue earned through Packages for the current record's key value.
+- `ADV_TOTAL_FOOD_TAX_MTD` (NUMBER) – Month-To-Date Distributed Total food tax.
+- `ADV_TOTAL_FOOD_TAX_YTD` (NUMBER) – Year-To-Date Distributed Total food tax.
+- `ADV_TOTAL_NON_REVENUE` (NUMBER) – Distributed Total Non Revenue
+- `ADV_TOTAL_NON_REVENUE_TAX` (NUMBER) – Distributed Total non-revenue tax.
+- `ADV_TOTAL_NON_REVENUE_TAX_YTD` (NUMBER) – Year-To-Date Distributed Total non-revenue tax.
+- `ADV_TOTAL_NON_REVENUE_YTD` (NUMBER) – Year-To-Date Distributed Total Non Revenue
+- `ADV_TOTAL_OTHER_REVENUE` (NUMBER) – Distributed Total Other Revenue
+- `ADV_TOTAL_OTHER_REVENUE_MTD` (NUMBER) – Month-To-Date Distributed Total Other Revenue
+- `ADV_TOTAL_OTHER_REVENUE_YTD` (NUMBER) – Year-To-Date Distributed Total Other Revenue
+- `ADV_TOTAL_OTHER_TAX` (NUMBER) – Distributed Total other tax.
+- `ADV_TOTAL_OTHER_TAX_MTD` (NUMBER) – Month-To-Date Distributed Total other tax.
+- `ADV_TOTAL_OTHER_TAX_YTD` (NUMBER) – Year-To-Date Distributed Total other tax.
+- `ADV_TOTAL_REVENUE` (NUMBER) – Distributed Total Revenue
+- `ADV_TOTAL_REVENUE_MTD` (NUMBER) – Month-To-Date Distributed Total Revenue
+- `ADV_TOTAL_REVENUE_YTD` (NUMBER) – Year-To-Date Distributed Total Revenue
+- `ADV_TOTAL_ROOM_REVENUE` (NUMBER) – Distributed Total Room Revenue
+- `ADV_TOTAL_ROOM_REVENUE_MTD` (NUMBER) – Month-To-Date Distributed Total Room Revenue
+- `ADV_TOTAL_ROOM_REVENUE_YTD` (NUMBER) – Year-To-Date Distributed Total Room Revenue
+- `ADV_TOTAL_ROOM_TAX` (NUMBER) – Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `ADV_TOTAL_ROOM_TAX_MTD` (NUMBER) – Month-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `ADV_TOTAL_ROOM_TAX_YTD` (NUMBER) – Year-To-Date Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `ADV_TOTAL_TAX` (NUMBER) – Distributed Total Tax amount for the current record's key value.
+- `ADV_TOTAL_TAX_MTD` (NUMBER) – Month-To-Date Distributed Total Tax amount for the current record's key value.
+- `ADV_TOTAL_TAX_YTD` (NUMBER) – Year-To-Date Distributed Total Tax amount for the current record's key value.
+- `ADV_TOTAL_FOOD_REVENUE_YTD` (NUMBER) – Year-To-Date Distributed Total Food Revenue
+- `ADV_TOTAL_FOOD_TAX` (NUMBER) – Distributed Total food tax.
+- `TOTAL_PACKAGE_OTHER_REVENUE` (NUMBER) – Total Revenue earned through Packages for the current record's key value, that cannot be categorized as Room/Food/Beverage revenue.
+- `TOTAL_TAX_MTD` (NUMBER) – Month-To-Date Total Tax amount for the current record's key value.
+- `TOTAL_PACKAGE_OTHER_REV_MTD` (NUMBER) – Month-To-Date Total Revenue earned through Packages for the current record's key value, that cannot be categorized as Room/Food/Beverage revenue.
+- `ADV_TOTAL_FOOD_REVENUE_MTD` (NUMBER) – Month-To-Date Distributed Total Food Revenue
+- `ADV_TOTAL_NON_REVENUE_MTD` (NUMBER) – Month-To-Date Distributed Total Non Revenue
+- `DAY_USE_PERSONS` (NUMBER) – Total number of persons ( Adults + Children ) with Day-Use reservations for the current record's key value, excluding Canceled/No-Show Reservations.
+- `RESORT` (VARCHAR2) **NOT NULL** – The Hotel Name or the Property Name for which this record applies. Part of Primary Key.
+- `ADV_TOTAL_NON_REVENUE_TAX_MTD` (NUMBER) – Month-To-Date Distributed Total non-revenue tax.
+
+## Synonyms
+- opera (weight 4.789999999999991)

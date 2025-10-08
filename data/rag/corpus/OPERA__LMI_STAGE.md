@@ -1,0 +1,163 @@
+# OPERA.LMI_STAGE
+
+## Columns
+- `FILE_ID` (NUMBER) – The File ID to which this data belongs to.
+- `SEQ_NO` (NUMBER) – Sequence number to identify the row for a particular File ID.
+- `ROW_STATUS` (VARCHAR2) – Status of the Row.
+- `ERROR_MESSAGE` (VARCHAR2) – Error Message for the row.
+- `COL1` (VARCHAR2) – Generic Column 1 for storing data of length 200 characters.
+- `COL2` (VARCHAR2) – Generic Column 2 for storing data of length 200 characters.
+- `COL3` (VARCHAR2) – Generic Column 3 for storing data of length 200 characters.
+- `COL4` (VARCHAR2) – Generic Column 4 for storing data of length 200 characters.
+- `COL5` (VARCHAR2) – Generic Column 5 for storing data of length 200 characters.
+- `COL6` (VARCHAR2) – Generic Column 6 for storing data of length 200 characters.
+- `COL7` (VARCHAR2) – Generic Column 7 for storing data of length 200 characters.
+- `COL8` (VARCHAR2) – Generic Column 8 for storing data of length 200 characters.
+- `COL9` (VARCHAR2) – Generic Column 9 for storing data of length 200 characters.
+- `COL10` (VARCHAR2) – Generic Column 10 for storing data of length 200 characters.
+- `COL11` (VARCHAR2) – Generic Column 11 for storing data of length 200 characters.
+- `COL13` (VARCHAR2) – Generic Column 13 for storing data of length 200 characters.
+- `COL14` (VARCHAR2) – Generic Column 14 for storing data of length 200 characters.
+- `COL15` (VARCHAR2) – Generic Column 15 for storing data of length 200 characters.
+- `COL16` (VARCHAR2) – Generic Column 16 for storing data of length 200 characters.
+- `COL17` (VARCHAR2) – Generic Column 17 for storing data of length 200 characters.
+- `COL18` (VARCHAR2) – Generic Column 18 for storing data of length 200 characters.
+- `COL22` (VARCHAR2) – Generic Column 22 for storing data of length 200 characters.
+- `COL23` (VARCHAR2) – Generic Column 23 for storing data of length 200 characters.
+- `COL24` (VARCHAR2) – Generic Column 24 for storing data of length 200 characters.
+- `COL25` (VARCHAR2) – Generic Column 25 for storing data of length 200 characters.
+- `COL26` (VARCHAR2) – Generic Column 26 for storing data of length 200 characters.
+- `COL28` (VARCHAR2) – Generic Column 28 for storing data of length 200 characters.
+- `COL29` (VARCHAR2) – Generic Column 29 for storing data of length 200 characters.
+- `COL30` (VARCHAR2) – Generic Column 30 for storing data of length 200 characters.
+- `COL31` (VARCHAR2) – Generic Column 31 for storing data of length 200 characters.
+- `COL32` (VARCHAR2) – Generic Column 32 for storing data of length 200 characters.
+- `COL33` (VARCHAR2) – Generic Column 33 for storing data of length 200 characters.
+- `COL34` (VARCHAR2) – Generic Column 34 for storing data of length 200 characters.
+- `COL35` (VARCHAR2) – Generic Column 35 for storing data of length 200 characters.
+- `COL36` (VARCHAR2) – Generic Column 36 for storing data of length 200 characters.
+- `COL37` (VARCHAR2) – Generic Column 37 for storing data of length 200 characters.
+- `COL38` (VARCHAR2) – Generic Column 38 for storing data of length 200 characters.
+- `COL39` (VARCHAR2) – Generic Column 39 for storing data of length 200 characters.
+- `COL40` (VARCHAR2) – Generic Column 40 for storing data of length 200 characters.
+- `COL41` (VARCHAR2) – Generic Column 41 for storing data of length 200 characters.
+- `COL42` (VARCHAR2) – Generic Column 42 for storing data of length 200 characters.
+- `COL43` (VARCHAR2) – Generic Column 43 for storing data of length 200 characters.
+- `COL44` (VARCHAR2) – Generic Column 44 for storing data of length 200 characters.
+- `COL45` (VARCHAR2) – Generic Column 45 for storing data of length 200 characters.
+- `COL46` (VARCHAR2) – Generic Column 46 for storing data of length 200 characters.
+- `COL47` (VARCHAR2) – Generic Column 47 for storing data of length 200 characters.
+- `COL48` (VARCHAR2) – Generic Column 48 for storing data of length 200 characters.
+- `COL49` (VARCHAR2) – Generic Column 49 for storing data of length 200 characters.
+- `COL50` (VARCHAR2) – Generic Column 50 for storing data of length 200 characters.
+- `COL51` (VARCHAR2) – Generic Column 51 for storing data of length 200 characters.
+- `COL52` (VARCHAR2) – Generic Column 52 for storing data of length 200 characters.
+- `COL53` (VARCHAR2) – Generic Column 53 for storing data of length 200 characters.
+- `COL54` (VARCHAR2) – Generic Column 54 for storing data of length 200 characters.
+- `COL55` (VARCHAR2) – Generic Column 55 for storing data of length 200 characters.
+- `COL56` (VARCHAR2) – Generic Column 56 for storing data of length 200 characters.
+- `COL57` (VARCHAR2) – Generic Column 57 for storing data of length 200 characters.
+- `COL58` (VARCHAR2) – Generic Column 58 for storing data of length 200 characters.
+- `COL59` (VARCHAR2) – Generic Column 59 for storing data of length 200 characters.
+- `COL60` (VARCHAR2) – Generic Column 60 for storing data of length 200 characters.
+- `COL61` (VARCHAR2) – Generic Column 61 for storing data of length 200 characters.
+- `COL62` (VARCHAR2) – Generic Column 62 for storing data of length 200 characters.
+- `COL63` (VARCHAR2) – Generic Column 63 for storing data of length 200 characters.
+- `COL65` (VARCHAR2) – Generic Column 65 for storing data of length 200 characters.
+- `COL66` (VARCHAR2) – Generic Column 66 for storing data of length 200 characters.
+- `COL67` (VARCHAR2) – Generic Column 67 for storing data of length 200 characters.
+- `COL68` (VARCHAR2) – Generic Column 68 for storing data of length 200 characters.
+- `COL69` (VARCHAR2) – Generic Column 69 for storing data of length 200 characters.
+- `COL70` (VARCHAR2) – Generic Column 70 for storing data of length 200 characters.
+- `COL71` (VARCHAR2) – Generic Column 71 for storing data of length 200 characters.
+- `COL72` (VARCHAR2) – Generic Column 72 for storing data of length 200 characters.
+- `COL73` (VARCHAR2) – Generic Column 73 for storing data of length 200 characters.
+- `COL20` (VARCHAR2) – Generic Column 20 for storing data of length 200 characters.
+- `COL21` (VARCHAR2) – Generic Column 21 for storing data of length 200 characters.
+- `COL77` (VARCHAR2) – Generic Column 77 for storing data of length 200 characters.
+- `COL78` (VARCHAR2) – Generic Column 78 for storing data of length 200 characters.
+- `COL79` (VARCHAR2) – Generic Column 79 for storing data of length 200 characters.
+- `COL80` (VARCHAR2) – Generic Column 80 for storing data of length 200 characters.
+- `COL81` (VARCHAR2) – Generic Column 81 for storing data of length 200 characters.
+- `COL82` (VARCHAR2) – Generic Column 82 for storing data of length 200 characters.
+- `COL83` (VARCHAR2) – Generic Column 83 for storing data of length 200 characters.
+- `COL84` (VARCHAR2) – Generic Column 84 for storing data of length 200 characters.
+- `COL85` (VARCHAR2) – Generic Column 85 for storing data of length 200 characters.
+- `COL87` (VARCHAR2) – Generic Column 87 for storing data of length 200 characters.
+- `COL88` (VARCHAR2) – Generic Column 88 for storing data of length 200 characters.
+- `COL89` (VARCHAR2) – Generic Column 89 for storing data of length 200 characters.
+- `COL90` (VARCHAR2) – Generic Column 90 for storing data of length 200 characters.
+- `COL91` (VARCHAR2) – Generic Column 91 for storing data of length 200 characters.
+- `COL92` (VARCHAR2) – Generic Column 92 for storing data of length 200 characters.
+- `COL93` (VARCHAR2) – Generic Column 93 for storing data of length 200 characters.
+- `COL94` (VARCHAR2) – Generic Column 94 for storing data of length 200 characters.
+- `COL95` (VARCHAR2) – Generic Column 95 for storing data of length 200 characters.
+- `COL96` (VARCHAR2) – Generic Column 96 for storing data of length 200 characters.
+- `COL97` (VARCHAR2) – Generic Column 97 for storing data of length 200 characters.
+- `COL98` (VARCHAR2) – Generic Column 98 for storing data of length 200 characters.
+- `COL99` (VARCHAR2) – Generic Column 99 for storing data of length 200 characters.
+- `COL100` (VARCHAR2) – Generic Column 100 for storing data of length 200 characters.
+- `DESC_COL101` (VARCHAR2) – Generic Description Column 101 for storing data of length 4000 characters.
+- `DESC_COL102` (VARCHAR2) – Generic Description Column 102 for storing data of length 4000 characters.
+- `DESC_COL103` (VARCHAR2) – Generic Description Column 103 for storing data of length 4000 characters.
+- `DESC_COL104` (VARCHAR2) – Generic Description Column 104 for storing data of length 4000 characters.
+- `DESC_COL105` (VARCHAR2) – Generic Description Column 105 for storing data of length 4000 characters.
+- `DESC_COL106` (VARCHAR2) – Generic Description Column 106 for storing data of length 4000 characters.
+- `DESC_COL107` (VARCHAR2) – Generic Description Column 107 for storing data of length 4000 characters.
+- `DESC_COL108` (VARCHAR2) – Generic Description Column 108 for storing data of length 4000 characters.
+- `DESC_COL109` (VARCHAR2) – Generic Description Column 109 for storing data of length 4000 characters.
+- `DESC_COL110` (VARCHAR2) – Generic Description Column 110 for storing data of length 4000 characters.
+- `DESC_COL111` (VARCHAR2) – Generic Description Column 111 for storing data of length 4000 characters.
+- `DESC_COL112` (VARCHAR2) – Generic Description Column 112 for storing data of length 4000 characters.
+- `DESC_COL113` (VARCHAR2) – Generic Description Column 113 for storing data of length 4000 characters.
+- `DESC_COL114` (VARCHAR2) – Generic Description Column 114 for storing data of length 4000 characters.
+- `DESC_COL115` (VARCHAR2) – Generic Description Column 115 for storing data of length 4000 characters.
+- `DESC_COL116` (VARCHAR2) – Generic Description Column 116 for storing data of length 4000 characters.
+- `DESC_COL118` (VARCHAR2) – Generic Description Column 118 for storing data of length 4000 characters.
+- `DESC_COL119` (VARCHAR2) – Generic Description Column 119 for storing data of length 4000 characters.
+- `DESC_COL120` (VARCHAR2) – Generic Description Column 120 for storing data of length 4000 characters.
+- `DESC_COL121` (VARCHAR2) – Generic Description Column 121 for storing data of length 4000 characters.
+- `DESC_COL122` (VARCHAR2) – Generic Description Column 122 for storing data of length 4000 characters.
+- `DESC_COL123` (VARCHAR2) – Generic Description Column 123 for storing data of length 4000 characters.
+- `DESC_COL124` (VARCHAR2) – Generic Description Column 124 for storing data of length 4000 characters.
+- `COL75` (VARCHAR2) – Generic Column 75 for storing data of length 200 characters.
+- `COL76` (VARCHAR2) – Generic Column 76 for storing data of length 200 characters.
+- `DESC_COL129` (VARCHAR2) – Generic Description Column 129 for storing data of length 4000 characters.
+- `DESC_COL130` (VARCHAR2) – Generic Description Column 130 for storing data of length 4000 characters.
+- `DESC_COL131` (VARCHAR2) – Generic Description Column 131 for storing data of length 4000 characters.
+- `DESC_COL132` (VARCHAR2) – Generic Description Column 132 for storing data of length 4000 characters.
+- `DESC_COL133` (VARCHAR2) – Generic Description Column 133 for storing data of length 4000 characters.
+- `DESC_COL134` (VARCHAR2) – Generic Description Column 134 for storing data of length 4000 characters.
+- `DESC_COL135` (VARCHAR2) – Generic Description Column 135 for storing data of length 4000 characters.
+- `DESC_COL136` (VARCHAR2) – Generic Description Column 136 for storing data of length 4000 characters.
+- `DESC_COL137` (VARCHAR2) – Generic Description Column 137 for storing data of length 4000 characters.
+- `DESC_COL138` (VARCHAR2) – Generic Description Column 138 for storing data of length 4000 characters.
+- `DESC_COL139` (VARCHAR2) – Generic Description Column 139 for storing data of length 4000 characters.
+- `DESC_COL140` (VARCHAR2) – Generic Description Column 140 for storing data of length 4000 characters.
+- `DESC_COL141` (VARCHAR2) – Generic Description Column 141 for storing data of length 4000 characters.
+- `DESC_COL142` (VARCHAR2) – Generic Description Column 142 for storing data of length 4000 characters.
+- `DESC_COL143` (VARCHAR2) – Generic Description Column 143 for storing data of length 4000 characters.
+- `DESC_COL144` (VARCHAR2) – Generic Description Column 144 for storing data of length 4000 characters.
+- `DESC_COL145` (VARCHAR2) – Generic Description Column 145 for storing data of length 4000 characters.
+- `DESC_COL146` (VARCHAR2) – Generic Description Column 146 for storing data of length 4000 characters.
+- `DESC_COL147` (VARCHAR2) – Generic Description Column 147 for storing data of length 4000 characters.
+- `DESC_COL148` (VARCHAR2) – Generic Description Column 148 for storing data of length 4000 characters.
+- `DESC_COL149` (VARCHAR2) – Generic Description Column 149 for storing data of length 4000 characters.
+- `DESC_COL150` (VARCHAR2) – Generic Description Column 150 for storing data of length 4000 characters.
+- `DESC_COL126` (VARCHAR2) – Generic Description Column 126 for storing data of length 4000 characters.
+- `DESC_COL127` (VARCHAR2) – Generic Description Column 127 for storing data of length 4000 characters.
+- `COL12` (VARCHAR2) – Generic Column 12 for storing data of length 200 characters.
+- `COL19` (VARCHAR2) – Generic Column 19 for storing data of length 200 characters.
+- `COL27` (VARCHAR2) – Generic Column 27 for storing data of length 200 characters.
+- `COL64` (VARCHAR2) – Generic Column 64 for storing data of length 200 characters.
+- `COL74` (VARCHAR2) – Generic Column 74 for storing data of length 200 characters.
+- `COL86` (VARCHAR2) – Generic Column 86 for storing data of length 200 characters.
+- `DESC_COL117` (VARCHAR2) – Generic Description Column 117 for storing data of length 4000 characters.
+- `DESC_COL125` (VARCHAR2) – Generic Description Column 125 for storing data of length 4000 characters.
+- `DESC_COL128` (VARCHAR2) – Generic Description Column 128 for storing data of length 4000 characters.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.LMI_STAGE.FILE_ID **constraint** OPERA.LMI_FILES.FILE_ID (confidence 0.9)

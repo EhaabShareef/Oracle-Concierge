@@ -1,0 +1,7 @@
+# V5INFAP_WLS.BEACSS_SCHEMA_VERSION
+
+## Columns
+- `CURRENT_VERSION` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

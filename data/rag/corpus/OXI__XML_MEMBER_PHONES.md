@@ -1,0 +1,9 @@
+# OXI.XML_MEMBER_PHONES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `MEMBER_PHONE` (XML_MEMBER_PHONE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

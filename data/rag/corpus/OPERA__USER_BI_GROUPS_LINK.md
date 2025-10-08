@@ -1,0 +1,8 @@
+# OPERA.USER_BI_GROUPS_LINK
+
+## Columns
+- `APP_USER_ID` (NUMBER) **NOT NULL**
+- `BI_GROUP_CODE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

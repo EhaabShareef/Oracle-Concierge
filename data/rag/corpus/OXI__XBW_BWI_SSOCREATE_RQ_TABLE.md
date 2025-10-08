@@ -1,0 +1,10 @@
+# OXI.XBW_BWI_SSOCREATE_RQ_TABLE
+
+> XML Element: [BWI_SSOCreateRQ].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `BWI_SSOCREATE_RQ` (XBW_BWI_SSOCREATE_RQ)
+
+## Synonyms
+- opera (weight 4.789999999999991)

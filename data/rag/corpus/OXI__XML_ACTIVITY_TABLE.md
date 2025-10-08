@@ -1,0 +1,8 @@
+# OXI.XML_ACTIVITY_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `ACTIVITY` (XML_ACTIVITY)
+
+## Synonyms
+- opera (weight 4.789999999999991)

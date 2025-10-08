@@ -1,0 +1,10 @@
+# OPERA.BDE_STAGE
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `RESV_NAME_ID` (NUMBER) **NOT NULL**
+- `ACTION` (VARCHAR2) **NOT NULL**
+- `ACTION_ID` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# CTXSYS.DR$ACTIVELOGS
+
+## Columns
+- `ALOGS_SID` (NUMBER)
+- `ALOGS_SNO` (NUMBER)
+- `ALOGS_FILENAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

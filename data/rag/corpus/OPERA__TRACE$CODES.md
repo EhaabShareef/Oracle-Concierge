@@ -1,0 +1,15 @@
+# OPERA.TRACE$CODES
+
+## Columns
+- `TRACECODE` (VARCHAR2) **NOT NULL** – Trace Code
+- `TRACEGROUP` (VARCHAR2) **NOT NULL** – Trace Group
+- `DESCRIPTION` (VARCHAR2) – Description
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.BUSINESS$PROFILE.TRACECODE **constraint** OPERA.TRACE$CODES.TRACECODE (confidence 0.9)
+- OPERA.BUSINESS$PROFILE.CHAIN_CODE **constraint** OPERA.TRACE$CODES.CHAIN_CODE (confidence 0.9)
+- OPERA.TRACE$CODES.TRACEGROUP **constraint** OPERA.TRACE$GROUPS.GROUPCODE (confidence 0.9)

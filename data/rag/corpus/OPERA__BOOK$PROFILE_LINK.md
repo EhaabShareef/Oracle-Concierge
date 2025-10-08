@@ -1,0 +1,22 @@
+# OPERA.BOOK$PROFILE_LINK
+
+> Table link Business Block with Business Profiles
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – Business Block Resort
+- `BOOK_ID` (NUMBER) **NOT NULL** – Business Block ID
+- `PROFILE_ID` (NUMBER) **NOT NULL** – Business Profile ID
+- `PRIMARY_YN` (VARCHAR2)
+- `LAPTOP_CHANGE` (NUMBER)
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.BOOK$PROFILE_LINK.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOK$PROFILE_LINK.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BOOK$PROFILE_LINK.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)

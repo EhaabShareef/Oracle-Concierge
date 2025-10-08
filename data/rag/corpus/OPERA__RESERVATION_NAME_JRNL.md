@@ -1,0 +1,244 @@
+# OPERA.RESERVATION_NAME_JRNL
+
+## Columns
+- `DML_SEQ_NO` (NUMBER) **NOT NULL** – Internal
+- `ACTION_INSTANCE_ID` (NUMBER) **NOT NULL** – Action id from rerservation_action
+- `U_D_FLAG` (VARCHAR2) **NOT NULL** – Update/Delete reservation
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RESV_NAME_ID` (NUMBER) **NOT NULL** – Sequence generated no. & part of concatenated primary key
+- `NAME_ID` (NUMBER) **NOT NULL** – Guest Id. Gets its value from name.name_id
+- `NAME_USAGE_TYPE` (VARCHAR2) **NOT NULL** – To store the guest type
+- `CONTACT_NAME_ID` (NUMBER) – Not used
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `RESV_STATUS` (VARCHAR2) **NOT NULL** – This is a status of the reservation.
+- `FIXED_RATE_YN` (VARCHAR2) – Rate fixed Y/N
+- `COMMISSION_CODE` (VARCHAR2) – The commission code for this reservation name. For future use .
+- `ADDRESS_ID` (NUMBER) – This column stores an address ID for the guest
+- `PHONE_ID` (NUMBER) – This column stores the phone number of the guest
+- `RESV_NO` (NUMBER) – Not used
+- `CONFIRMATION_NO` (VARCHAR2) – Confirmation number of the reservation & is allocated whenever is made & inventory is taken .
+- `BEGIN_DATE` (DATE) – Start date of reservation with time component.
+- `END_DATE` (DATE) – End date of Reservation with time component
+- `FAX_ID` (NUMBER) – This column stores the fax number of the guest. Not used
+- `EMAIL_ID` (NUMBER) – This columns stores EMAIL ADDRESS of the guest. Not used
+- `EMAIL_YN` (VARCHAR2) – Should you send an e-mail confirmation to the guest? Y/N Not used
+- `CONSUMER_YN` (VARCHAR2) – Is a consumer of the product in reservation_detail
+- `CREDIT_CARD_ID` (NUMBER) – This column connects NAME_CREDIT_CARD table to get credit card nunber, type etc
+- `FINANCIALLY_RESPONSIBLE_YN` (VARCHAR2) – The actual guest from whom payment has to be recovered (direct guest).
+- `PAYMENT_METHOD` (VARCHAR2) – Indicates the payment method to be used to pay for the reservation.
+- `INTERMEDIARY_YN` (VARCHAR2) – Not used
+- `POSTING_ALLOWED_YN` (VARCHAR2) – Flag used by interface program during checking
+- `DISPLAY_COLOR` (VARCHAR2) – The color to display this reservation on room grid displays. This needs to be analyzed further
+- `ACTUAL_CHECK_IN_DATE` (DATE) – Usually will be begin date and will have the time component.
+- `ACTUAL_CHECK_OUT_DATE` (DATE) – This is the actual check out date with time component.
+- `CREDIT_LIMIT` (NUMBER) – Not used
+- `AUTHORIZED_BY` (NUMBER) – This stores the pmsp.logged_uid who authorizes the direct bill
+- `PARENT_RESV_NAME_ID` (NUMBER) – This column connects this reservation with parent reservation.
+- `CANCELLATION_NO` (VARCHAR2) – Both cancellation no. & confirmation no. are based on user-defined algorithms and is customized at site
+- `CANCELLATION_REASON_CODE` (VARCHAR2) – This is the code of reason for the cancellation of the reservation.
+- `CANCELLATION_REASON_DESC` (VARCHAR2) – This is the free text to explain more about the Cancellation Reason , defautls to description of the code
+- `ARRIVAL_TRANSPORT_TYPE` (VARCHAR2) – Guest's Mode of transportation
+- `ARRIVAL_STATION_CODE` (VARCHAR2) – This is the Identification of guest arrival station
+- `ARRIVAL_CARRIER_CODE` (VARCHAR2) – Carrier code of the mode of transportation (Airline No. or Railway No., etc.)
+- `ARRIVAL_TRANSPORT_CODE` (VARCHAR2) – The actual code no. of the transportation
+- `ARRIVAL_DATE_TIME` (DATE) – Scheduled arrival time of the transport
+- `ARRIVAL_ESTIMATE_TIME` (DATE) – This is the arrival estimate time of the carrier or mode of transport
+- `ARRIVAL_TRANPORTATION_YN` (VARCHAR2) – Is arrival transportion is required or not ? Y/N - Retrofitted
+- `ARRIVAL_COMMENTS` (VARCHAR2) – This is the comments regarding arrival of the guest.
+- `DEPARTURE_TRANSPORT_TYPE` (VARCHAR2) – This is the mode of transportation
+- `DEPARTURE_STATION_CODE` (VARCHAR2) – The name of the station where the guest is departing from.
+- `DEPARTURE_CARRIER_CODE` (VARCHAR2) – This is Departure carrier code
+- `DEPARTURE_TRANSPORT_CODE` (VARCHAR2) – The actual code no of the transportation
+- `DEPARTURE_DATE_TIME` (DATE) – This is the same as end date with time component.
+- `DEPARTURE_TRANSPORTATION_YN` (VARCHAR2) – Is arrival transportion is required or not ? Y/N
+- `DEPARTURE_COMMENTS` (VARCHAR2) – This is the comments of the guest's departue
+- `CANCELLATION_DATE` (DATE) – This is the date when the reservation was cancelled .
+- `YM_CODE` (VARCHAR2) – Yield Market Code.
+- `PRINT_RATE_YN` (VARCHAR2) – This control whether rate info will be printed in confirmation_letter
+- `REPORT_ID` (VARCHAR2) – Not used
+- `WL_PRIORITY` (VARCHAR2) – Tells which wait list reservation is more important to the hotel e.gHIGH, MEDIUM, LOW
+- `DO_NOT_MOVE_ROOM` (VARCHAR2) – Not used.
+- `PARTY_CODE` (VARCHAR2) – A party_code will be assigned for the party reservations
+- `WALKIN_YN` (VARCHAR2) – Is the guest came to the hotel without a reservation? Y/N.
+- `ORIGINAL_END_DATE` (DATE) – Original departure date of the reservation
+- `APPROVAL_AMOUNT_CALC_METHOD` (NUMBER) – This is a rule for calculation of approval amount
+- `AMOUNT_PERCENT` (NUMBER) – This is the percentage of the amount
+- `NAME_TAX_TYPE` (VARCHAR2) – This stores the rules for tax calculation especially with tax exemption
+- `TAX_EXEMPT_NO` (VARCHAR2) – Tax exempt number on the profile
+- `ROOM_FEATURES` (VARCHAR2) – This stores the codes for the rooms features. Currently not used
+- `WL_TELEPHONE_NO` (VARCHAR2) – This is the waitlist telephone number.
+- `VIDEO_CHECKOUT_YN` (VARCHAR2) – Flag if the guest can do video checkout
+- `DISCOUNT_AMT` (NUMBER) – This is the discount is amount applied on the rate obtained from the rate model
+- `DISCOUNT_PRCNT` (NUMBER) – This is the discount is percentage  applied on the rate obtained from the rate model
+- `DISCOUNT_REASON_CODE` (VARCHAR2) – Discount reason code on the reservation
+- `COMMISSION_PAID` (NUMBER) – Amount of commission paid
+- `COMMISSION_HOLD_CODE` (VARCHAR2) – Commission code for a holding commission
+- `TRUNC_BEGIN_DATE` (DATE) – This is a begin_date  with no  time component
+- `TRUNC_END_DATE` (DATE) – This contains the truncated component of end_date (i.e without timecomponent)
+- `SGUEST_NAME` (VARCHAR2) – This is the CAPITAL letter of GUEST_NAME
+- `MEMBERSHIP_ID` (NUMBER) – This is member ship id a foreign key to MEMBERSHIPS.membership_id.
+- `UDFC01` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC02` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC03` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC04` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC05` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC06` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC07` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC08` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC09` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC10` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC11` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC12` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC13` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC14` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC15` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC16` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC17` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC18` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC19` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC20` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC21` (VARCHAR2) – User defined character column used by screen painter
+- `WL_REASON_DESCRIPTION` (VARCHAR2) – The reason for which reservation was wait listed . free form text .
+- `WL_REASON_CODE` (VARCHAR2) – This is the code of the reason for waitlisting
+- `UDFC25` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC26` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC27` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC28` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC29` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC30` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC31` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC32` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC33` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC34` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC35` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC36` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC37` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC39` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC40` (VARCHAR2) – User defined character column used by screen painter
+- `UDFN01` (NUMBER) – User defined number column used by screen painter
+- `UDFN02` (NUMBER) – User defined number column used by screen painter
+- `UDFN03` (NUMBER) – User defined number column used by screen painter
+- `UDFN04` (NUMBER) – User defined number column used by screen painter
+- `UDFN05` (NUMBER) – User defined number column used by screen painter
+- `UDFN06` (NUMBER) – User defined number column used by screen painter
+- `UDFN07` (NUMBER) – User defined number column used by screen painter
+- `UDFN08` (NUMBER) – User defined number column used by screen painter
+- `UDFN09` (NUMBER) – User defined number column used by screen painter
+- `UDFN10` (NUMBER) – User defined number column used by screen painter
+- `UDFN11` (NUMBER) – User defined number column used by screen painter
+- `UDFN12` (NUMBER) – User defined number column used by screen painter
+- `UDFN13` (NUMBER) – User defined number column used by screen painter
+- `UDFN14` (NUMBER) – User defined number column used by screen painter
+- `UDFN15` (NUMBER) – User defined number column used by screen painter
+- `UDFN16` (NUMBER) – User defined number column used by screen painter
+- `UDFN17` (NUMBER) – User defined number column used by screen painter
+- `UDFN18` (NUMBER) – User defined number column used by screen painter
+- `UDFN19` (NUMBER) – User defined number column used by screen painter
+- `UDFN20` (NUMBER) – User defined number column used by screen painter
+- `UDFN21` (NUMBER) – User defined number column used by screen painter
+- `UDFN22` (NUMBER) – User defined number column used by screen painter
+- `UDFN23` (NUMBER) – User defined number column used by screen painter
+- `UDFN24` (NUMBER) – User defined number column used by screen painter
+- `UDFN25` (NUMBER) – User defined number column used by screen painter
+- `UDFN26` (NUMBER) – User defined number column used by screen painter
+- `UDFN27` (NUMBER) – User defined number column used by screen painter
+- `UDFN28` (NUMBER) – User defined number column used by screen painter
+- `UDFN29` (NUMBER) – User defined number column used by screen painter
+- `UDFN30` (NUMBER) – User defined number column used by screen painter
+- `UDFN31` (NUMBER) – User defined number column used by screen painter
+- `UDFN32` (NUMBER) – User defined number column used by screen painter
+- `UDFC23` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC24` (VARCHAR2) – User defined character column used by screen painter
+- `UDFN36` (NUMBER) – User defined number column used by screen painter
+- `UDFN37` (NUMBER) – User defined number column used by screen painter
+- `UDFN38` (NUMBER) – User defined number column used by screen painter
+- `UDFN39` (NUMBER) – User defined number column used by screen painter
+- `UDFN40` (NUMBER) – User defined number column used by screen painter
+- `UDFD01` (DATE) – User defined date column used by screen painter
+- `UDFD02` (DATE) – User defined date column used by screen painter
+- `UDFD03` (DATE) – User defined date column used by screen painter
+- `UDFD04` (DATE) – User defined date column used by screen painter
+- `UDFD05` (DATE) – User defined date column used by screen painter
+- `UDFD06` (DATE) – User defined date column used by screen painter
+- `UDFD07` (DATE) – User defined date column used by screen painter
+- `UDFD08` (DATE) – User defined date column used by screen painter
+- `UDFD09` (DATE) – User defined date column used by screen painterd
+- `UDFD10` (DATE) – User defined date column used by screen painter
+- `UDFD11` (DATE) – User defined date column used by screen painter
+- `UDFD12` (DATE) – User defined date column used by screen painter
+- `UDFD14` (DATE) – User defined date column used by screen painter
+- `UDFD15` (DATE) – User defined date column used by screen painter
+- `UDFD16` (DATE) – User defined date column used by screen painter
+- `UDFD17` (DATE) – User defined date column used by screen painter
+- `UDFD18` (DATE) – User defined date column used by screen painter
+- `UDFD19` (DATE) – User defined date column used by screen painter
+- `UDFD20` (DATE) – User defined date column used by screen painter
+- `INSERT_ACTION_INSTANCE_ID` (NUMBER) – This is used for Journalling purposes
+- `INSERT_DML_SEQ_NO` (NUMBER) – Internal number
+- `MASTER_SHARE` (VARCHAR2) – Indicates if this a master or slave reservation for perfect share
+- `FOLIO_TEXT2` (VARCHAR2) – Additional text field 2 to display on the folio.
+- `FOLIO_TEXT1` (VARCHAR2) – Additional text field 1 to display on the folio.
+- `COMP_TYPE_CODE` (VARCHAR2) – Code used to identify the casino comp type and ranking of a guest.
+- `UNI_CARD_ID` (VARCHAR2) – Universal Card ID used by interfaces for key encoding purposes.
+- `OWNER_FF_FLAG` (VARCHAR2) – Indicates reservation for Owner or Friends/Family. O=Owner Reservation; F=Friends/Family Reservation.
+- `COMMISSION_PAYOUT_TO` (VARCHAR2) – Indicates to whom the commission will be paid: NULL, T (Travel Agent) , S (Source) and B (Both).
+- `PRE_CHARGING_YN` (VARCHAR2) – Indicates if the reservation has charging privileges before arrival.
+- `POST_CHARGING_YN` (VARCHAR2) – Indicates if the reservation has charging privileges after checkout.
+- `POST_CO_FLAG` (VARCHAR2) – Identifies the charging status of the reservation after check out. O=Open Checkout, P=Charging Privileges, C=Closed Checkout.
+- `FOLIO_CLOSE_DATE` (DATE) – Date the folio was changed to closed.
+- `SCHEDULE_CHECKOUT_YN` (VARCHAR2) – Is the guest scheduled for automatic check out?
+- `CUSTOM_REFERENCE` (VARCHAR2) – Custom reference number.
+- `ESIGNED_REG_CARD_NAME` (VARCHAR2) – Name of file that contains the electronically signed registration card.
+- `STATISTICAL_ROOM_TYPE` (NUMBER) – Room Type used to calculate statistics for export(DRS).
+- `STATISTICAL_RATE_TIER` (NUMBER) – Rate Tier used for exports(DRS).
+- `UDFN34` (NUMBER) – User defined number column used by screen painter
+- `UDFN35` (NUMBER) – User defined number column used by screen painter
+- `VISA_EXPIRATION_DATE` (DATE) – Visa Expiration Date, Maldives Bed Tax Reporting
+- `TAX_NO_OF_STAYS` (NUMBER) – Number of days for which the Maldives tax is applicable.
+- `KEY_VALID_UNTIL` (DATE) – Room Key Expiration Date.
+- `ASB_PRORATED_YN` (VARCHAR2) – Indicates whether a prorated amount should be used for an Apartment Style Billing rate.
+- `AUTO_SETTLE_DAYS` (NUMBER) – The interval of days between each auto folio settlement.
+- `AUTO_SETTLE_YN` (VARCHAR2) – Indicates if the reservation is a candidate for auto folio settlement.
+- `LAST_SETTLE_DATE` (DATE) – The date when the last auto folio settlement occurred.
+- `NEXT_DESTINATION` (VARCHAR2) – Country Specific Requirement for Nigeria.
+- `DATE_OF_ARRIVAL_IN_COUNTRY` (DATE) – Country Specific Requirement for Nigeria.
+- `BONUS_CHECK_ID` (NUMBER) – Identifier for the Bonus Check.
+- `ADDRESSEE_NAME_ID` (NUMBER) – Internal Name ID for the Addressee used for the Addressee Functionality.
+- `AUTO_CHECKIN_YN` (VARCHAR2) – Indicated if a new reservation should be created and automatically checked in whenever the room is checked out. Available for pseudo room types only.
+- `EMAIL_FOLIO_YN` (VARCHAR2) – Indicates if the generated Folio for Folio Window 1 should be send via EMAIL.
+- `EMAIL_ADDRESS` (VARCHAR2) – Email Address associated with Folio Window 1.
+- `SPG_UPGRADE_CONFIRMED_ROOMTYPE` (VARCHAR2) – SPG Upgrade Confirmed Room Type Label.
+- `SPG_UPGRADE_REASON_CODE` (VARCHAR2) – SPG Upgrade Reason Code.
+- `SPG_SUITE_NIGHT_AWARD_STATUS` (VARCHAR2) – SPG Suite Night Award Status.
+- `SPG_DISCLOSE_ROOM_TYPE_YN` (VARCHAR2) – SPG Room Type Disclosure Flag. Indicates if the guest stationery will disclose the actual room type.
+- `AMENITY_ELIGIBLE_YN` (VARCHAR2) – SPG - Indicates if this stay is eligible for an Amenity.
+- `AMENITY_LEVEL_CODE` (VARCHAR2) – SPG - Amenity Level Code linked to this guest stay.
+- `MOBILE_CHKOUT_ALLOWED` (VARCHAR2) – Indicates if the reservation is eligible to checkout by sending a mobile message.
+- `MOBILE_VIEW_FOLIO_ALLOWED` (VARCHAR2) – Indicates if the reservation is eligible to view the folio by sending a mobile message.
+- `QUOTE_ID` (VARCHAR2) – Quote ID provided by external system.
+- `MOBILE_CHECKIN_ALLOWED_YN` (VARCHAR2) – Indicates if the reservation is eligible to checkin by sending a mobile message.
+- `BEGIN_SYSTEM_DATE_TIME` (DATE) – Stores the actual guest check in date and time.
+- `MOBILE_PREFERRED_CURRENCY` (VARCHAR2) – Currency preferred by a Mobile Registered Guest.
+- `OPT_IN_BATCH_FOL_YN` (VARCHAR2) – Indicates if the guest has opted in to receive email through the batch folio option.
+- `OPERA_ESIGNED_REG_CARD_YN` (VARCHAR2) – Indicates if reservation’s registration card was esigned via Opera.
+- `RESV_GUID` (VARCHAR2) – Globally unique ID using SYS_GUID() as the source.
+- `VISA_NUMBER` (VARCHAR2) – Visa number, Maldives Bed Tax Reporting
+- `VISA_ISSUE_DATE` (DATE) – Visa Issue Date, Maldives Bed Tax Reporting
+- `FAX_YN` (VARCHAR2) – Should a confirmation be faxed for this reservation name? Y/N
+- `MAIL_YN` (VARCHAR2) – Should a confirmation be mailed for this reservation name? Y/N
+- `DEPARTURE_ESTIMATE_TIME` (DATE) – This is the departure estimate time of the carrier or mode of transport
+- `GUARANTEE_CODE` (VARCHAR2) – This is a guarantee code for the guest's reservation.
+- `EXTERNAL_REFERENCE` (VARCHAR2) – It identifies the source from which the reservation originated . eg Central Reservation System ( one for every hotel chain like Hilton , Sheraton etc) and crs transaction are sent to PMS .
+- `UDFC22` (VARCHAR2) – User defined character column used by screen painter
+- `UDFC38` (VARCHAR2) – User defined character column used by screen painter
+- `UDFN33` (NUMBER) – User defined number column used by screen painter
+- `UDFD13` (DATE) – User defined date column used by screen painter
+- `ORIGINAL_BEGIN_DATE` (DATE) – Original Arrival date of reservation. This will be populated only when NA moves arrival date automatically due to Noshow guest.
+- `TAX_REGISTRATION_NO` (NUMBER) – Tax Registration Number, Maldives Bed Tax Reporting
+- `DIRECT_BILL_VERIFY_RESPONSE` (VARCHAR2) – Store the approval code received from the credit card interface when verification is done for a direct bill.
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,76 @@
+# OPERA.AR_INVOICE_HEADER
+
+## Columns
+- `RESORT` (VARCHAR2) – The property that the record belongs to
+- `ACCOUNT_CODE` (NUMBER) – Internal number to represent the AR Account.
+- `BUSINESS_DATE` (DATE) – Business Date.
+- `TRX_DATE` (DATE) – Transaction Date
+- `TRX_NO` (NUMBER) – Internal Number to represent the transaction number.
+- `NAME_ID` (NUMBER) – Internal number to represent the Profile.
+- `ROOM` (VARCHAR2) – Room number.
+- `RESV_NAME_ID` (NUMBER) – Internal number to represent the guest.
+- `TRX_CODE` (VARCHAR2) – Transaction Code/ Department Code.
+- `INVOICE_NO` (NUMBER) – Invoice number.
+- `FOLIO_NO` (NUMBER) – Internal sequence number for the folio number.
+- `ORG_AMT` (NUMBER) – Original Amount of the transaction
+- `AMOUNT` (NUMBER) – Amount.
+- `PAID` (NUMBER) – Amount paid.
+- `AR_TRANSFER_DATE` (DATE) – Date of the transfer from Transfer bin to AR.
+- `INV_STATUS` (VARCHAR2) – Status of the invoice (H)old, (O)pen or (C)losed.
+- `TRAN_ACTION_ID` (NUMBER) – Internal Action Id to represent the action performed.
+- `INSERT_DATE` (DATE) – The date the record was created
+- `INSERT_USER` (VARCHAR2) – The user that created the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `UPDATE_USER` (VARCHAR2) – The user that modified the record
+- `PURGE_YN` (VARCHAR2) – Indicator whether to purge the Account.
+- `AGING_BUCKET` (NUMBER) – Aging bucket number.
+- `AR_LED_DEBIT` (NUMBER) – Ledger Debit
+- `AR_LED_CREDIT` (NUMBER) – Ledger Credit
+- `INVOICE_TYPE` (VARCHAR2) – Type of the invoice. (Credit Invoice or Debit invoice)
+- `REMARK` (VARCHAR2) – Remark
+- `REFERENCE` (VARCHAR2) – Reference.
+- `TRNS_ACTIVITY_DATE` (DATE) – Date on which the transfer was performed.
+- `TRNS_FROM_ACCT` (NUMBER) – Account from which this is transferred.
+- `TRNS_TO_ACCT` (NUMBER) – Account to which the transaction is transferred.
+- `BILL_NO` (NUMBER) – Bill number.
+- `FOLIO_TYPE` (VARCHAR2) – Folio Type for the Bill that was generated
+- `MASTER_INVOICE_NO` (NUMBER) – Compressed Invoice No for which multiple invoices have been compressed to.
+- `COMPRESSED_YN` (VARCHAR2)
+- `COMPRESS_DATE` (DATE)
+- `REMINDER_CYCLE` (NUMBER) – Reminder Cycle that was generated for this invoice
+- `REMINDER_DATE` (DATE) – Date of the reminder letter that was sent
+- `INVOICE_CLOSED_BY` (VARCHAR2) – Application User who closed the invoice.
+- `FISCAL_BILL_NO` (VARCHAR2) – Bill number returned by FISCAL PRINTER.
+- `CREDITED_TO_TRX_NO` (NUMBER) – Stores the transaction number for which this credit bill is created.
+- `PRINTED_YN` (VARCHAR2) – Indicates if the invoice was printed .
+- `PRINTED_DATE` (DATE) – Date when the invoice was printed.
+- `OWNER_ROOM` (VARCHAR2) – The owner room where this invoice/payment belongs to.
+- `STATEMENT_NO` (NUMBER) – Indicates statement number linked to a specific invoice.
+- `FOLIO_TEXT1` (VARCHAR2) – Additional text field 1 to display on the folio.
+- `FOLIO_TEXT2` (VARCHAR2) – Additional text field 2 to display on the folio.
+- `ORG_AMT_CURR_DIFF` (NUMBER) – Currency difference for the original amount in local currency.  Used for Dual Currency functionality.
+- `ORG_AMT_PARALLEL` (NUMBER) – Original Amount in parallel currency. Used for Dual Currency functionality.
+- `ORG_AMT_CONTRACT` (NUMBER) – Original Amount in contract currency. Used for Dual Currency functionality.
+- `CONTRACT_CURRENCY_CODE` (VARCHAR2) – Currency Code of the contract currency. Used for Dual Currency functionality.
+- `PARALLEL_CURRENCY_CODE` (VARCHAR2) – Currency Code of the parallel currency. Used for Dual Currency functionality.
+- `PARALLEL_CURR_DIFF` (NUMBER) – Currency difference for parallel amount. Used for Dual Currency functionality.
+- `CONTRACT_CURR_DIFF` (NUMBER) – Currency difference for contract amount. Used for Dual Currency functionality.
+- `EXP_ORIGINAL_INVOICE` (VARCHAR2) – Original invoice used in the BOF export.
+- `EXP_INVOICE_TYPE` (VARCHAR2) – Invoice Type used in the BOF export.
+- `ADDRESSEE_NAME_ID` (NUMBER) – Internal Name ID for the Addressee used for the Addressee Functionality.
+- `PAYMENT_NO` (VARCHAR2) – Payment Number used for chain specific functionality.
+- `EXTERNAL_RECEIPT_DATE` (DATE) – Receipt Date sent from external systems.
+- `GUID` (RAW) – Unique Row Identifier.
+- `CHECK_OUT_DATE` (DATE) – Date on which the guest was checked out.
+- `CASHIER_ID` (NUMBER) – Cashier id that performed the operation.
+- `INVOICE_CLOSE_DATE` (DATE) – Closing date of the invoice.
+- `ADJUSTMENT_YN` (VARCHAR2) – Indicates whether the transaction is a result of an adjustment.
+- `ACC_TYPE_FLAG` (VARCHAR2) – Indicates type of transaction. O=Owner Transaction, NULL/R=Normal Transaction.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.AR_INVOICE_HEADER.RESORT **constraint** OPERA.AR$_ACCOUNT.RESORT (confidence 0.9)
+- OPERA.AR_INVOICE_HEADER.ACCOUNT_CODE **constraint** OPERA.AR$_ACCOUNT.ACCOUNT_CODE (confidence 0.9)
+- OPERA.AR_INVOICE_HEADER.TRX_NO **constraint** OPERA.FINANCIAL_TRANSACTIONS.TRX_NO (confidence 0.9)

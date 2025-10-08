@@ -1,0 +1,9 @@
+# OXI.XML_CAT_SNAPSHOTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `CAT_SNAPSHOT` (XML_CAT_SNAPSHOT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

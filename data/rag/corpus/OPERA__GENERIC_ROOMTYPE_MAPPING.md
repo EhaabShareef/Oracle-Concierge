@@ -1,0 +1,16 @@
+# OPERA.GENERIC_ROOMTYPE_MAPPING
+
+## Columns
+- `MAP_ID` (NUMBER) **NOT NULL** – Mapping ID (PK)
+- `RESORT` (VARCHAR2) **NOT NULL** – Property
+- `PMS_ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – PMS Room Category
+- `ORDER_BY` (NUMBER) – Display Order
+- `INACTIVE_DATE` (DATE)
+- `INSERT_DATE` (DATE)
+- `INSERT_USER` (NUMBER)
+- `UPDATE_DATE` (DATE)
+- `UPDATE_USER` (NUMBER)
+- `GEN_ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – Generic Room Category
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,8 @@
+# V5INFAP_MDS.MDS_TXN_LOCKS
+
+## Columns
+- `LOCK_PARTITION_ID` (NUMBER) **NOT NULL**
+- `LOCK_TXN_CN` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OXI.INT_CLOB_DATA
+
+## Columns
+- `CLOB_ID` (NUMBER) **NOT NULL**
+- `CLOB_DATA` (CLOB) **NOT NULL**
+- `REMARKS` (VARCHAR2)
+- `INSERT_DATE` (DATE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

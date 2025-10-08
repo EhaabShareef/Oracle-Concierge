@@ -1,0 +1,9 @@
+# CTXSYS.DR$FEATURE_USED
+
+## Columns
+- `FEATURE_NAME` (VARCHAR2) **NOT NULL**
+- `FEATURE_TYPE` (NUMBER) **NOT NULL**
+- `FEATURE_USED` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

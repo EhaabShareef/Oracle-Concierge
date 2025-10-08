@@ -1,0 +1,8 @@
+# XDB.XDB$DBFS_VIRTUAL_FOLDER
+
+## Columns
+- `HIDDEN_DEF` (NUMBER)
+- `MOUNT_PATH` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

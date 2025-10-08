@@ -1,0 +1,10 @@
+# OXI.INT_OXA_CMF_SPREQ
+
+## Columns
+- `REQ_CODE` (VARCHAR2) **NOT NULL**
+- `REQ_TYPE` (VARCHAR2) **NOT NULL**
+- `REQ_DESC` (VARCHAR2)
+- `REQ_COMMENTS` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

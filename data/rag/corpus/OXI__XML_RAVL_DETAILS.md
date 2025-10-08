@@ -1,0 +1,9 @@
+# OXI.XML_RAVL_DETAILS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RAVL_DETAIL` (XML_RAVL_DETAIL)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_SERVICES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `SERVICE` (XML_SERVICE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

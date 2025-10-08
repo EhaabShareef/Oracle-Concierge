@@ -1,0 +1,9 @@
+# OXI.XML_RELATIONS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RELATION` (XML_RELATION)
+
+## Synonyms
+- opera (weight 4.789999999999991)

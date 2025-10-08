@@ -1,0 +1,11 @@
+# OXI.XS3_MARKETING_QUESTION_LIST
+
+> XML Element: [MarketingQuestion].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `MARKETING_QUESTION` (XS3_MARKETING_QUESTION_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

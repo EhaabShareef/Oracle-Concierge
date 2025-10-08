@@ -1,0 +1,11 @@
+# XDB.XDB$XIDX_IMP_T
+
+## Columns
+- `INDEX_NAME` (VARCHAR2)
+- `SCHEMA_NAME` (VARCHAR2)
+- `ID` (VARCHAR2)
+- `DATA` (CLOB)
+- `GRPPOS` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

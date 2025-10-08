@@ -1,0 +1,10 @@
+# OXI.XGP_ACTIVA_PROFIL_RESPON_TABLE
+
+> XML Element: [ActivateProfileResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `ACTIVA_PROFIL_RESPON` (XGP_ACTIV_PROFI_RESPO_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

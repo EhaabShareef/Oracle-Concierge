@@ -1,0 +1,52 @@
+# OPERA.US_1099
+
+## Columns
+- `ADDRESS1` (VARCHAR2) – The first line of street address.
+- `ADDRESS2` (VARCHAR2) – The second line of street address.
+- `ADDRESS3` (VARCHAR2) – The third line of street address.
+- `ID` (NUMBER) **NOT NULL** – Internal ID.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `PERIOD_ID` (VARCHAR2) **NOT NULL** – Internal Period ID from US_1099_PERIODS table.
+- `NAME_ID` (NUMBER) **NOT NULL** – Name ID of Recipient (Internal).
+- `TAX_ID` (VARCHAR2) – Tax ID of Recipient.
+- `ACCOUNT_NO` (VARCHAR2) – Recipient Account no. IATA Number for Source or Travel Agent.
+- `INCOME` (NUMBER) – Miscellaneous Income.
+- `SENT_YN` (VARCHAR2) – Indicates whether 1099 has already sent or not.
+- `NAME` (VARCHAR2) – Recipient Name.
+- `FIRST_NAME` (VARCHAR2) – Recipient First Name.
+- `ADDRESS_ID` (NUMBER) – Address ID of Recipient (Internal).
+- `ADDRESS4` (VARCHAR2) – The fourth line of street address.
+- `CITY` (VARCHAR2) – City.
+- `COUNTRY` (VARCHAR2) – Country.
+- `STATE` (VARCHAR2) – State.
+- `ZIP_CODE` (VARCHAR2) – Postal Code/Zip Code.
+- `INSERT_USER` (NUMBER) **NOT NULL** – User who created this record.
+- `INSERT_DATE` (DATE) **NOT NULL** – Date this record was created.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – User who updated this record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – Date this record was updated.
+- `MIDDLE` (VARCHAR2) – Middle name
+- `DENOMINATION_100` (NUMBER) – Number of 100 dollar bills used
+- `DENOMINATION_50` (NUMBER) – Number of 50 dollar bills used
+- `DENOMINATION_20` (NUMBER) – Number of 20 dollar bills used
+- `DENOMINATION_10` (NUMBER) – Number of 10 dollar bills used
+- `DENOMINATION_5` (NUMBER) – Number of 5 dollar bills used
+- `DENOMINATION_1` (NUMBER) – Number of 1 dollar bills used
+- `DENOMINATION_MISC` (NUMBER) – Miscellaneous denomination
+- `AMOUNT_PAID` (NUMBER) – Amount of the transaction that resulted in the form being required
+- `CURRENCY` (VARCHAR2) – Currency used that resulted in the form being required
+- `TRX_NO` (VARCHAR2) – Transaction number the form was called under
+- `DOCUMENT_TYPE` (VARCHAR2) – User defined document type for identification
+- `DOCUMENT_NO` (VARCHAR2) – Identification number corresponding to specified document, of type document type
+- `ISSUED_BY` (VARCHAR2) – User defined issuer of identification document
+- `OCCUPATION` (VARCHAR2) – Occupation of the guest the form is required for
+- `DATE_OF_BIRTH` (DATE) – Date of Birth of the guest the form is required for
+- `PRINTED_YN` (VARCHAR2) – Specifies whether the form has been printed or not
+- `LAST_PRINTED` (DATE) – Date/timestamp of the last time the form was printed
+- `CONFIRMATION_NO` (VARCHAR2) – Confirmation number of the guest the form is required for
+- `RESV_NAME_ID` (NUMBER) – Resv_name_id of the guest the form is required for
+- `TRIGGER_DATE` (DATE) – The business date that the amount exceeded 10K
+- `MULTIPLE_PAYMENTS_YN` (VARCHAR2) – Whether 10K was exceeded in more than one payment
+- `OVERRIDE_REASON` (VARCHAR2) – 'Reason that 10K form was overridden.
+
+## Synonyms
+- opera (weight 4.789999999999991)

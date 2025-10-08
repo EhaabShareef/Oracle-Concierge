@@ -1,0 +1,9 @@
+# OXI.XML_CONFIG_ITEMS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `CONFIG_ITEM` (XML_CONFIG_ITEM)
+
+## Synonyms
+- opera (weight 4.789999999999991)

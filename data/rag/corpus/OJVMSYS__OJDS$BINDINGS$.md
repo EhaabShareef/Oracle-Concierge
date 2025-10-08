@@ -1,0 +1,10 @@
+# OJVMSYS.OJDS$BINDINGS$
+
+## Columns
+- `PARENT` (NUMBER) **NOT NULL**
+- `CHILD` (NUMBER)
+- `ID` (VARCHAR2) **NOT NULL**
+- `BINDING_TYPE` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

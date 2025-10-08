@@ -1,0 +1,9 @@
+# OXI.XML_SYSTEM_CODES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `SYSTEM_CODES` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OXI.XGP_UPDATE_PROFILE_TABLE
+
+> XML Element: [UpdateProfile].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `UPDATE_PROFILE` (XGP_UPDATE_PROFILE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

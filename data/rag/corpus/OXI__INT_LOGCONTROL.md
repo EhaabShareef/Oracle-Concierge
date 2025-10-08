@@ -1,0 +1,10 @@
+# OXI.INT_LOGCONTROL
+
+## Columns
+- `STARTDATE` (DATE)
+- `ONOFF` (NUMBER)
+- `MACHINE_NAME` (VARCHAR2)
+- `PROGRAM_NAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

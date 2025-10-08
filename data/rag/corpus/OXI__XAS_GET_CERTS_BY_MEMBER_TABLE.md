@@ -1,0 +1,10 @@
+# OXI.XAS_GET_CERTS_BY_MEMBER_TABLE
+
+> XML Element: [GetCertsByMember].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `GET_CERTS_BY_MEMBER` (XAS_GET_CERTS_BY_MEMBER_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,77 @@
+# OPERA.RESERVATION_DAILY_ELEMENT_NAME
+
+## Columns
+- `AWARD_CODE_4` (VARCHAR2)
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RESV_NAME_ID` (NUMBER) **NOT NULL** – The primary key for this table.
+- `AWARD_CODE_5` (VARCHAR2) – Award code 5
+- `SOURCE_ID` (NUMBER) – This Name_id of the profile type source.
+- `GROUP_ID` (NUMBER) – This Name_id of the profile type group.
+- `SHARE_PAYMENT_TYPE` (VARCHAR2) – Not used.
+- `SHARE_AMOUNT` (NUMBER) – The rate amount for the reservation date.
+- `ADULTS` (NUMBER) – Number of adults on this detail line.
+- `CHILDREN` (NUMBER) – Number of children on this reservation line
+- `DISCOUNT_AMT` (NUMBER) – Not used.
+- `DISCOUNT_PRCNT` (NUMBER) – Not used.
+- `DISCOUNT_REASON_CODE` (VARCHAR2) – Not used.
+- `FIXED_RATE_YN` (VARCHAR2) – This determines the reservation is a fixed rate or not ?
+- `BASE_RATE_AMOUNT` (NUMBER) – Not used.
+- `AUTO_POST_AMOUNT` (NUMBER) – Not used.
+- `SHARE_PRIORITY` (NUMBER) – Not used.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `LAST_SHARE_CALCULATION` (VARCHAR2) – Calculation method used to distribute the total room rate between shares: [S]plit, [Z]ero, [F]ull and [P]ercentage.
+- `INSERT_ACTION_INSTANCE_ID` (NUMBER) – Not used.
+- `DML_SEQ_NO` (NUMBER) – Not used.
+- `NET_ROOM_AMT` (NUMBER) – Not used.
+- `ROOM_TAX` (NUMBER) – Not used.
+- `PKG_AMT` (NUMBER) – Not used.
+- `PKG_TAX` (NUMBER) – Not used.
+- `GROSS_RATE_AMT` (NUMBER) – Not used.
+- `ADULTS_TAX_FREE` (NUMBER) – Number of tax free adults
+- `CHILDREN_TAX_FREE` (NUMBER) – Number of tax free children
+- `CHILDREN1` (NUMBER) – Number of children in age group 1.
+- `CHILDREN2` (NUMBER) – Number of children in age group 2.
+- `CHILDREN3` (NUMBER) – Number of children in age group 3.
+- `RATE_CODE` (VARCHAR2) – Rate code for the selected leg
+- `CURRENCY_CODE` (VARCHAR2) – Currency this reservation is confirmed for
+- `EXCHANGE_POSTING_TYPE` (VARCHAR2) – type of exchange posting, C - fixed at checkin, R - Fixed at Reservation etc..
+- `MEMBERSHIP_POINTS` (NUMBER) – Used for shell vacations to store points for member per stay
+- `CHILDREN4` (NUMBER) – Number of Children in age group 4 (No rate amount can be defined for this bucket).
+- `CHILDREN5` (NUMBER) – Number of Children in age group 5 (No rate amount can be defined for this bucket).
+- `COMMISSION_CODE` (VARCHAR2) – The commission code to be applied for this stay date for this reservation.
+- `AWARD_CODE_1` (VARCHAR2) – Award code 1
+- `AWARD_CODE_2` (VARCHAR2) – Award code 2
+- `AWARD_CODE_3` (VARCHAR2) – Award code 3
+- `TRAVEL_AGENT_ID` (NUMBER) – This Name_id of the profile type travel agents .
+- `COMPANY_ID` (NUMBER) – This Name_id of the profile type company .
+- `AWARD_VOUCHER_4` (VARCHAR2) – Award Voucher number 4
+- `AWARD_VOUCHER_5` (VARCHAR2) – Award Voucher number 5
+- `DO_NOT_MOVE_YN` (VARCHAR2) – Do not move room flag.
+- `AWARD_CODE` (VARCHAR2) – Award code
+- `POINTS` (NUMBER) – Points for this date
+- `UPSELL_CHARGE` (NUMBER) – Incremental Upsell charges for the reservation date.
+- `POINTS_ELIGIBILITY_CODE` (VARCHAR2) – Membership Points Eligibility Code.
+- `COMMISSION_PAID` (NUMBER) – Amount of commission paid.
+- `RESV_CONTACT_ID` (NUMBER) – Contact name ID chosen as reservation contact.
+- `BILLING_CONTACT_ID` (NUMBER) – Contact name ID chosen as billing contact.
+- `SHARE_AMOUNT_ORIGINAL` (NUMBER) – The original rate amount for the reservation date.
+- `BXGY_DISCOUNT_YN` (VARCHAR2) – Indicates if this night of stay is discounted through the BxGy functionality.
+- `COMMISSIONABLE_YN` (VARCHAR2) – Indicates that the stay date is commissionable.
+- `BASED_ON_RULE` (VARCHAR2) – Resv. Auto Attach Rule Code that added this Advanced Discount.
+- `AWARD_VOUCHER_2` (VARCHAR2) – Award Voucher number 2
+- `AWARD_VOUCHER_3` (VARCHAR2) – Award Voucher number 3
+- `AWARD_VOUCHER_1` (VARCHAR2) – Award Voucher number 1
+- `RESV_DAILY_EL_SEQ` (NUMBER) – This is the reseration daily element sequence number.
+- `RESERVATION_DATE` (DATE) **NOT NULL** – The particular day (Date) of the reservation.
+- `SHARE_PRCNT` (NUMBER) – Percentage of the total room rate applicable to this share when the percentage method is used to distribute the total room rate between sharers (i.e. last_share_calculation = "P").
+- `REFERRAL_YN` (VARCHAR2) – Indicates that the guest is a referral on a certain day of the stay.  Guests can be marked as referral for some days of the stay.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.RESERVATION_DAILY_ELEMENT_NAME.RESORT **constraint** OPERA.RESERVATION_NAME.RESORT (confidence 0.9)
+- OPERA.RESERVATION_DAILY_ELEMENT_NAME.RESV_NAME_ID **constraint** OPERA.RESERVATION_NAME.RESV_NAME_ID (confidence 0.9)

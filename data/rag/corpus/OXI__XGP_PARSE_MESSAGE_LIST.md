@@ -1,0 +1,11 @@
+# OXI.XGP_PARSE_MESSAGE_LIST
+
+> XML Element: [ParseMessage].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PARSE_MESSAGE` (XGP_PARSE_MESSAGE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

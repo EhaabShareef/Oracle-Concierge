@@ -1,0 +1,57 @@
+# OPERA.MEMBERSHIP_AWARD_EXP
+
+## Columns
+- `ISSUED_AWARD_ID` (NUMBER) **NOT NULL** – System generated Issued award id.
+- `FIRST_NAME` (VARCHAR2) – First Name.
+- `LAST_NAME` (VARCHAR2) – Last Name.
+- `MIDDLE_NAME` (VARCHAR2) – Middle Name.
+- `COMPANY_NAME` (VARCHAR2) – Company Name.
+- `PHONE_NO` (VARCHAR2) – Phone no.
+- `ADDRESS1` (VARCHAR2) – Address Line 1.
+- `ADDRESS2` (VARCHAR2) – Address Line 2.
+- `ADDRESS3` (VARCHAR2) – Address Line 3.
+- `ADDRESS4` (VARCHAR2) – Address Line 4.
+- `CITY` (VARCHAR2) – City.
+- `COUNTRY` (VARCHAR2) – Country.
+- `PROVINCE` (VARCHAR2)
+- `STATE` (VARCHAR2) – State.
+- `ZIP` (VARCHAR2) – Zip Code.
+- `CITY_EXT` (VARCHAR2) – Zip Code Ext.
+- `INSERT_USER` (NUMBER) **NOT NULL** – Insert User.
+- `INSERT_DATE` (DATE) **NOT NULL** – Insert Date.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – Update User.
+- `UPDATE_DATE` (DATE) **NOT NULL** – Update Date.
+- `UDFD01` (DATE) – User Defined Column.
+- `UDFD02` (DATE) – User Defined Column.
+- `UDFD03` (DATE) – User Defined Column.
+- `UDFD04` (DATE) – User Defined Column.
+- `UDFD05` (DATE) – User Defined Column.
+- `UDFN01` (NUMBER) – User Defined Column.
+- `UDFN02` (NUMBER) – User Defined Column.
+- `UDFN03` (NUMBER) – User Defined Column.
+- `UDFN04` (NUMBER) – User Defined Column.
+- `UDFN05` (NUMBER) – User Defined Column.
+- `UDFC01` (VARCHAR2) – User Defined Column.
+- `UDFC05` (VARCHAR2) – User Defined Column.
+- `UDFC06` (VARCHAR2) – User Defined Column.
+- `UDFC07` (VARCHAR2) – User Defined Column.
+- `UDFC08` (VARCHAR2) – User Defined Column.
+- `UDFC09` (VARCHAR2) – User Defined Column.
+- `UDFC10` (VARCHAR2) – User Defined Column.
+- `UDFC11` (VARCHAR2) – User Defined Column.
+- `UDFC12` (VARCHAR2) – User Defined Column.
+- `UDFC13` (VARCHAR2) – User Defined Column.
+- `UDFC14` (VARCHAR2) – User Defined Column.
+- `UDFC15` (VARCHAR2) – User Defined Column.
+- `UDFC16` (VARCHAR2) – User Defined Column.
+- `UDFC17` (VARCHAR2) – User Defined Column.
+- `UDFC18` (VARCHAR2) – User Defined Column.
+- `UDFC19` (VARCHAR2) – User Defined Column.
+- `UDFC20` (VARCHAR2) – User Defined Column.
+- `CHAIN_CODE` (VARCHAR2) – ASP chain code.
+- `UDFC03` (VARCHAR2) – User Defined Column.
+- `UDFC04` (VARCHAR2) – User Defined Column.
+- `UDFC02` (VARCHAR2) – User Defined Column.
+
+## Synonyms
+- opera (weight 4.789999999999991)

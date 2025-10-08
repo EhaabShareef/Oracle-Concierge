@@ -1,0 +1,9 @@
+# OXI.XML_SUB_EVENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `CATERING_EVENT` (XML_CATERING_EVENT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

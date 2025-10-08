@@ -1,0 +1,10 @@
+# OXI.XAS_GET_CERTS_FOR_RESV_TABLE
+
+> XML Element: [GetCertsForResv].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `GET_CERTS_FOR_RESV` (XAS_GET_CERTS_FOR_RESV_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

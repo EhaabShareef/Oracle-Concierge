@@ -1,0 +1,10 @@
+# DBSNMP.MGMT_TEMPT_SQL
+
+## Columns
+- `SQL_ID` (VARCHAR2)
+- `HASH_VALUE` (NUMBER) **NOT NULL**
+- `ELAPSED_TIME` (NUMBER) **NOT NULL**
+- `EXECUTIONS` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

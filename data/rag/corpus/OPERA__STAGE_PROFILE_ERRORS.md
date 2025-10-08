@@ -1,0 +1,15 @@
+# OPERA.STAGE_PROFILE_ERRORS
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to.
+- `RESORT_NAME_ID` (VARCHAR2) **NOT NULL**
+- `ERROR_FIELD` (VARCHAR2) **NOT NULL**
+- `ERROR_VALUE` (VARCHAR2)
+- `ERROR_DESC` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.STAGE_PROFILE_ERRORS.RESORT **constraint** OPERA.STAGE_PROFILES.RESORT (confidence 0.9)
+- OPERA.STAGE_PROFILE_ERRORS.RESORT_NAME_ID **constraint** OPERA.STAGE_PROFILES.RESORT_NAME_ID (confidence 0.9)

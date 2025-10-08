@@ -1,0 +1,10 @@
+# OJVMSYS.OJDS$SHARED$OBJ$
+
+## Columns
+- `NODE` (NUMBER)
+- `TIMESTAMP` (DATE)
+- `KEY` (VARCHAR2)
+- `BYTE_SIZE` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

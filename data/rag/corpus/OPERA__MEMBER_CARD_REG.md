@@ -1,0 +1,72 @@
+# OPERA.MEMBER_CARD_REG
+
+## Columns
+- `MEMBER_CARD_REG_CODE` (VARCHAR2) **NOT NULL** – Key code that identify the record.
+- `MEMBER_CARD_REG_CRO` (VARCHAR2) – CRO where the registration had been done.
+- `MEMBER_CARD_REG_RESORT` (VARCHAR2) **NOT NULL** – Resort code where registration had happened.For running app ORS it will always be ORS and not pms_p.resort.
+- `MEMBER_CARD_REG_NO` (VARCHAR2) – Registration no for user reference.
+- `SOURCE_TYPE` (VARCHAR2) **NOT NULL** – Type of source, CRO, PROPERTY, WEB,IMPORT,IFC,OTHERS.
+- `APP_USER_LAST` (VARCHAR2) – The last name of the individual Profile and Search name for the other Types of Profiles (Group, Travel Agent and Source) are stored in this column.
+- `APP_USER_EMAIL` (VARCHAR2) – Email of the employee.
+- `BIRTH_DATE` (DATE) – Date of Birth of the Individual Profiles.
+- `BIRTH_DATE_STR` (VARCHAR2) – Stores the encrypted birth date.
+- `ENVELOPE_GREETING` (VARCHAR2) – Field which stores the envelope greeting used in SC.
+- `FIRST` (VARCHAR2) – The first name of an individual name.
+- `GENDER` (VARCHAR2) – Indicates gender of Individual profile. Either (M)ale or F(emale).
+- `LANGUAGE` (VARCHAR2) – Primary language used for the profile.
+- `LAST` (VARCHAR2) – The last name of the individual Profile and Search name for the other Types of Profiles (Group, Travel Agent and Source) are stored in this column.
+- `MIDDLE` (VARCHAR2) – The middle name of this individual.
+- `NAME_CODE` (VARCHAR2) – The unique key of this name stores IATA#, Company # etc.
+- `NAME_ID` (NUMBER) – Local name id link.
+- `SFIRST` (VARCHAR2) – Uppercase value of First Name.
+- `SNAME` (VARCHAR2) **NOT NULL** – The Uppercase value of Last or Company.
+- `SUFFIX` (VARCHAR2) – The suffix of the profile.
+- `SXFIRST_NAME` (VARCHAR2) – Internal Indexed field for Searching by Extended Byte First Name.
+- `SXNAME` (VARCHAR2) – Internal Indexed field for Searching by Extended Byte Name.
+- `TITLE` (VARCHAR2) – The title of the individual.
+- `TITLE_SUFFIX` (NUMBER) – Stores the suffix value of the selected title code.  This will be used for Processing to External System.
+- `XENVELOPE_GREETING` (VARCHAR2) – Field which stores the multibyte envelope greeting used in SC.
+- `XFIRST_NAME` (VARCHAR2) – Extended Byte First Name of Profile.
+- `XLANGUAGE` (VARCHAR2) – The Extended Byte Language of the Profile.
+- `XLAST_NAME` (VARCHAR2) – Extended Byte Last Name of Profile.
+- `XMIDDLE_NAME` (VARCHAR2) – Extended Byte middle name.
+- `XSALUTATION` (VARCHAR2) – Extended Byte Salutation.
+- `XTITLE` (VARCHAR2) – Extended Byte Title Code.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – ASP chain code.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Type of the Membership.
+- `MEMBERSHIP_CARD_NO` (VARCHAR2) – Membership card number.
+- `ORIG_MEMBERSHIP_LEVEL` (VARCHAR2) – Original level of this Membership Type.
+- `FINAL_MEMBERSHIP_LEVEL` (VARCHAR2) – Final level of this Membership Type.
+- `NAME_ON_CARD` (VARCHAR2) – Name as appeared on the Membership Card.
+- `ORIG_EXPIRATION_DATE` (DATE) – Original expiration date of the Card.
+- `FINAL_EXPIRATION_DATE` (DATE) – Final expiration date of the Card.
+- `PAYMENT_DATE` (DATE) – Date of the payment
+- `FEE_CODE` (VARCHAR2) – Key to identify fee.
+- `FEE_AMOUNT` (NUMBER) – Amount of fee to be charged in central currency.
+- `PAYMENT_COMMENTS` (VARCHAR2) – Payment comments.
+- `CREDIT_CARD_TYPE` (VARCHAR2) – Type of credit card.
+- `PAYMENT_METHOD` (VARCHAR2) – Payment Method (User Defined Type, links to CREDIT$_CARD.CARD_TYPE )
+- `FEE_REC_ID` (NUMBER) – Link to fee record on MEMBER_CARD_REG_FEE table.
+- `MATCH_POINTS_UPPER_THERSHOLD` (NUMBER) – Upper threshold for match points.
+- `MATCH_POINTS_LOWER_THERSHOLD` (NUMBER) – Lower threshold for match points.
+- `RULE_CODE` (VARCHAR2) – Code that identify the rule.
+- `VALID_YN` (VARCHAR2) – Record is Valid.
+- `ERROR_DESC` (VARCHAR2) – Stage Profile Error Description.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive.
+- `APP_USER_UNIQ` (VARCHAR2) **NOT NULL** – Unique internal ID...needed for ASP module as the same user name can't exists across chains.
+- `APP_USER_FIRST` (VARCHAR2) – The first name of an individual name.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record.
+- `RECORD_STATUS` (VARCHAR2) – Record status.
+- `JOINED_DATE` (DATE) – Join date of the member.
+- `BATCH_ID` (NUMBER) – Unique Batch id of impguest_temp been uploaded.
+- `IMPORT_DATE` (DATE) – The date the record was imported.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified.
+- `APP_USER` (VARCHAR2) **NOT NULL** – The unique name of application user.
+- `APP_USER_REG_CODE` (VARCHAR2) **NOT NULL** – Code that identifies the registered user.
+- `ENROLLMENT_CODE` (VARCHAR2) – Code to indicate source used to enroll the member.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created.
+- `MEMBER_CARD_REG_ACTION` (VARCHAR2) **NOT NULL** – Indicates what action type is requested. New Enrollment (ENROLL), Renewal (RENEW), Upgrade (UPGRADE), downgrade (DOWNGRADE) ,Re-Issue Card (RE-Issue Card).
+
+## Synonyms
+- opera (weight 4.789999999999991)

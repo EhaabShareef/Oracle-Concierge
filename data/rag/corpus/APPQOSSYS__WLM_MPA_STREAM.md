@@ -1,0 +1,9 @@
+# APPQOSSYS.WLM_MPA_STREAM
+
+## Columns
+- `NAME` (VARCHAR2)
+- `SERVERORPOOL` (VARCHAR2)
+- `RISKLEVEL` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

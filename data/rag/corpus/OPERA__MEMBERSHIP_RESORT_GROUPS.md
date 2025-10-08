@@ -1,0 +1,20 @@
+# OPERA.MEMBERSHIP_RESORT_GROUPS
+
+## Columns
+- `MEM_RESORT_GROUP` (VARCHAR2) **NOT NULL**
+- `DESCRIPTION` (VARCHAR2)
+- `INCLUDE_EXCLUDE` (VARCHAR2) **NOT NULL**
+- `INSERT_USER` (NUMBER)
+- `INSERT_DATE` (DATE)
+- `UPDATE_USER` (NUMBER)
+- `UPDATE_DATE` (DATE)
+- `ORDER_BY` (NUMBER)
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `BACK_TO_BACK` (VARCHAR2) – Used to indicate the specific grouping in order to eliminate stay exceptions like back to back stays.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_RESORT_GROUP_CODES.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_RESORT_GROUPS.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_RESORT_GROUP_CODES.MEM_RESORT_GROUP **constraint** OPERA.MEMBERSHIP_RESORT_GROUPS.MEM_RESORT_GROUP (confidence 0.9)

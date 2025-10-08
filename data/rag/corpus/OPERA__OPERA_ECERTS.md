@@ -1,0 +1,70 @@
+# OPERA.OPERA_ECERTS
+
+## Columns
+- `CERT_ID` (NUMBER) **NOT NULL** – Internal id for the certificate.
+- `VOUCHER_NO` (VARCHAR2) **NOT NULL** – Unique Identifier across chain
+- `CERT_CODE` (VARCHAR2) **NOT NULL** – Key to identify the code.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – ASP chain code.
+- `CERTIFICATE_NO` (VARCHAR2) – Printed certificate no. This has to be unique.
+- `MEMBERSHIP_TYPE` (VARCHAR2) – Membership  type to which the certificate is linked to.
+- `AWARD_TYPE` (VARCHAR2) – Award type to which the certificate is linked to.
+- `PROMOTION_CODE` (VARCHAR2) – Promotion code to which certificate is attached to.
+- `RESORT` (VARCHAR2) – Property code to which certificate is attached to.
+- `SHORT_DESCRIPTION` (VARCHAR2) – Description about the certificate.
+- `LONG_DESCRIPTION` (VARCHAR2) – Long description about the certificate.
+- `EXPIRY_DATE` (DATE) – Date of expiry.
+- `RESERVATION_CERT_YN` (VARCHAR2) – Indicates if certificate is to be used against reservation or not.
+- `VALUE` (NUMBER) – Value of the certificate for the Guest.
+- `COST` (NUMBER) – Cost of certificate.
+- `CERT_LABEL` (VARCHAR2) – Label for the certificate.
+- `NAME_ID` (NUMBER) – Profile to which the e-certificate belong to.
+- `RESORT_CONSUMED` (VARCHAR2) – Property where certificate was consumed for.
+- `CONSUMED_AT` (VARCHAR2) – Consumed at Property, OCIS, WEB or third party.
+- `CONSUMER_LAST_NAME` (VARCHAR2) – Last name of the person who consumed the certificate.
+- `CONSUMER_FIRST_NAME` (VARCHAR2) – First name of the person who consumed the certificate.
+- `CONSUMER_MIDDLE_NAME` (VARCHAR2) – Middle name of the person who consumed the certificate.
+- `CONSUMER_EMAIL` (VARCHAR2) – email of the person who consumed the certificate.
+- `CONSUMPTION_DATE` (DATE) – Date the certificate was consumed.
+- `CONSUMPTION_USER_NAME` (VARCHAR2) – Application user who created the consumption.
+- `USER_NOTES` (VARCHAR2) – Any notes on the certificate entered at time of consumption.
+- `OCIS_CURRENCY_CODE` (VARCHAR2) – Currency code in OCIS.
+- `STATUS` (VARCHAR2) – Status of the certificate.
+- `PRINT_STATUS` (VARCHAR2) – Print Status of the certificate.
+- `CONSUMPTION_REF_NO` (VARCHAR2) – Any reference like reservation no etc against which the certificate was consumed.
+- `OWS_CONSUMED_YN` (VARCHAR2) – Indicates if web certificate can be consumed in OWS.
+- `PMS_CONSUMED_YN` (VARCHAR2) – Indicates if web certificate can be consumed in PMS.
+- `FOR_CHAIN_CODE` (VARCHAR2) – Not currently used.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `INSERT_USER` (NUMBER) – The user who created the record.
+- `UPDATE_DATE` (DATE) – The date the record was updated.
+- `UPDATE_USER` (NUMBER) – The user who updated the record.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive.
+- `MEMBERSHIP_AWARD_ID` (NUMBER) – Link to Membership Awards.
+- `CONSUMPTION_LEG_NO` (VARCHAR2) – Leg no in case of Opera reservation.
+- `ISSUED_DATABASE_ID` (VARCHAR2) – Database id from which the record is created.
+- `ISSUE_SOURCE` (VARCHAR2) – Source will be OCIS , WEB or IFC.
+- `VERIFY_CERT_NO_YN` (VARCHAR2) – Specify if the certificate no verification is reqired at time of consumption or not.
+- `ISSUE_TYPE` (VARCHAR2) – Type of process issueing the certificate. Valid values are Assigned (A),Opt In (O) and Purchased (P).
+- `AWARD_POINTS` (NUMBER) – Award Points if any in case of certificate use membership award.
+- `RESV_NAME_ID` (NUMBER) – Internal Reservation number
+- `AUTH_CODE` (VARCHAR2) – Authorization code for consumption.
+- `GEN_RULE_ID` (NUMBER) – Key to identify the generation rule id.
+- `ISSUE_DATE` (DATE) – Date when certificate was issued.
+- `SERVICE_DATE` (DATE) – Date on which the service is due (Arrival date in case of reservation).
+- `CANCEL_REQUEST_DATE` (DATE) – Date on which the cancelation was requested.
+- `CANCEL_ALLOWED_YN` (VARCHAR2) – Flag that identify if cancel is allowed or not.
+- `GEN_IN_LIEU_CERT_YN` (VARCHAR2) – Flag that identify if in lieu of certificate is generate or not.
+- `SCOPE` (VARCHAR2) – Scope of E-cert: Global,single property or multi property.
+- `EXTEND_NO_OF_TIMES` (NUMBER) – Number of times ecertificate can be extended.
+- `TOTAL_EXTEND_APPLIED` (NUMBER) – Number of times ecertificate is already extended.
+- `VOUCHER_BENEFIT_CODE` (VARCHAR2) – Voucher benefit code attached to the certificate.
+- `CONSUMPTION_LOCATION_TYPE` (VARCHAR2) – Consumption Location Type. Possible values: Spa, F&B, etc.
+- `ORIGINAL_VOUCHER_NO` (VARCHAR2) – In case of in lieu of certificate this will contain the original voucher no.
+- `CERTIFICATE_SEQ_NO` (NUMBER) – Seq of the in lieu of certificate. 1..n. Original certificate will be treated as null = 0.
+- `CONSUMPTION_REF_TYPE` (VARCHAR2) – Reference type like in case of reservation it will be PMS / ORS resv no
+- `GEN_RULE_VALUE` (VARCHAR2) – Value for which e-certificate was generated. Not to be exchanged by OXI.
+- `GEN_RULE_VALUE_TYPE` (VARCHAR2) – Type of value that is in the certificate.valid values are MEMBERSHIP_LEVEL and CHAIN_CODE Not to be exchanged by OXI.
+- `ORIGINAL_CERTIFICATE_NO` (VARCHAR2) – In case of in lieu of certificate this will contain the original certificate no.
+
+## Synonyms
+- opera (weight 4.789999999999991)

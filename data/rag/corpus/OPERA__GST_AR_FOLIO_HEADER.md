@@ -1,0 +1,548 @@
+# OPERA.GST_AR_FOLIO_HEADER
+
+## Columns
+- `FOLIO_STYLE` (NUMBER)
+- `RESV_NAME_ID` (NUMBER)
+- `GUEST_NAME_ID` (NUMBER)
+- `TITLE` (VARCHAR2)
+- `SOURCE_NAME` (VARCHAR2)
+- `GROUP_NAME` (VARCHAR2)
+- `ADDRESS_1` (VARCHAR2)
+- `ADDRESS_2` (VARCHAR2)
+- `COUNTRY_CODE` (VARCHAR2)
+- `ZIP_CODE` (VARCHAR2)
+- `CITY` (VARCHAR2)
+- `TODAY_DATE` (VARCHAR2)
+- `DIRECT_TODAY_DATE` (DATE)
+- `LONG_DATE` (VARCHAR2)
+- `HOTEL_NAME` (VARCHAR2)
+- `ARRIVAL_DATE` (VARCHAR2)
+- `DIRECT_ARRIVAL_DATE` (DATE)
+- `DEPARTURE_DATE` (VARCHAR2)
+- `DIRECT_DEPARTURE_DATE` (DATE)
+- `NO_OF_NIGHTS` (NUMBER)
+- `ROOM_TYPE` (VARCHAR2)
+- `ROOM_CLASS` (VARCHAR2)
+- `ROOM_NUMBER` (VARCHAR2)
+- `NO_OF_ADULTS` (NUMBER)
+- `NO_OF_CHILDREN` (NUMBER)
+- `NO_OF_EXTRABEDS` (NUMBER)
+- `NO_OF_CRIBS` (NUMBER)
+- `ROOM_RATE` (NUMBER)
+- `PRINT_RATE_YN` (VARCHAR2)
+- `DEPOSIT_AMT_PAID` (NUMBER)
+- `FOLIO_NO` (NUMBER)
+- `FOLIO_VIEW` (NUMBER)
+- `INVOICE_NO` (NUMBER)
+- `BILL_NUMBER` (NUMBER)
+- `FOLIO_TYPE` (VARCHAR2)
+- `QUEUE_NAME` (VARCHAR2)
+- `GUEST_PHONE_NUMBER` (VARCHAR2)
+- `ADDRESSEE_FULL_ADDRESS` (VARCHAR2)
+- `ADDRESSEE_ADDRESS1` (VARCHAR2)
+- `ADDRESSEE_ADDRESS2` (VARCHAR2)
+- `ADDRESSEE_CITY` (VARCHAR2)
+- `ADDRESSEE_STATE` (VARCHAR2)
+- `ADDRESSEE_ZIP_CODE` (VARCHAR2)
+- `ADDRESSEE_COUNTRY` (VARCHAR2)
+- `CASHIER_NO` (NUMBER)
+- `LANGUAGE_CODE` (VARCHAR2)
+- `AR_NUMBER` (VARCHAR2)
+- `CONFIRMATION_NO` (VARCHAR2)
+- `COUNTRY` (VARCHAR2)
+- `BLOCK_CODE` (VARCHAR2)
+- `GUEST_NAME_CO` (VARCHAR2)
+- `MEMBERSHIP_NUMBER` (VARCHAR2)
+- `MEMBERSHIP_TYPE` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `ID_NUMBER` (VARCHAR2)
+- `ID_TYPE` (VARCHAR2)
+- `ID_DATE` (DATE)
+- `ID_PLACE` (VARCHAR2)
+- `ID_COUNTRY` (VARCHAR2)
+- `PASSPORT` (VARCHAR2)
+- `PROFILE_UDFC21` (VARCHAR2)
+- `TAX1_NO` (VARCHAR2)
+- `TAX2_NO` (VARCHAR2)
+- `UDFC01` (VARCHAR2)
+- `UDFC02` (VARCHAR2)
+- `UDFC03` (VARCHAR2)
+- `FIRST_NAME` (VARCHAR2)
+- `TRAVEL_AGENT_NAME` (VARCHAR2)
+- `UDFC07` (VARCHAR2)
+- `UDFC09` (VARCHAR2)
+- `UDFC10` (VARCHAR2)
+- `UDFC11` (VARCHAR2)
+- `UDFC12` (VARCHAR2)
+- `UDFC13` (VARCHAR2)
+- `UDFC14` (VARCHAR2)
+- `UDFC15` (VARCHAR2)
+- `UDFC16` (VARCHAR2)
+- `UDFC17` (VARCHAR2)
+- `UDFC18` (VARCHAR2)
+- `UDFC19` (VARCHAR2)
+- `UDFC20` (VARCHAR2)
+- `UDFC21` (VARCHAR2)
+- `UDFC22` (VARCHAR2)
+- `UDFC23` (VARCHAR2)
+- `UDFC24` (VARCHAR2)
+- `UDFC25` (VARCHAR2)
+- `UDFC26` (VARCHAR2)
+- `UDFC27` (VARCHAR2)
+- `UDFC28` (VARCHAR2)
+- `UDFC29` (VARCHAR2)
+- `UDFC30` (VARCHAR2)
+- `UDFC31` (VARCHAR2)
+- `UDFC32` (VARCHAR2)
+- `UDFC33` (VARCHAR2)
+- `UDFC34` (VARCHAR2)
+- `UDFC36` (VARCHAR2)
+- `UDFC37` (VARCHAR2)
+- `UDFC38` (VARCHAR2)
+- `UDFC39` (VARCHAR2)
+- `UDFC40` (VARCHAR2)
+- `UDFD01` (DATE)
+- `UDFD02` (DATE)
+- `UDFD03` (DATE)
+- `UDFD04` (DATE)
+- `UDFD05` (DATE)
+- `UDFD06` (DATE)
+- `UDFD07` (DATE)
+- `UDFD08` (DATE)
+- `UDFD09` (DATE)
+- `UDFD10` (DATE)
+- `UDFD11` (DATE)
+- `UDFD12` (DATE)
+- `UDFD13` (DATE)
+- `UDFD14` (DATE)
+- `UDFD15` (DATE)
+- `UDFD16` (DATE)
+- `UDFD17` (DATE)
+- `UDFD18` (DATE)
+- `UDFD19` (DATE)
+- `UDFD20` (DATE)
+- `UDFN01` (NUMBER)
+- `UDFN03` (NUMBER)
+- `UDFN04` (NUMBER)
+- `UDFN05` (NUMBER)
+- `UDFN06` (NUMBER)
+- `UDFN07` (NUMBER)
+- `UDFN08` (NUMBER)
+- `UDFN09` (NUMBER)
+- `UDFN10` (NUMBER)
+- `UDFN11` (NUMBER)
+- `UDFN12` (NUMBER)
+- `UDFN13` (NUMBER)
+- `UDFN14` (NUMBER)
+- `UDFN15` (NUMBER)
+- `UDFN16` (NUMBER)
+- `UDFN17` (NUMBER)
+- `UDFN18` (NUMBER)
+- `UDFN19` (NUMBER)
+- `UDFN20` (NUMBER)
+- `UDFC05` (VARCHAR2)
+- `UDFC06` (VARCHAR2)
+- `UDFN24` (NUMBER)
+- `UDFN25` (NUMBER)
+- `UDFN26` (NUMBER)
+- `UDFN27` (NUMBER)
+- `UDFN28` (NUMBER)
+- `UDFN29` (NUMBER)
+- `UDFN30` (NUMBER)
+- `UDFN31` (NUMBER)
+- `UDFN32` (NUMBER)
+- `UDFN33` (NUMBER)
+- `UDFN34` (NUMBER)
+- `UDFN35` (NUMBER)
+- `UDFN36` (NUMBER)
+- `UDFN37` (NUMBER)
+- `UDFN38` (NUMBER)
+- `UDFN40` (NUMBER)
+- `P_UDFC01` (VARCHAR2)
+- `P_UDFC02` (VARCHAR2)
+- `P_UDFC03` (VARCHAR2)
+- `P_UDFC04` (VARCHAR2)
+- `P_UDFC05` (VARCHAR2)
+- `P_UDFC06` (VARCHAR2)
+- `P_UDFC07` (VARCHAR2)
+- `P_UDFC08` (VARCHAR2)
+- `P_UDFC09` (VARCHAR2)
+- `P_UDFC10` (VARCHAR2)
+- `P_UDFC11` (VARCHAR2)
+- `P_UDFC12` (VARCHAR2)
+- `P_UDFC13` (VARCHAR2)
+- `P_UDFC14` (VARCHAR2)
+- `P_UDFC15` (VARCHAR2)
+- `P_UDFC16` (VARCHAR2)
+- `P_UDFC17` (VARCHAR2)
+- `P_UDFC18` (VARCHAR2)
+- `P_UDFC19` (VARCHAR2)
+- `P_UDFC20` (VARCHAR2)
+- `P_UDFC21` (VARCHAR2)
+- `P_UDFC22` (VARCHAR2)
+- `P_UDFC23` (VARCHAR2)
+- `P_UDFC24` (VARCHAR2)
+- `P_UDFC25` (VARCHAR2)
+- `P_UDFC27` (VARCHAR2)
+- `P_UDFC28` (VARCHAR2)
+- `P_UDFC29` (VARCHAR2)
+- `P_UDFC30` (VARCHAR2)
+- `P_UDFC31` (VARCHAR2)
+- `P_UDFC32` (VARCHAR2)
+- `P_UDFC33` (VARCHAR2)
+- `P_UDFC34` (VARCHAR2)
+- `P_UDFC35` (VARCHAR2)
+- `P_UDFC36` (VARCHAR2)
+- `P_UDFC37` (VARCHAR2)
+- `P_UDFC38` (VARCHAR2)
+- `P_UDFC39` (VARCHAR2)
+- `P_UDFC40` (VARCHAR2)
+- `P_UDFD01` (DATE)
+- `P_UDFD02` (DATE)
+- `P_UDFD03` (DATE)
+- `P_UDFD04` (DATE)
+- `P_UDFD05` (DATE)
+- `P_UDFD06` (DATE)
+- `P_UDFD07` (DATE)
+- `P_UDFD08` (DATE)
+- `P_UDFD09` (DATE)
+- `P_UDFD10` (DATE)
+- `P_UDFD11` (DATE)
+- `P_UDFD12` (DATE)
+- `P_UDFD14` (DATE)
+- `P_UDFD15` (DATE)
+- `UDFN22` (NUMBER)
+- `UDFN23` (NUMBER)
+- `P_UDFD19` (DATE)
+- `P_UDFD20` (DATE)
+- `P_UDFN01` (NUMBER)
+- `P_UDFN02` (NUMBER)
+- `P_UDFN03` (NUMBER)
+- `P_UDFN04` (NUMBER)
+- `P_UDFN05` (NUMBER)
+- `P_UDFN06` (NUMBER)
+- `P_UDFN07` (NUMBER)
+- `P_UDFN08` (NUMBER)
+- `P_UDFN09` (NUMBER)
+- `P_UDFN10` (NUMBER)
+- `P_UDFN11` (NUMBER)
+- `P_UDFN12` (NUMBER)
+- `P_UDFN13` (NUMBER)
+- `P_UDFN14` (NUMBER)
+- `P_UDFN16` (NUMBER)
+- `P_UDFN17` (NUMBER)
+- `P_UDFN18` (NUMBER)
+- `P_UDFN19` (NUMBER)
+- `P_UDFN20` (NUMBER)
+- `P_UDFN21` (NUMBER)
+- `P_UDFN22` (NUMBER)
+- `P_UDFN23` (NUMBER)
+- `P_UDFN24` (NUMBER)
+- `P_UDFN25` (NUMBER)
+- `P_UDFN26` (NUMBER)
+- `P_UDFN27` (NUMBER)
+- `P_UDFN28` (NUMBER)
+- `P_UDFN29` (NUMBER)
+- `P_UDFN30` (NUMBER)
+- `P_UDFN31` (NUMBER)
+- `P_UDFN32` (NUMBER)
+- `P_UDFN33` (NUMBER)
+- `P_UDFN34` (NUMBER)
+- `P_UDFN35` (NUMBER)
+- `P_UDFN36` (NUMBER)
+- `P_UDFN37` (NUMBER)
+- `P_UDFN38` (NUMBER)
+- `P_UDFN39` (NUMBER)
+- `P_UDFN40` (NUMBER)
+- `GUEST_FULL_ADDRESS` (VARCHAR2) – Full address of guest who consumed the charges (not the payee)
+- `NAME_ID` (NUMBER) – name_id of the guest who consumed the charges (not the payee)
+- `ACCOUNT_CODE` (NUMBER) – AR$_ACCOUNT.ACCOUNT_CODE of the AR account attached to the bill/invoice
+- `NAME2` (VARCHAR2) – Guest Name 2
+- `NAME3` (VARCHAR2) – Guest Name 3
+- `PROVINCE` (VARCHAR2) – Province of the Guest of Payee
+- `NATIONALITY` (VARCHAR2) – Nationality of the Guest or Payee
+- `XLAST_NAME` (VARCHAR2) – Extended Byte Guest Last Name
+- `XFIRST_NAME` (VARCHAR2) – Extended Byte Guest First Name
+- `XCOMPANY_NAME` (VARCHAR2) – Extended Byte Company Name
+- `XTITLE` (VARCHAR2) – Extended Byte Guest Title
+- `XSALUTATION` (VARCHAR2) – Extended Byte Guest Salutation
+- `XENVELOPE_GREETING` (VARCHAR2) – Extended Byte Envelope Greeting
+- `PAYEE_LAST_NAME` (VARCHAR2) – Nirst name of the guest paying the bill
+- `PAYEE_FIRST_NAME` (VARCHAR2) – First name of the guest paying the bill
+- `PAYEE_NAME2` (VARCHAR2) – Name 2 of the guest paying the bill
+- `PAYEE_NAME3` (VARCHAR2) – Name 3 of the guest paying the bill
+- `PAYEE_PHONE_TYPE` (VARCHAR2) – Payee Phone Type
+- `PAYEE_PHONE_ROLE` (VARCHAR2) – Payee Phone Role
+- `PAYEE_PHONE_NUMBER` (VARCHAR2) – Payee Phone Number
+- `P_UDFD17` (DATE)
+- `P_UDFD18` (DATE)
+- `XPAYEE_FIRST_NAME` (VARCHAR2)
+- `XPAYEE_SALUTATION` (VARCHAR2)
+- `PAYEE_COMPANY` (VARCHAR2) – Payee Company Name
+- `PAYEE_LANGUAGE` (VARCHAR2) – Payee Language Description
+- `ASSOCIATED_BILL_NO` (VARCHAR2) – Associated Bill Number
+- `RESORT` (VARCHAR2) – Resort this record belongs to
+- `ACCOUNT_NO` (VARCHAR2) – Account Number for which this bill is paid
+- `FISCAL_BILL_NO` (VARCHAR2) – Bill number returned by Fiscal Printer
+- `FOLIO_PRINT_TASK` (VARCHAR2) – Folio Print Task attached to the bill
+- `TRIGGER_AMOUNT1` (NUMBER) – Trigger Amount defined for collecting agent
+- `TRIGGER_AMOUNT2` (NUMBER) – Trigger Amount defined for collecting agent
+- `TRIGGER_AMOUNT3` (NUMBER) – Trigger Amount defined for collecting agent
+- `TRIGGER_AMOUNT4` (NUMBER) – Trigger Amount defined for collecting agent
+- `TRIGGER_AMOUNT5` (NUMBER) – Trigger Amount defined for collecting agent
+- `TAX_PERC1` (NUMBER) – Tax percentage defined for collecting agent
+- `TAX_PERC2` (NUMBER) – Tax1 percentage defined for collecting agent
+- `TAX_PERC3` (NUMBER) – Tax1 percentage defined for collecting agent
+- `TAX_PERC5` (NUMBER) – Tax1 percentage defined for collecting agent
+- `PAYEE_TAX_PERC1` (NUMBER) – Tax Percentage for the Payee
+- `PAYEE_TAX_PERC2` (NUMBER) – Tax Percentage for the Payee
+- `PAYEE_TAX_PERC3` (NUMBER) – Tax Percentage for the Payee
+- `PAYEE_TAX_PERC4` (NUMBER) – Tax Percentage for the Payee
+- `PAYEE_TAX_PERC5` (NUMBER) – Tax Percentage for the Payee
+- `PAYEE_TITLE` (VARCHAR2) – Payee Title
+- `PAYEE_NAME_CO` (VARCHAR2) – Display Name for Payee
+- `PAYEE_NAME_ID` (NUMBER) – Payee Name ID
+- `PAYEE_ID_COUNTRY` (VARCHAR2) – Country Description of the Payee
+- `PAYEE_ID_DATE` (DATE) – ID Date for the Payee
+- `PAYEE_ID_NUMBER` (VARCHAR2) – ID number for the payee
+- `PAYEE_ID_PLACE` (VARCHAR2) – ID place for the payee
+- `PAYEE_ID_TYPE` (VARCHAR2) – ID type for the payee
+- `PAYEE_PASSPORT` (VARCHAR2) – Passport for the payee
+- `PAYEE_NAME_TAX_TYPE` (VARCHAR2) – Name Tax Type of Payee
+- `PAYEE_UDFC1` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC2` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC3` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC4` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC5` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC6` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC7` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC8` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC9` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC10` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC11` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC12` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC13` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC14` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC15` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC16` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_SALUTATION` (VARCHAR2) – Payee Salutation
+- `XPAYEE_LAST_NAME` (VARCHAR2)
+- `PAYEE_UDFC20` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC21` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC23` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC24` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC25` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC26` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC27` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC28` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC29` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC30` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC31` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC32` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC33` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC34` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC35` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC36` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC37` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC38` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC39` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC40` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFD1` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD2` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD3` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD4` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD5` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD6` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD7` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD8` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD9` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD10` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD11` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD12` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD13` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD14` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD15` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD16` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD17` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD18` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD19` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFD20` (DATE) – User Defined Date Type for payee
+- `PAYEE_UDFN1` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN2` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN4` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN5` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN6` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN7` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN8` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN9` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFC18` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC19` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFN14` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN15` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN16` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN17` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN18` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN19` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN20` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN21` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN22` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN23` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN24` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN25` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN26` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN27` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN28` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN29` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN30` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN31` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN32` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN33` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN34` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN35` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN36` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN37` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN38` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN39` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN40` (NUMBER) – User Defined Number Type for payee
+- `XTRAVEL_AGENT_NAME` (VARCHAR2) – Extended Byte Travel Agent Name
+- `XSOURCE_NAME` (VARCHAR2) – Extended Byte Source Name
+- `XGROUP_NAME` (VARCHAR2) – Extended Byte Group Name
+- `XRESERVATION_CONTACT` (VARCHAR2) – Extended Byte Reservation Contact Name
+- `XBILLING_CONTACT` (VARCHAR2) – Extended Byte Billing Contact Name
+- `PAYEE_NATIONALITY` (VARCHAR2) – Payee Nationality
+- `STATE` (VARCHAR2) – State of the Guest of Payee
+- `STATE_DESC` (VARCHAR2) – State Description of the Guest of Payee
+- `ADDRESSEE_STATE_DESC` (VARCHAR2) – Payee State Description
+- `FISCAL_BILL_CHECK_DIGIT` (NUMBER) – Fiscal Bill Check digit
+- `USDPEXCH_RATE` (NUMBER) – Exchange Rate configured for Posting type for USD currency
+- `EUROPEXCH_RATE` (NUMBER) – Exchange Rate configured for Posting type for EURO currency
+- `CHECKOUT_USER_ID` (NUMBER) – App User ID of person that checked out the guest
+- `COMP_VOUCHER_NO` (VARCHAR2) – Manually entered voucher number for comp routing
+- `FOLIO_TEXT1` (VARCHAR2) – Additional text field 1 to display on the folio.
+- `FOLIO_TEXT2` (VARCHAR2) – Additional text field 2 to display on the folio.
+- `EXTERNAL_REFERENCE` (VARCHAR2) – Store the number generated by an external system e.g. CRS
+- `CUSTOM_REFERENCE` (VARCHAR2) – Custom reference number.
+- `TA_RECORD_LOCATOR` (VARCHAR2) – Travel Agent Locator
+- `PAYEE_UDFN11` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN12` (NUMBER) – User Defined Number Type for payee
+- `MEMLVL_FOLIO_TEXT3` (VARCHAR2) – Membership Level Folio Text 3.
+- `MEMLVL_FOLIO_TEXT4` (VARCHAR2) – Membership Level Folio Text 4.
+- `STD_FOLIO_TEXT1` (VARCHAR2) – Standard Membership Folio Text 1.
+- `STD_FOLIO_TEXT2` (VARCHAR2) – Standard Membership Folio Text 2.
+- `STD_FOLIO_TEXT3` (VARCHAR2) – Standard Membership Folio Text 3.
+- `STD_FOLIO_TEXT4` (VARCHAR2) – Standard Membership Folio Text 4.
+- `KEY_VALID_UNTIL` (VARCHAR2) – Room Key Expiration Date.
+- `KEY_PIN_CODE` (VARCHAR2) – Room Key PIN code.
+- `TERMINAL` (VARCHAR2) – Workstation ID which generated this bill.
+- `FISCAL_UNIT_CONTROL_CODE` (VARCHAR2) – Control Code returned by the Fiscal Printer Unit.
+- `FISCAL_UNIT_SERIAL_NUMBER` (VARCHAR2) – Serial number of the Fiscal Printer Unit.
+- `ASB_PROFORMA_SEQ_NO` (NUMBER) – Sequence number for ASB ProForma Invoice.
+- `ADDL_ADDRESSEE_NAME_ID` (NUMBER) – Internal Name ID for the Addressee used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_NAME` (VARCHAR2) – Addressee Name used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_FULL_ADDRESS` (VARCHAR2) – Addressee Full Address used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ADDRESS1` (VARCHAR2) – Addressee address line 1 used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ADDRESS2` (VARCHAR2) – Addressee address line 2 used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_CITY` (VARCHAR2) – Addressee City used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_STATE` (VARCHAR2) – Addressee state code used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_STATEDESC` (VARCHAR2) – Addressee state name used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_COUNTRY` (VARCHAR2) – Addressee country code used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_COUNTRYDESC` (VARCHAR2) – Addressee country name used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ZIP_CODE` (VARCHAR2) – Addressee postal code used for the Addressee Functionality.
+- `SIGNATURE_HASH` (VARCHAR2) – Digital Signature of the folio.
+- `DEPOSIT_REQ_RECEIPT_NO` (NUMBER) – Deposit request number associated with the folio.
+- `AUX_ADDRESS1` (VARCHAR2) – Line 1 of the street address in additional language.
+- `AUX_ADDRESS2` (VARCHAR2) – Line 2 of the street address in additional language.
+- `AUX_ADDRESS3` (VARCHAR2) – Line 3 of the street address in additional language.
+- `AUX_ADDRESS4` (VARCHAR2) – Line 4 of the street address in additional language.
+- `AUX_CITY` (VARCHAR2) – The city for this address in additional language.
+- `AUX_STATE` (VARCHAR2) – The state code of this address in additional language.
+- `AUX_STATEDESC` (VARCHAR2) – The state description of this address in additional language.
+- `AUX_COUNTRY` (VARCHAR2) – The country code in additional language.
+- `AUX_COUNTRYDESC` (VARCHAR2) – The country description in additional language.
+- `AUX_ZIP_CODE` (VARCHAR2) – The postal code of this address in additional language.
+- `ASSOCIATED_FISCAL_BILL_NO` (VARCHAR2) – Associated Fiscal Bill number.
+- `ASSOCIATED_FISCAL_BILL_DATE` (DATE) – Associated Fiscal Bill number generation date.
+- `ASSOCIATED_FISCAL_BILL_TIME` (VARCHAR2) – Associated Fiscal Bill number generation time.
+- `BILL_NUMBER_WITH_PREFIX` (VARCHAR2) – Stores the bill number with prefix value specific to the property.
+- `ADDRESS_FOL_ACCOUNT` (VARCHAR2) – Account of the cost center
+- `ADDRESS_FOL_COST_CENTER` (VARCHAR2) – Cost center of the address
+- `MEMBERSHIP_LEVEL` (VARCHAR2) – Membership Level Code.
+- `MEMLVL_FOLIO_TEXT2` (VARCHAR2) – Membership Level Folio Text 2.
+- `AUX_FOL_COST_CENTER` (VARCHAR2) – Cost center of the address
+- `EMPLOYEE_NO` (VARCHAR2) – Stores the ID number from name documents for the profile.
+- `CASH_REG_REGISTER_ID` (VARCHAR2) – The Cash Register ID assigned to OPERA workstations.
+- `CASH_REG_REGISTER_ADDRESS` (VARCHAR2) – The address which the Cash Register ID is associated with.
+- `CASH_REG_LAST_RECEIPT_NO` (VARCHAR2) – Specifies the receipt number of the previous transaction.
+- `CASH_REG_RUNNING_TOTAL` (NUMBER) – Specifies the running total for the Cash Register ID.
+- `CASH_REG_LAST_SIG_VALUE` (VARCHAR2) – Signature value of the Cash Register of the previous transaction.
+- `GUEST_TYPE` (VARCHAR2) – Guest Type used for Police/Tourist Exports.
+- `ADDRESS_3` (VARCHAR2) – Address 3.
+- `ADDRESS_4` (VARCHAR2) – Address 4.
+- `FOLIO_STATUS` (VARCHAR2) – Folio status used to identify if this folio is voided or not.
+- `ADDL_ADDRESSEE_ADDRESS3` (VARCHAR2) – Addressee address line 3 used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ADDRESS4` (VARCHAR2) – Addressee address line 4 used for the Addressee Functionality.
+- `PAYEE_NAME_TYPE` (VARCHAR2) – Identifies the payee profile type.
+- `PAYEE_ISO_CODE` (VARCHAR2) – Currently for Brazil. The ISO_CODE field from table COUNTRY$ stores a specific code specified by the Brazilian authorities (BACEN) to identify the country. This is related to the PAYEE_ADDRESS.
+- `PAYEE_EMAIL` (VARCHAR2) – E-Mail address of the payee.
+- `ADDRESSEE_ADDRESS3` (VARCHAR2) – Addressee address line 3 used for the Addressee additional address details.
+- `ADDRESSEE_ADDRESS4` (VARCHAR2) – Addressee address line 4 used for the Addressee additional address details.
+- `PAYEE_COUNTRY_DESC` (VARCHAR2) – Guest Country Description.
+- `PAYEE_BUSINESS_ID` (VARCHAR2) – This column stores the BUSINESS ID for a Profile.
+- `PAYEE_BUSINESS_REGISTRATION` (VARCHAR2) – This column stores the BUSINESS REGISTRATION for a Profile.
+- `DOCUMENT_NUMBER` (VARCHAR2) – This column stores the unique Bill/Duplicate sequence ID.
+- `REPRINT_COUNT` (NUMBER) – This column stores the Duplicate Folio count.
+- `PAYEE_ISO_NAME` (VARCHAR2) – Currently for Brazil (BACEN). Stores the ISO Code country name. This is related to the PAYEE_ADDRESS.
+- `ID_EXPIRATION_DATE` (DATE) – Expiration date of the ID document.
+- `SEQ_NO` (NUMBER) – This is a unique identifier referencing the folio$_tax.seq_no column.
+- `RESORT_FULL_ADDRESS` (VARCHAR2) – Full address of the hotel at the time of bill generation.
+- `NAF_APE_HOTEL_CODE` (VARCHAR2) – NAF/APE code of the hotel at the time of bill generation.
+- `RESORT_CITY` (VARCHAR2) – City of the hotel at the time of bill generation.
+- `RESORT_ZIP_CODE` (VARCHAR2) – Zipcode of the hotel at the time of bill generation.
+- `RESORT_COUNTRY` (VARCHAR2) – Country of the hotel at the time of bill generation.
+- `PROPERTY_TAX_NO` (VARCHAR2) – VAT number of the hotel at the time of bill generation.
+- `BUSINESS_ID` (VARCHAR2) – Business ID of the hotel at the time of bill generation.
+- `SOFTWARE_VERSION` (VARCHAR2) – OPERA software version at the time of bill generation.
+- `USER_ID` (NUMBER) – The user ID who generated the bill.
+- `ADDRESSEE_TAX1_NO` (VARCHAR2) – Stores the addressee tax ID 1.
+- `ADDRESSEE_TAX2_NO` (VARCHAR2) – Stores the addressee tax ID 2.
+- `GUEST_TAX1_NO` (VARCHAR2) – Stores the guest tax ID 1.
+- `GUEST_TAX2_NO` (VARCHAR2) – Stores the guest tax ID 2.
+- `ADDL_ADDRESSEE_FOL_COST_CENTER` (VARCHAR2) – Cost center of the address
+- `AUX_FOL_ACCOUNT` (VARCHAR2) – Account of the cost center
+- `COMPANY_FINANCIAL_VALUE` (VARCHAR2) – The financial value of the company.
+- `ADDL_ADDRESSEE_NAME3` (VARCHAR2) – Addressee Name3 used for the Addressee Functionality.
+- `COMPANY_TYPE` (VARCHAR2) – The type of legal entity / company e.g. Individual, Micro enterprise etc.
+- `LAST_NAME` (VARCHAR2)
+- `GUEST_COMPANY` (VARCHAR2)
+- `REVISION_NUMBER` (NUMBER)
+- `BILLING_CONTACT` (VARCHAR2)
+- `UDFC04` (VARCHAR2)
+- `UDFC08` (VARCHAR2)
+- `UDFC35` (VARCHAR2)
+- `UDFN02` (NUMBER)
+- `UDFN21` (NUMBER)
+- `UDFN39` (NUMBER)
+- `P_UDFC26` (VARCHAR2)
+- `P_UDFD13` (DATE)
+- `P_UDFD16` (DATE)
+- `P_UDFN15` (NUMBER)
+- `AR_FULL_ADDRESS` (VARCHAR2) – Full address of AR account taken from AR account setup tables
+- `PAYEE_ADDRESS_TYPE` (VARCHAR2) – Primary Payee Address Type
+- `TAX_PERC4` (NUMBER) – Tax1 percentage defined for collecting agent
+- `PAYEE_UDFC17` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFC22` (VARCHAR2) – User Defined Character Type for payee
+- `PAYEE_UDFN3` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN10` (NUMBER) – User Defined Number Type for payee
+- `PAYEE_UDFN13` (NUMBER) – User Defined Number Type for payee
+- `ADDRESSEE_COUNTRY_DESC` (VARCHAR2) – Payee Country Description
+- `BARCODE` (VARCHAR2) – The postal barcode for the address.
+- `MEMLVL_FOLIO_TEXT1` (VARCHAR2) – Membership Level Folio Text 1.
+- `AUX_FULL_ADDRESS` (VARCHAR2) – The fully formatted address in additional language.
+- `ADDL_ADDRESSEE_FOL_ACCOUNT` (VARCHAR2) – Account of the cost center
+- `CASH_REG_TRANS_TYPE` (VARCHAR2) – Specifies the Transaction Type. Possible values: [I]nitial Invoice, [N]ormal Invoice, [Z]ero Invoice.
+- `ASSOCIATED_BILL_DATE` (DATE) – The generation date of the associated bill
+- `ADDL_ADDRESSEE_NAME2` (VARCHAR2) – Addressee Name2 used for the Addressee Functionality.
+- `PAYEE_DISTRICT` (VARCHAR2) – Currently for Brazil, the DISTRICT field from the table POSTAL_CODES_CHAIN stores a specific code specified by the Brazilian authorities (IBGE) to identify the city. This is related to the PAYEE_ADDRESS.
+
+## Synonyms
+- opera (weight 4.789999999999991)

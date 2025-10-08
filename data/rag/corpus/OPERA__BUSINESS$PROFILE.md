@@ -1,0 +1,166 @@
+# OPERA.BUSINESS$PROFILE
+
+## Columns
+- `PROFILE_ID` (NUMBER) **NOT NULL** – Profile Id
+- `DESTINATION_ID` (NUMBER) – no longer in use.
+- `DESTINATION_RESORT` (VARCHAR2) – Destination resort
+- `RATE_CODE` (VARCHAR2) – Rate Code for the profile
+- `PROF_NAME` (VARCHAR2) **NOT NULL** – Name of the potential profile.
+- `PROF_TYPE` (VARCHAR2) – Type of the profile
+- `START_PERIOD` (DATE) **NOT NULL** – Potential Start period
+- `END_PERIOD` (DATE) **NOT NULL** – Potential End period
+- `FREQUENCY` (VARCHAR2) – Frequency
+- `LEAD_TIME_NO` (NUMBER) – Decision date renge
+- `LEAD_TIME_UNIT` (VARCHAR2) – Decision date renge unit
+- `DURATION_NO` (NUMBER) – Potential duration range
+- `DURATION_UNIT` (VARCHAR2) – Potential duration range units
+- `HOTEL_TYPE` (VARCHAR2) – Type of the hotel
+- `CURRENCY` (VARCHAR2) – Currency
+- `FEATURES` (VARCHAR2) – Potential features
+- `GEO_PREFERENCES` (VARCHAR2) – Geographical preference
+- `MONTHS` (VARCHAR2) – Not in use.
+- `POTENTIAL_ROOM_NIGHTS` (NUMBER) – Potential room nights
+- `POTENTIAL_ROOM_REVENUE` (NUMBER) – Potential room revenue
+- `POTENTIAL_ROOM_AVGRATE` (NUMBER) – Room Average Rate
+- `POTENTIAL_FB_REVENUE` (NUMBER) – F&B Revenue
+- `POTENTIAL_OTHER_REVENUE` (NUMBER) – Other revenues
+- `TRACECODE` (VARCHAR2) – Trace code
+- `INSERT_USER` (NUMBER) – The user that created the record
+- `INSERT_DATE` (DATE) – The date the record was created
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `DOWNLOAD_DATE` (DATE) – Download Date
+- `UPLOAD_DATE` (DATE) – Upload Date
+- `FORECAST_CURRENCY` (VARCHAR2) – The currency code of the forecasted revenue.
+- `CHAIN_CODE` (VARCHAR2) – Chain code in ASP mode.
+- `RESORT_REGISTERED` (VARCHAR2)
+- `MARKETING_REGION` (VARCHAR2) – Marketing Region.
+- `UDFC01` (VARCHAR2) – User-defined character field.
+- `UDFC02` (VARCHAR2) – User-defined character field.
+- `UDFC03` (VARCHAR2) – User-defined character field.
+- `UDFC04` (VARCHAR2) – User-defined character field.
+- `UDFC05` (VARCHAR2) – User-defined character field.
+- `UDFC06` (VARCHAR2) – User-defined character field.
+- `UDFC07` (VARCHAR2) – User-defined character field.
+- `UDFC08` (VARCHAR2) – User-defined character field.
+- `UDFC09` (VARCHAR2) – User-defined character field.
+- `UDFC10` (VARCHAR2) – User-defined character field.
+- `UDFC11` (VARCHAR2) – User-defined character field.
+- `UDFC12` (VARCHAR2) – User-defined character field.
+- `UDFC13` (VARCHAR2) – User-defined character field.
+- `UDFC14` (VARCHAR2) – User-defined character field.
+- `UDFC15` (VARCHAR2) – User-defined character field.
+- `UDFC16` (VARCHAR2) – User-defined character field.
+- `UDFC17` (VARCHAR2) – User-defined character field.
+- `UDFC18` (VARCHAR2) – User-defined character field.
+- `UDFC19` (VARCHAR2) – User-defined character field.
+- `UDFC20` (VARCHAR2) – User-defined character field.
+- `UDFC21` (VARCHAR2) – User-defined character field.
+- `UDFC22` (VARCHAR2) – User-defined character field.
+- `UDFC23` (VARCHAR2) – User-defined character field.
+- `UDFC24` (VARCHAR2) – User-defined character field.
+- `UDFC25` (VARCHAR2) – User-defined character field.
+- `UDFC26` (VARCHAR2) – User-defined character field.
+- `UDFC27` (VARCHAR2) – User-defined character field.
+- `UDFC28` (VARCHAR2) – User-defined character field.
+- `UDFC29` (VARCHAR2) – User-defined character field.
+- `UDFC30` (VARCHAR2) – User-defined character field.
+- `UDFC31` (VARCHAR2) – User-defined character field.
+- `UDFC32` (VARCHAR2) – User-defined character field.
+- `UDFC33` (VARCHAR2) – User-defined character field.
+- `UDFC34` (VARCHAR2) – User-defined character field.
+- `UDFC35` (VARCHAR2) – User-defined character field.
+- `UDFC36` (VARCHAR2) – User-defined character field.
+- `UDFC38` (VARCHAR2) – User-defined character field.
+- `UDFC39` (VARCHAR2) – User-defined character field.
+- `UDFC40` (VARCHAR2) – User-defined character field.
+- `UDFN01` (NUMBER) – User-defined numeric field.
+- `UDFN02` (NUMBER) – User-defined numeric field.
+- `UDFN03` (NUMBER) – User-defined numeric field.
+- `UDFN04` (NUMBER) – User-defined numeric field.
+- `UDFN05` (NUMBER) – User-defined numeric field.
+- `UDFN06` (NUMBER) – User-defined numeric field.
+- `UDFN07` (NUMBER) – User-defined numeric field.
+- `UDFN08` (NUMBER) – User-defined numeric field.
+- `UDFN09` (NUMBER) – User-defined numeric field.
+- `UDFN10` (NUMBER) – User-defined numeric field.
+- `UDFD01` (DATE) – User-defined date field.
+- `UDFD02` (DATE) – User-defined date field.
+- `DOWNLOAD_RESORT` (VARCHAR2) – Downloaded Resort name
+- `DOWNLOAD_SREP` (NUMBER) – Down loaded Sales Rep.
+- `UDFD06` (DATE) – User-defined date field.
+- `UDFD07` (DATE) – User-defined date field.
+- `UDFD09` (DATE) – User-defined date field.
+- `UDFD10` (DATE) – User-defined date field.
+- `UDFD11` (DATE) – User-defined date field.
+- `UDFD12` (DATE) – User-defined date field.
+- `UDFD13` (DATE) – User-defined date field.
+- `UDFD14` (DATE) – User-defined date field.
+- `UDFD15` (DATE) – User-defined date field.
+- `UDFD16` (DATE) – User-defined date field.
+- `UDFD17` (DATE) – User-defined date field.
+- `UDFD18` (DATE) – User-defined date field.
+- `UDFD19` (DATE) – User-defined date field.
+- `UDFD20` (DATE) – User-defined date field.
+- `UDFN11` (NUMBER) – User-defined numeric field.
+- `UDFN12` (NUMBER) – User-defined numeric field.
+- `UDFN13` (NUMBER) – User-defined numeric field.
+- `UDFN14` (NUMBER) – User-defined numeric field.
+- `UDFN15` (NUMBER) – User-defined numeric field.
+- `UDFN16` (NUMBER) – User-defined numeric field.
+- `UDFN17` (NUMBER) – User-defined numeric field.
+- `UDFN18` (NUMBER) – User-defined numeric field.
+- `UDFN19` (NUMBER) – User-defined numeric field.
+- `UDFN20` (NUMBER) – User-defined numeric field.
+- `UDFN21` (NUMBER) – User-defined numeric field.
+- `UDFN22` (NUMBER) – User-defined numeric field.
+- `UDFN23` (NUMBER) – User-defined numeric field.
+- `UDFN24` (NUMBER) – User-defined numeric field.
+- `UDFN25` (NUMBER) – User-defined numeric field.
+- `UDFN26` (NUMBER) – User-defined numeric field.
+- `UDFN27` (NUMBER) – User-defined numeric field.
+- `UDFN28` (NUMBER) – User-defined numeric field.
+- `UDFN30` (NUMBER) – User-defined numeric field.
+- `UDFN31` (NUMBER) – User-defined numeric field.
+- `UDFN32` (NUMBER) – User-defined numeric field.
+- `UDFN33` (NUMBER) – User-defined numeric field.
+- `UDFN34` (NUMBER) – User-defined numeric field.
+- `UDFN35` (NUMBER) – User-defined numeric field.
+- `UDFN36` (NUMBER) – User-defined numeric field.
+- `UDFN37` (NUMBER) – User-defined numeric field.
+- `UDFN38` (NUMBER) – User-defined numeric field.
+- `UDFN39` (NUMBER) – User-defined numeric field.
+- `UDFN40` (NUMBER) – User-defined numeric field.
+- `MEETING_TYPE` (VARCHAR2) – Meeting Type Code.
+- `ARRIVAL_DOW` (VARCHAR2) – Preferred Arrival Pattern for Day of Week in a combination of Y and N.
+- `COMPETITOR` (VARCHAR2) – Competitor Code.
+- `MARKETING_CITY` (VARCHAR2) – Marketing City Codes.
+- `MARKET_CODE` (VARCHAR2) – Market code attached to this business potential.
+- `PEAK_ROOMS` (NUMBER) – Peak Rooms for this business Potential.
+- `ATTENDEES` (NUMBER) – Number of attendees for this business Potential.
+- `AVERAGE_RATE` (NUMBER) – Average Rate for this business Potential.
+- `FORECAST_YN` (VARCHAR2) – Potential used to forecast Costumer production if Y.
+- `UDFD04` (DATE) – User-defined date field.
+- `UDFD05` (DATE) – User-defined date field.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `LAPTOP_CHANGE` (NUMBER) – Code to synchronize changes with laptop.
+- `UDFC37` (VARCHAR2) – User-defined character field.
+- `UDFD03` (DATE) – User-defined date field.
+- `UDFD08` (DATE) – User-defined date field.
+- `UDFN29` (NUMBER) – User-defined numeric field.
+- `ARRIVAL_MONTH` (VARCHAR2) – Preferred Arrival Pattern for month of the year in a combination of Y and N.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.BUSINESS$PROFILE.TRACECODE **constraint** OPERA.TRACE$CODES.TRACECODE (confidence 0.9)
+- OPERA.BUSINESS$PROFILE.CHAIN_CODE **constraint** OPERA.TRACE$CODES.CHAIN_CODE (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_AGENDA.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_OWNER.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_REVENUE.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_NOTES.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BOOK$PROFILE_LINK.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_FORECAST_DTLS.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_LINK.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_BLOCK.PROFILE_ID **constraint** OPERA.BUSINESS$PROFILE.PROFILE_ID (confidence 0.9)

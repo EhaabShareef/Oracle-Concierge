@@ -1,0 +1,9 @@
+# OXI.XML_LEAD_CONTACTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LEAD_CONTACT` (XML_LEAD_CONTACT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

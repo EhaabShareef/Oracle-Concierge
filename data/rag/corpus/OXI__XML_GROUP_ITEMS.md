@@ -1,0 +1,9 @@
+# OXI.XML_GROUP_ITEMS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `GROUP_ITEM` (XML_GROUP_ITEM)
+
+## Synonyms
+- opera (weight 4.789999999999991)

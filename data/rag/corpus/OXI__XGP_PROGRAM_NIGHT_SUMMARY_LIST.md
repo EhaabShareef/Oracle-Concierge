@@ -1,0 +1,11 @@
+# OXI.XGP_PROGRAM_NIGHT_SUMMARY_LIST
+
+> XML Element: [ProgramNightSummary].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PROGRAM_NIGHT_SUMMARY` (XGP_PROGRAM_NIGHT_SUMMARY_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

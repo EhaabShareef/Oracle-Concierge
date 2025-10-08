@@ -1,0 +1,11 @@
+# CTXSYS.DR$OBJECT
+
+## Columns
+- `OBJ_CLA_ID` (NUMBER) **NOT NULL**
+- `OBJ_ID` (NUMBER) **NOT NULL**
+- `OBJ_NAME` (VARCHAR2)
+- `OBJ_DESC` (VARCHAR2)
+- `OBJ_SYSTEM` (CHAR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

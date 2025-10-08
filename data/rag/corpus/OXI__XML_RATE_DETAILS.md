@@ -1,0 +1,9 @@
+# OXI.XML_RATE_DETAILS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RATE_DETAIL` (XML_RATE_DETAIL)
+
+## Synonyms
+- opera (weight 4.789999999999991)

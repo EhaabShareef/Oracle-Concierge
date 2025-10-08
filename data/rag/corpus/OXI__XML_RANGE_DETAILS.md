@@ -1,0 +1,9 @@
+# OXI.XML_RANGE_DETAILS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RANGE_DETAIL` (XML_RANGE_DETAIL)
+
+## Synonyms
+- opera (weight 4.789999999999991)

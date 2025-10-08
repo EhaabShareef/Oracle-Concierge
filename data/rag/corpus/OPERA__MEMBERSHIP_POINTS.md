@@ -1,0 +1,92 @@
+# OPERA.MEMBERSHIP_POINTS
+
+## Columns
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Foreign key to memberships
+- `MEMBERSHIP_POINTS_SEQNO` (NUMBER) **NOT NULL** – Primary key
+- `CALCULATION_RULE` (VARCHAR2) **NOT NULL** – Determines whether this Membership generates points based on guest Revenue, Stays, Nights, Enrollment, Tier Upgrade or Renewal.
+- `TYPE_OF_POINTS` (VARCHAR2) – Specifies if points are BASE or BONUS
+- `POINTS_BASE` (NUMBER) – Specifies the minimum units needed
+- `RESORT` (VARCHAR2) – The property that the record belongs to
+- `MEMBER_LEVEL` (VARCHAR2) – Filter for membership level
+- `RULE_BASED_ON` (VARCHAR2) – Indicates the field on which  calculation of points is valid for. Eg if value is 'RATE_GROUP' then this rule is valid for the value in RATE_GROUP field. Thus we can specify different points rule for BUSINESS rates and NON-BUSINESS rates.
+- `MEM_RATE_GROUP` (VARCHAR2) – Filter for rate group
+- `RATE_CODE` (VARCHAR2) – Rate code
+- `MEM_MARKET_GROUP` (VARCHAR2) – Filter for market group
+- `MARKET_CODE` (VARCHAR2) – Filter for market code
+- `REVENUE_GROUP` (VARCHAR2) – Revenue group to base points calculation (Revenue Program)
+- `PROMOTION_CODE` (VARCHAR2) – Promotion code
+- `RESORT_GROUP` (VARCHAR2) – Property group
+- `BEGIN_DATE` (DATE) **NOT NULL** – This field indicates the begin date for this points calculation rule.
+- `END_DATE` (DATE) – This field indicates the End date for this points calculation rule.
+- `COST_PER_POINT` (NUMBER) – Indicates the cost per point for this membership program.
+- `DESCRIPTION` (VARCHAR2) – Description of the rule
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `TRANSACTION_TYPE` (VARCHAR2)
+- `PROGRAM_TYPE` (VARCHAR2)
+- `MULTIPLE_TRANSACTIONS_YN` (VARCHAR2)
+- `QUALIFYING_RATES_YN` (VARCHAR2)
+- `MEM_REVENUE_GROUP` (VARCHAR2)
+- `ENROLL_CODE` (VARCHAR2)
+- `MEM_ENROLL_GROUP` (VARCHAR2)
+- `EXPIRATION_DATE` (DATE)
+- `MINIMUM_STAYS` (NUMBER)
+- `MINIMUM_REVENUE` (NUMBER)
+- `MAXIMUM_REVENUE` (NUMBER)
+- `CREDIT_MULTIPLE_MEMBERSHIP_YN` (VARCHAR2)
+- `DAY1` (VARCHAR2)
+- `DAY2` (VARCHAR2)
+- `DAY3` (VARCHAR2)
+- `DAY4` (VARCHAR2)
+- `DAY5` (VARCHAR2)
+- `DAY6` (VARCHAR2)
+- `DAY7` (VARCHAR2)
+- `NO_TIMES_ELIGIBLE` (NUMBER)
+- `ELEGIBLE_DATE` (VARCHAR2)
+- `USERPOSTING_ONLY_YN` (VARCHAR2)
+- `AVG_RATE_AMOUNT` (NUMBER)
+- `PSEUDO_RULE_YN` (VARCHAR2) – Pseudo rule is used for OCIS memberships to show computed points in PMS for a reservation.
+- `ROOM_LABEL` (VARCHAR2) – Room label for rule.
+- `ROOM_CLASS` (VARCHAR2) – Room class for the room.
+- `RULE_CODE` (VARCHAR2) – Code assigned by the user for the rule.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `EXPORT_LABEL` (VARCHAR2) – This field will be used to store export label and will be used only for exporting purposes.
+- `BILLING_GROUP` (VARCHAR2) – Billing group attached to points rules setup.
+- `MAX_BUCKET_SIZE` (NUMBER) – Maximum quantity bucket can contain.
+- `EXCLUDE_REV_GROUP` (VARCHAR2) – Determines if the revenue group should be excluded or included ). Default is included(N).
+- `EXCLUDE_MKT_GROUP` (VARCHAR2) – Determines if the market group should be excluded or included ). Default is included(N).
+- `BOOK_BEGIN_DATE` (DATE) – Booking Start Date
+- `BOOK_END_DATE` (DATE) – Booking End Date
+- `CHANNEL` (VARCHAR2) – Reservation Channel
+- `EXCLUDE_POINT_PROJ` (VARCHAR2) – Determines while calculating points projection should the rule be excluded or included. Default is included(N).
+- `EXCLUDE_BB_FLG` (VARCHAR2) – Flag to indicate this rule is excluded if back to back is detected.
+- `POINTS_ELIGIBILITY_CODE` (VARCHAR2) – Membership Points Eligibility Code.
+- `ALL_MEMBERSHIP_TRX_YN` (VARCHAR2) – Indicates if this rule applies to all transactions checked for membership.
+- `ALL_MEMBERSHIP_RATES_YN` (VARCHAR2) – Indicates if this rule applies to all Rates checked for membership.
+- `DAYS_FROM_ENROLL` (NUMBER) – Number of days from enrollment.
+- `MAXIMUM_NIGHTS` (NUMBER) – This field indicates the maximum nights eligible  to receive points, If membership type is based on NIGHTS.
+- `MINIMUM_RATE_AMOUNT` (NUMBER) – This field indicates the minimum rate amount required for the guest to earn points.
+- `EARNING_RHYTHM_FLG` (VARCHAR2) – Flag indicating type of earning rhythm applied.
+- `EARNING_RHYTHM_NIGHTS` (NUMBER) – Indicate that points will be earned every X nights.
+- `TO_MEMBER_LEVEL` (VARCHAR2) – Used in membership tier upgrade rule to determine to which level the upgrade will eligible.
+- `INCLUDE_GRACE_RENEWAL_FLG` (VARCHAR2) – This flag indicate if grace renewals need to be included or not.
+- `PREFERRED_CARD_EXCLUDE_YN` (VARCHAR2) – Exclude the rule, if a preferred card exception exists on the transaction.
+- `EXCLUDE_ROOM_GROUP_YN` (VARCHAR2) – Indicates if the room group should be excluded, if Y.
+- `POINTS_RATIO_ROUNDING_FLG` (VARCHAR2) – This flag tells if the total amount computed will be rounded, rounded up or rounded down.
+- `MEM_ROOM_GROUP` (VARCHAR2) – Room group.
+- `POINTS_RATIO` (NUMBER) – Specifies the ratio of the points accumulated per Stay or Night or Revenue. This ratio multiplied by the actual Stays or Nights or Revenue will give the Total points accumulated.
+- `MINIMUM_NIGHTS` (NUMBER) – This field indicates the minimum length of stay required to receive points, If membership type is based on STAY.
+- `MEM_RATE_GROUP_EXCLUDE_YN` (VARCHAR2)
+- `RTC_YN` (VARCHAR2) – Inicated whether to use Room Label or Booked Room Label for the rule. If Y then Booked Room Label will be used for points calculation otherwise Room Label to be used.
+- `POINTS_RATIO_PERCENT_YN` (VARCHAR2) – Points ratio is expressed in terms of %.
+- `MIN_PROPERTIES_REQ` (NUMBER) – Determines if transactions should belong to minimum different properties. If empty then they can belong to same property.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_POINTS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_POINTS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)

@@ -1,0 +1,52 @@
+# OPERA.RESERVATION_DAILY_ELEMENTS
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RESERVATION_DATE` (DATE) **NOT NULL** – The particular day (Date) of the reservation.
+- `RESV_DAILY_EL_SEQ` (NUMBER) **NOT NULL** – This is reservation daily elements sequence number.
+- `ROOM_CATEGORY` (VARCHAR2) – The room category that is booked for this reservation leg.
+- `BOOKED_ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – Holds the category of room originally booked.
+- `ROOM` (VARCHAR2) – The room that is booked for this reservation leg.
+- `CANCELLATION_DATE` (DATE) – The date/time this reservation detail was canceled.FOR  FUTURE  ANTICIPATED USE
+- `CANCELLATION_CODE` (VARCHAR2) – The user entered reason this reservation line was canceled.FOR  FUTURE  ANTICIPATED USE
+- `CANCELLATION_REASON_DESC` (VARCHAR2) – FOR  FUTURE  ANTICIPATED USE
+- `GUARANTEE_CODE` (VARCHAR2) – For future use.
+- `MARKET_CODE` (VARCHAR2) – Identifies the market segment associated with rate code
+- `ORIGIN_OF_BOOKING` (VARCHAR2) – Similar to market code but shows the origin like local market or intranet etc
+- `EXCHANGE_RATE` (NUMBER) – Not used.
+- `ORIGINAL_BASE_RATE` (NUMBER) – Not used.
+- `BASE_RATE_AMOUNT` (NUMBER) – Not used.
+- `RATE_AMOUNT` (NUMBER) – The sum of share amounts of all the reservations staying in the room.
+- `ROOM_COST` (NUMBER) – Estimated costs for the rate
+- `QUANTITY` (NUMBER) – Quantity of product for this leg.  For lodging, the same amount as number_rooms.
+- `ADULTS` (NUMBER) – Number of adults on this detail line.
+- `CHILDREN` (NUMBER) – Number of children on this reservation line
+- `PHYSICAL_QUANTITY` (NUMBER) – Physical Quantity of the reservation.
+- `ALLOTMENT_HEADER_ID` (NUMBER) – This is the id of the block to which this record belongs
+- `DAY_USE_YN` (VARCHAR2) – Tells if it is a day use reservation or not
+- `DUE_OUT_YN` (VARCHAR2) – The last day of the reservation. (DUE OUT DAY).
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `INSERT_ACTION_INSTANCE_ID` (NUMBER) – Not used.
+- `DML_SEQ_NO` (NUMBER) – Not used.
+- `EXT_SEQ_NO` (NUMBER) – Not used
+- `EXT_SEG_NO` (NUMBER) – Not used
+- `CRIBS` (NUMBER) – Number of cribs on the reservation
+- `EXTRA_BEDS` (NUMBER) – Number of Extra beds on the reservation
+- `ALLOTMENT_RECORD_TYPE` (VARCHAR2) – Indicates whether the room type inventory was taken from the allotment or House availabilty.
+- `BLOCK_RESORT` (VARCHAR2) – Property this block belongs to.
+- `BLOCK_ID` (NUMBER) – Business Block ID.
+- `TURNDOWN_STATUS` (VARCHAR2) – Turndown status of the room per reservation per day. C-Completed NR-Not required R-Requested.
+- `AWD_UPGR_FROM` (VARCHAR2) – Room Type  before the Upgrade Award
+- `AWD_UPGR_TO` (VARCHAR2) – Room Type after the Upgrade Award
+- `HK_EXPECTED_SERVICE_TIME` (VARCHAR2) – Expected Start Time for housekeeping task(s) (HH24:MI format)
+- `ROOM_INSTRUCTIONS` (VARCHAR2) – Instructions for the Housekeeper.
+- `EXTERNAL_REFERENCE` (VARCHAR2) – Not used
+- `ROOM_CLASS` (VARCHAR2) – This is the type of ROOM CLASS
+- `RESV_STATUS` (VARCHAR2) **NOT NULL** – The status of this reservation leg.  ( BOOKED,CANCELLED,WAITLIST,NOSHOW)
+- `CANCELLATION_NO` (NUMBER) – The cancellation number calculated by the system when a user cancele this detail record.FOR  FUTURE  ANTICIPATED USE
+
+## Synonyms
+- opera (weight 4.789999999999991)

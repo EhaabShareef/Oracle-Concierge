@@ -1,0 +1,51 @@
+# OPERA.EXT_POS_DATAMART
+
+## Columns
+- `ID` (NUMBER) **NOT NULL** – Internal Key ID.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property Code.
+- `BUSINESS_DATE` (DATE) **NOT NULL** – Business date.
+- `CHECK_NUMBER` (VARCHAR2) **NOT NULL** – Check Number.
+- `RECORD_NO` (NUMBER) **NOT NULL** – Record Number.
+- `RECORD_UKEY` (VARCHAR2) – Record Unique Key.
+- `REV_CENTER` (VARCHAR2) – Revenue Center ID.
+- `TRANSACTION_DATE` (DATE) – Transaction date.
+- `CHECK_NUMBER_ID` (VARCHAR2) – Check Number ID.
+- `RECORD_TYPE` (VARCHAR2) **NOT NULL** – Record Type. (Eg M- Menu, D- Discount, S-Service Charge, T-Tender etc)
+- `RECORD_TYPE_ID` (VARCHAR2) **NOT NULL** – Record Type ID. (Eg. If Record Type is M, then  this will be Menu ID).
+- `RECORD_AMT` (NUMBER) – Record Amount.
+- `RECORD_QTY` (NUMBER) – Record Quantity.
+- `ORDER_TYPE` (VARCHAR2) – Order Type.
+- `PRICE_LEVEL` (VARCHAR2) – Price Level.
+- `OPEN_BUSINESS_DATE` (DATE) – Open Business date.
+- `CLOSE_BUSINESS_DATE` (DATE) – Close Business Date.
+- `NUM_OF_GUESTS` (NUMBER) – Number of Guests.(Covers)
+- `NUM_OF_DETAIL` (NUMBER) – Number of details.
+- `TOTAL_AMT` (NUMBER) – Total check Amount.
+- `TOTAL_TAX` (NUMBER) – Total Tax Amount.
+- `TOTAL_TAX_EXEMPT` (NUMBER) – Total Tax Exempt Amount.
+- `TOTAL_VOID` (NUMBER) – Total Void Amount.
+- `TOTAL_TIP` (NUMBER) – Total Tip.
+- `RETURN_TOTAL` (NUMBER) – Return Total.
+- `SUB_TOTAL` (NUMBER) – Sub Total.
+- `REP_RECORD_QTY` (NUMBER) – Reported Record Quantity.
+- `REP_RECORD_AMT` (NUMBER) – Reported Record Amount.
+- `VOID_YN` (VARCHAR2) – Voided Y N Flag.
+- `RETURN_YN` (VARCHAR2) – Return Y N Flag.
+- `EMPLOYEE_ID` (VARCHAR2) – Employee ID.
+- `REF_1` (VARCHAR2) – Refererence 1.
+- `REF_2` (VARCHAR2) – Reference 2.
+- `SHOW_ON_REP_YN` (VARCHAR2) – Show on report Y N.
+- `MASTER_POS_REF_ID` (VARCHAR2) – Master POS Reference ID.
+- `WORK_STATION_ID` (VARCHAR2) – Work Station ID.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive.
+- `TOTAL_SERVICE_CHARGE` (NUMBER) – Total Service Charge.
+- `TOTAL_DISCOUNT` (NUMBER) – Total Discount.
+- `MANAGER_VOID_TOTAL` (NUMBER) – Voided Total by Manager.
+- `ERR_CORRECT_TOTAL` (NUMBER) – Error Corrected Total.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+
+## Synonyms
+- opera (weight 4.789999999999991)

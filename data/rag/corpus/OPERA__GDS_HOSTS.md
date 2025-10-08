@@ -1,0 +1,94 @@
+# OPERA.GDS_HOSTS
+
+## Columns
+- `GDS_HOST` (VARCHAR2) **NOT NULL** – Valid GDS Host
+- `NAME` (VARCHAR2) **NOT NULL** – Contains GDS Host Name
+- `CHANNEL_TYPE` (VARCHAR2)
+- `RATE_TYPE` (VARCHAR2) – Denotes rate frequency type
+- `MULTI_CURRENCY_YN` (VARCHAR2) – denote whether the host supports rate codes in currencies other than the default for the property
+- `SESSION_CONTROL` (VARCHAR2)
+- `ALTERNATE_RESORT` (VARCHAR2)
+- `MATCH_AMENITIES` (VARCHAR2)
+- `AVSTAT_ALL_RATE_CODE` (VARCHAR2)
+- `AVSTAT_ALL_ROOM_CATEGORY` (VARCHAR2)
+- `AVSTAT_GDS_ADDRESS` (VARCHAR2)
+- `RATE_CHANGE` (VARCHAR2)
+- `MAX_RATE_PERIODS` (NUMBER) – Denotes total number of Begin/End date combinations for each individual rate
+- `MAX_DATALOAD_DAYS` (NUMBER) – Maximum number of days in  advance to update Rates
+- `FUTURE_AVAILABILITY_DAYS` (NUMBER) – Maximum number of days in the future for AVH messages
+- `LAST_ROLLOVER_DATE` (DATE) – Used to hold the date of the last restatus
+- `MAX_AVAILABILITY_ITEMS` (NUMBER)
+- `INACTIVE_DATE` (DATE) – indicates whether the record is active or not
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `ACTIVATE_YN` (VARCHAR2)
+- `AVSTAT_UPDATE` (VARCHAR2)
+- `PROP_UPDATE_YN` (VARCHAR2)
+- `CORPID_REQD_YN` (VARCHAR2) **NOT NULL**
+- `SELL_BY` (VARCHAR2) **NOT NULL** – Allows to sell by room or rate
+- `ACCEPT_LOWER_RATES_YN` (VARCHAR2) **NOT NULL**
+- `USE_ACCESS_CODE_YN` (VARCHAR2) **NOT NULL**
+- `ERROR_LOWER_GDS_RATES` (VARCHAR2) **NOT NULL**
+- `NEGOTIATED_ONLY` (VARCHAR2) **NOT NULL**
+- `CNCL_PNLY_OVERRIDE` (VARCHAR2) **NOT NULL**
+- `RATE_UPDATE_YN` (VARCHAR2)
+- `NO_NIGHT_LIMITS` (NUMBER)
+- `MAXIMUM_PROPERTY_DISP_LIMIT` (NUMBER)
+- `ALTERNATE_RATERANGE_YN` (VARCHAR2)
+- `SEARCH_BY_RATELEVEL` (VARCHAR2)
+- `ACCEPT_BOOKING_NORATE` (VARCHAR2)
+- `GDS_RATE_CODE_LENGTH` (NUMBER)
+- `GDS_RATE_CATEGORY_YN` (VARCHAR2)
+- `MAX_ROOM_LIMIT` (NUMBER) – Maximum room limit for the reservation.
+- `RATE_ROLLOVER_DATE` (DATE)
+- `EXTERNAL_YN` (VARCHAR2) – Identify that Channel is configured in External Database or not.
+- `ARI_DESTINATION` (VARCHAR2) – URL location for ADS channel where ARI messages will be posted
+- `PING_YN` (VARCHAR2) – Flag indicates Ping messages needs to be send for ADS channel
+- `BOOKINGLIMIT_YN` (VARCHAR2) – Flag indicates Booking Limit message needs to be send for ADS channel
+- `ONLINE_CC_AUTH_YN` (VARCHAR2) – This column no longer used. Moved this column to channel property table.
+- `INITIAL_UPLOAD_DAYS` (NUMBER) – Initial upload days for booking limit message for channel.
+- `RESEND_YN` (VARCHAR2)
+- `RETRY_YN` (VARCHAR2)
+- `BUSINESS_EVENT_ID` (VARCHAR2) – External system code defined in EXT_SYS table under CODE column for this channel.
+- `PRICING_MODE` (VARCHAR2) – Pricing Mode to be used by EQC the values can be PerOccupancy, PerPerson and PerDay.
+- `MESSAGE_TYPE` (VARCHAR2) – Used for storing the type of message supported by the channel.
+- `INCL_MULT_CURR_RATE_CODE_YN` (VARCHAR2) – Indicates whether to include multi-currency rate code in rate range.
+- `INV_UPD_BLOCK_YN` (VARCHAR2) – Indicates whether to update the block inventory count.
+- `DEPOSIT_RULE_YN` (VARCHAR2) – When set to Y deposit rule will be checked else ignored.
+- `RATEUPLOAD_SCHEMA` (VARCHAR2) – Rate upload schema name for rate upload message.
+- `BLOCK_CONTRACT_YN` (VARCHAR2) – Used to check whether block inventory should be send based on contract field or not.
+- `TOTAL_PRICING_YN` (VARCHAR2) – Indicates Gds Total Pricing.
+- `CC_SURCHARGE_YN` (VARCHAR2) – Enables credit card surcharges for the channel.
+- `TEXT_EDITOR_YN` (VARCHAR2) – Enables html text editor functionality for the channel.
+- `BUILD_RPE_LIST` (VARCHAR2) – Send RPE List segment to individual GDS channel as part of PALSRP segment.
+- `CACHING_YN` (VARCHAR2) – an internal Flag indicates cached is valid or not for this channel.
+- `PROP_LEVEL_YN` (VARCHAR2) – Indicates whether ads/gds channel supports property level hierachy on partner side.
+- `BBAR_RATE_TIER` (VARCHAR2) – Rate tier.
+- `REAL_TIME_INVENTORY` (VARCHAR2) – Flag indicates if real time inventory needs to be send to ADS Channel.
+- `CMR_FILTER` (VARCHAR2) – Indicates if availability response has to be filtered by commission rates.
+- `AMC_FILTER` (VARCHAR2) – Indicates if availability response has to be filtered by amenity codes.
+- `ADVANCED_PACKAGE_HANDLING_YN` (VARCHAR2) – If set to Y, returns package details during fetch available packages, allows user to book packages while making booking without making call to additional web service.
+- `PRODUCTS_YN` (VARCHAR2) – Indicates if products attached to rate code/rate room has to be returned in general and detail availability response.
+- `SEQUENCE_ID` (NUMBER)
+- `ADD_ON_LICENSE` (VARCHAR2) – Add-on license code associated with this channel.
+- `WEBSITE_URL` (VARCHAR2) – Channel Website URL
+- `ICON_URL` (VARCHAR2) – Website Logo/Icon Image URL.
+- `EXPOSE_UPSELLS_YN` (VARCHAR2) – Indicates whether the channel will expose upsell features or not.
+- `IGNORE_REGION_SEQ` (VARCHAR2) – Ignore Region Code sequence in regional availability search by marketing city only.
+- `CACHE_CALLSTACK_YN` (VARCHAR2) – Used for internal use only, when enabled it inserts call stack for cached tracking in ows_error_log table.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `CANCEL_LETTER_NAME` (VARCHAR2)
+- `OVERRIDE_YN` (VARCHAR2) – override allowed or not for booking.
+- `SESSION_MODIFICATION_YN` (VARCHAR2)
+- `CONFIRM_LETTER_NAME` (VARCHAR2)
+- `BLOCK_SEARCH` (VARCHAR2) – Search via block functionality based on the name_code sent in XML.
+- `NEGRATE_YN` (VARCHAR2) – indicates negotiated rate codes needs to return for channel for availability or gds rate code needs to return for channel.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GDS_CONV_RESORTS.GDS_HOST **constraint** OPERA.GDS_HOSTS.GDS_HOST (confidence 0.9)
+- OPERA.GDS_CONV_RESORTS.ASP_CHAIN_CODE **constraint** OPERA.GDS_HOSTS.CHAIN_CODE (confidence 0.9)

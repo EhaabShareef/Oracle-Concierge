@@ -1,0 +1,10 @@
+# OXI.V6_RATE_SEA
+
+## Columns
+- `STARTDATE_ORG` (DATE)
+- `RATECODE_ORG` (VARCHAR2)
+- `ENDDATE_ORG` (DATE)
+- `SEASON_ORG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

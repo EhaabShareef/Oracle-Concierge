@@ -1,0 +1,10 @@
+# VISION.C39_RESORT_LIST
+
+## Columns
+- `RESORT_CODE` (VARCHAR2)
+- `NAME` (VARCHAR2)
+- `FLAG` (VARCHAR2)
+- `LAST_DATE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

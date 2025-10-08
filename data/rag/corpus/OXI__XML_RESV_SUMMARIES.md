@@ -1,0 +1,9 @@
+# OXI.XML_RESV_SUMMARIES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RESV_SUMMARY` (XML_RESV_SUMMARY)
+
+## Synonyms
+- opera (weight 4.789999999999991)

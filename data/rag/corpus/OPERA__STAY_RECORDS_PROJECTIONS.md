@@ -1,0 +1,93 @@
+# OPERA.STAY_RECORDS_PROJECTIONS
+
+> Reservation name id of the local system.
+
+## Columns
+- `STAY_RECORD_ID` (NUMBER) **NOT NULL** – Unique identifier for the record.
+- `RESORT` (VARCHAR2) – Property that uploaded the stay record.
+- `PMS_RESV_NO` (VARCHAR2) – property confirmation number.
+- `RECORD_TYPE` (VARCHAR2) – type of record uploaded: Stay, cancellation, noshow.
+- `ARRIVAL_DATE` (DATE) – Date the guest arrived.
+- `DEPARTURE_DATE` (DATE) – Date the guest departed.
+- `BOOK_DATE` (DATE) – Date the guest booked the reservation.
+- `BOOKED_ARRIVAL_DATE` (DATE) – Original arrival date booked by the guest.
+- `BOOKED_DEPARTURE_DATE` (DATE) – Original departure date booked by the guest.
+- `SHARE_NO` (VARCHAR2) – If the reservation was a share, it holds the share identifier.
+- `CANCELLATION_DATE` (DATE) – Date reservation was canceled.
+- `CANCELLED_ROOM_NIGHTS` (NUMBER) – number of room nights canceled.
+- `NOSHOW_ROOM_NIGHTS` (NUMBER) – number of no show room nights.
+- `ROOM_NUMBER` (VARCHAR2) – room number.
+- `PMS_CURRENCY_CODE` (VARCHAR2) – Property currency code.  Revenue uploaded is on this currency code.
+- `SOURCE_CODE` (VARCHAR2) – Source code for the reservation.
+- `CHANNEL` (VARCHAR2) – channel for the reservation.
+- `PAYMENT_METHOD` (VARCHAR2) – Payment method used on the reservation.
+- `COMP_YN` (VARCHAR2) – Indicates whether the reservation was complimentary or not.
+- `GUEST_NAME_ID` (NUMBER) – Central internal id for the guest.
+- `COMPANY_NAME_ID` (NUMBER) – Central internal id for the company.
+- `TRAVEL_NAME_ID` (NUMBER) – Central internal id for the Travel Agent.
+- `WHOLESALER_NAME_ID` (NUMBER) – Central internal id for the wholesaler.
+- `GROUP_NAME_ID` (NUMBER) – Central internal id for the group.
+- `MISC_NAME_ID` (NUMBER) – Central internal id for a miscellaneous profile.
+- `PMS_NAME_ID` (VARCHAR2) – Property internal id for the guest.
+- `PMS_COMPANY_ID` (VARCHAR2) – Property internal id for the Company.
+- `PMS_TRAVEL_ID` (VARCHAR2) – Property internal id for the Travel Agent.
+- `PMS_WHOLESALER_ID` (VARCHAR2) – Property internal id for the Wholesaler.
+- `PMS_GROUP_ID` (VARCHAR2) – Property internal id for the Group.
+- `PMS_MISC_ID` (VARCHAR2) – Property internal id for a miscellaneous profile.
+- `RES_INSERT_SOURCE` (VARCHAR2) – Reservation source.
+- `RES_INSERT_SOURCE_TYPE` (VARCHAR2) – Reservation source type.
+- `TOTAL_REVENUE` (NUMBER) – Total revenue for the reservation. This is derived from revenue group seq 1.
+- `FB_REVENUE` (NUMBER) – Food and beverage revenue for the reservation.This is derived from revenue group seq 3.
+- `EXCHANGE_RATE` (NUMBER) – Exchange rate use on the reservation.
+- `ALLOTMENT_CODE` (VARCHAR2) – If the reservation was part of a group then the group code is shown.
+- `UDFC01` (VARCHAR2) – User defined character field.
+- `UDFC02` (VARCHAR2) – User defined character field.
+- `UDFC03` (VARCHAR2) – User defined character field.
+- `UDFC04` (VARCHAR2) – User defined character field.
+- `UDFC05` (VARCHAR2) – User defined character field.
+- `UDFC06` (VARCHAR2) – User defined character field.
+- `UDFC07` (VARCHAR2) – User defined character field.
+- `UDFC08` (VARCHAR2) – User defined character field.
+- `UDFC09` (VARCHAR2) – User defined character field.
+- `UDFC10` (VARCHAR2) – User defined character field.
+- `UDFN01` (NUMBER) – User defined number field.
+- `UDFN02` (NUMBER) – User defined number field.
+- `UDFN03` (NUMBER) – User defined number field.
+- `UDFN04` (NUMBER) – User defined number field.
+- `UDFN05` (NUMBER) – User defined number field.
+- `UDFD01` (DATE) – User defined date field.
+- `UDFD02` (DATE) – User defined date field.
+- `UDFD03` (DATE) – User defined date field.
+- `UDFD04` (DATE) – User defined date field.
+- `UDFD05` (DATE) – User defined date field.
+- `PMS_RESV_NAME_ID` (VARCHAR2) – Unique identifier for the reservation at the property.
+- `CHILDREN` (NUMBER) – number children.
+- `ROOM_LABEL` (VARCHAR2) – Room description.
+- `OTHER_REVENUE` (NUMBER) – This is derived from revenue group seq 5.
+- `NUMBER_STAY` (NUMBER) – Number stay.
+- `NUMBER_NIGHTS` (NUMBER) – Number nights.
+- `PROMOTION_CODE1` (VARCHAR2) – Promotion code assigned on reservation.
+- `PROMOTION_CODE2` (VARCHAR2) – Promotion code assigned on reservation.
+- `PROMOTION_CODE3` (VARCHAR2) – Promotion code assigned on reservation.
+- `USER_NOTES` (VARCHAR2) – User Notes for the passer by records.
+- `POS_CODE` (VARCHAR2) – Point of sale where the record was generated for the passerby.
+- `IATA_CONSORTIA` (VARCHAR2) – Consortia for the IATA number.
+- `PSEUDO_YN` (VARCHAR2) – Pseudo room?
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was last modified.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The last user that modified the record.
+- `LEG_NO` (VARCHAR2)
+- `LOCAL_RESV_NAME_ID` (NUMBER)
+- `ALLOTMENT_HEADER_ID` (NUMBER)
+- `POINTS_YN` (VARCHAR2) – Indicate whether points are calculated or not for the stay
+- `MISC_REVENUE` (NUMBER) – This is derived from revenue group seq 4.
+- `PRIMARY_SHARER` (VARCHAR2) – Indicates whether the guest was the primary sharer or not.
+- `ADULTS` (NUMBER) – number adults.
+- `CRS_BOOK_NO` (VARCHAR2) – ORS confirmation number.
+- `ROOM_REVENUE` (NUMBER) – Room revenue for the reservation. This is derived from revenue group seq 2.
+- `MEMBERSHIP_TRX_LINK_ID` (NUMBER) **NOT NULL** – Links stays and transactions to rate and revenues.
+- `ADJUSTMENT_YN` (VARCHAR2) – Indicated if the record was inserted manually adjusted form the screen or thru interface.
+
+## Synonyms
+- opera (weight 4.789999999999991)

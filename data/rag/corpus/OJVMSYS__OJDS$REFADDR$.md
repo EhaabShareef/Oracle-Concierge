@@ -1,0 +1,13 @@
+# OJVMSYS.OJDS$REFADDR$
+
+## Columns
+- `NODE` (NUMBER)
+- `REF_SEQ` (NUMBER)
+- `REF_MINOR_SEQ` (NUMBER)
+- `REF_KIND` (NUMBER)
+- `REF_TYPE` (VARCHAR2)
+- `REF_STRING` (VARCHAR2)
+- `REF_BYTES` (RAW)
+
+## Synonyms
+- opera (weight 4.789999999999991)

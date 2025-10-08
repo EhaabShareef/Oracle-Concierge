@@ -1,0 +1,9 @@
+# CTXSYS.DR$INDEX_SET_INDEX
+
+## Columns
+- `IXX_IXS_ID` (NUMBER) **NOT NULL**
+- `IXX_COLLIST` (VARCHAR2) **NOT NULL**
+- `IXX_STORAGE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

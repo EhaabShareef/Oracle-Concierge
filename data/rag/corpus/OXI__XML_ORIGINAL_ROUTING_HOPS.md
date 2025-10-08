@@ -1,0 +1,9 @@
+# OXI.XML_ORIGINAL_ROUTING_HOPS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ROUTING_HOP` (XML_ROUTING_HOP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

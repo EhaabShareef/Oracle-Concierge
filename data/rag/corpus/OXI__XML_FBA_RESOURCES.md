@@ -1,0 +1,9 @@
+# OXI.XML_FBA_RESOURCES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `FBA_RESOURCE` (XML_FBA_RESOURCE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

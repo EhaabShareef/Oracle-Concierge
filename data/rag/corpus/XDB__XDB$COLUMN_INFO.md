@@ -1,0 +1,10 @@
+# XDB.XDB$COLUMN_INFO
+
+## Columns
+- `SCHEMA_REF` (XMLTYPE)
+- `ELNUM` (NUMBER)
+- `COLNUM` (NUMBER)
+- `PROPINFO` (RAW)
+
+## Synonyms
+- opera (weight 4.789999999999991)

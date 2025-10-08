@@ -1,0 +1,26 @@
+# OPERA.GDS$_RESERVATION_HEADER
+
+## Columns
+- `CONFIRMATION_NO` (VARCHAR2) **NOT NULL**
+- `RESV_NAME_ID` (NUMBER) **NOT NULL** – Reservation Name ID.
+- `RESV_STATUS` (VARCHAR2)
+- `GUARANTEE_TYPE` (VARCHAR2) – Reservation Guarantee type.
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `NIGHTS` (NUMBER) **NOT NULL**
+- `ARRIVAL_DATE` (DATE) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `BOOKING_SOURCE` (VARCHAR2) **NOT NULL**
+- `GUEST_NAME` (VARCHAR2) **NOT NULL**
+- `REFERENCE_CONFIRMATION_NO` (VARCHAR2)
+- `SGA_CODE` (VARCHAR2) – SGA code for the channel.
+- `PSEUDO_CODE` (VARCHAR2)
+- `COMPANY_GROUP_ID` (VARCHAR2) – Linked internal ID for booker.
+- `CREDIT_CARD_ID` (NUMBER) – credit card id.
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `CANCEL_NUMBER` (VARCHAR2)
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+- `GDS_RECORD_LOCATOR` (VARCHAR2) – GDS record locator.
+
+## Synonyms
+- opera (weight 4.789999999999991)

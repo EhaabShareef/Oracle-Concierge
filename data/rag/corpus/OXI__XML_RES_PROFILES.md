@@ -1,0 +1,9 @@
+# OXI.XML_RES_PROFILES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RES_PROFILE` (XML_RES_PROFILE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

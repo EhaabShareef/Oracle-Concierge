@@ -1,0 +1,9 @@
+# OXI.XML_ROOM_STAYS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ROOM_STAY` (XML_ROOM_STAY)
+
+## Synonyms
+- opera (weight 4.789999999999991)

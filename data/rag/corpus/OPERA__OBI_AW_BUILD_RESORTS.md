@@ -1,0 +1,8 @@
+# OPERA.OBI_AW_BUILD_RESORTS
+
+## Columns
+- `BUILD_LOG_ID` (NUMBER) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

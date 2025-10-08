@@ -1,0 +1,205 @@
+# OPERA.RATE_HEADER
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RATE_CODE` (VARCHAR2) **NOT NULL** – The rate code that defines this combination.
+- `RATE_CLASS` (VARCHAR2) **NOT NULL** – Rate class the rate code belongs to
+- `RATE_CATEGORY` (VARCHAR2) **NOT NULL** – Rate Category rate code belongs
+- `SELL_SEQUENCE` (NUMBER) – Display sequence
+- `PACKAGE_YN` (VARCHAR2) **NOT NULL** – Indicates a packaged rate code
+- `DESCRIPTION` (VARCHAR2) – The description of this rate.
+- `OPERATOR_TYPE` (VARCHAR2) – The operator type to use during the calculation of base rates. (ADD_TO, SUBTRACT)
+- `BASE_RATE_CODE` (VARCHAR2) – The rate code on which this rate shedule is based on
+- `ORDER_BY` (NUMBER) – The order this rate should be displayed during the booking process.
+- `ALTERNATE_RATE_CODE` (VARCHAR2) – Alternative rate code if current rate is not available
+- `COMMISSION_CODE` (VARCHAR2) – Commisison code
+- `COMMISSION_YN` (VARCHAR2) – Are commissions allowed for this rate code? Y/N
+- `LABEL` (VARCHAR2) – The label that should appear on the screen during the booking process for this rate.
+- `FOLIO_TEXT` (VARCHAR2) – Text displayed on the Folio
+- `RATE_INCLUDES_TAX_YN` (VARCHAR2) – Does this rate include tax? Y/N
+- `MARKET_CODE` (VARCHAR2) – The market code for this rate.
+- `SOURCE_CODE` (VARCHAR2) – Default source code
+- `BACK_TO_BACK_YN` (VARCHAR2) – Are back to back packages allowed to be sold? Y/N
+- `BEGIN_BOOKING_DATE` (DATE) – Begin sell date of rate code
+- `END_BOOKING_DATE` (DATE) – End sell date of the rate code
+- `YIELDABLE_YN` (VARCHAR2) – Yieldable rate Y/N
+- `HIGHLIGHT_RATE_AMOUNT_YN` (VARCHAR2) – To highlight on the rate query
+- `SHOW_RATE_AMOUNT_YN` (VARCHAR2) – Supress rate on the rate query & reservation
+- `DAYUSE_YN` (VARCHAR2) – Rate code is used for day use.
+- `PRINT_RATE_YN` (VARCHAR2) – Indicates if rate should be printed on reg. card and folio.
+- `TRX_CODE` (VARCHAR2) – The transaction code associated with this rate.
+- `TRX_CODE_WK` (VARCHAR2) – The transaction code associated with this rate for weekend days
+- `PKG_TRX_CODE` (VARCHAR2) – Wrapper transaction code
+- `TRX_TAX_INCL_YN` (VARCHAR2) – Transaction code is inclusive of tax Y/N
+- `PKG_TRX_CODE_WK` (VARCHAR2) – Wrapper transaction code for weekend days
+- `PROFIT_TRX_CODE` (VARCHAR2) – Transaction code for profit
+- `TRX_WK_TAX_INCL_YN` (VARCHAR2) – Transaction code is inclusive of tax for weekend days Y/N
+- `PKG_TRX_TAX_INCL_YN` (VARCHAR2) – Wrapper transaction code tax inclusive Y/N
+- `PKG_TRX_WK_TAX_INCL_YN` (VARCHAR2) – Wrapper transaction code tax inclusive for weekend days Y/N
+- `CURRENCY_CODE` (VARCHAR2) – Currency of the rate
+- `EXCHANGE_POSTING_TYPE` (VARCHAR2) – Exchange rate posting type
+- `POSTING_RHYTHM` (VARCHAR2) – Indicates the posting rhythm for the rate code for posting room charge.
+- `WEEKEND_DAYS` (VARCHAR2) – Indicates weekend days seperated by ',' Eg 1,7 ie Sun and Sat
+- `RATE_CALENDAR_YN` (VARCHAR2) – Indicates if rate Calendar factors such as adder/multiplier should be used for price calculation.
+- `ADVANCE_BOOKING` (NUMBER) – Min number of days to book rate in advance.
+- `CLOSED_TO_ARRIVAL` (VARCHAR2) – Days the rate restriction is not available for arrival
+- `FREQUENT_FLYER_YN` (VARCHAR2) – Internal
+- `MAX_LOS` (NUMBER) – Maximum length of stay restriction
+- `ADDITION` (VARCHAR2) – Amount to be added to the base rate when shown on rate query
+- `MULTIPLICATION` (VARCHAR2) – Amount to be multiplied to the base rate when shown on rate query
+- `SHORT_INFO` (VARCHAR2) – Information to be used in the rate query
+- `LONG_INFO` (VARCHAR2) – Information displayed in rate query for the rate code
+- `RATE_CODE_LOCKED` (VARCHAR2) – Not used
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `RATE_BUCKET` (VARCHAR2) – Yield rate bucket
+- `EXTERNAL_LOCKED` (VARCHAR2) – Locked by CRS
+- `YIELD_AS` (VARCHAR2)
+- `GDS_ALLOWED_YN` (VARCHAR2) – Is this rate code available for GDS
+- `LOYALTY_PROGRAM_YN` (VARCHAR2)
+- `REDEMPTION_RATE_YN` (VARCHAR2)
+- `DISPLAY_SET` (VARCHAR2)
+- `BASE_FLT_PCT` (VARCHAR2) – Flat or Percentage of the Base Rate
+- `BASE_ROUNDING` (VARCHAR2) – Indicates if rounding of rate is required
+- `BASE_AMOUNT` (NUMBER) – Indicates either Flat amount or Percentage increase or decrease from the Base Rate
+- `DISTRIBUTE_YN` (VARCHAR2)
+- `TIERED_YN` (VARCHAR2) – Indicates if the rate is a tiered rate.
+- `DEPT_CODE` (VARCHAR2)
+- `WK_DEPT_CODE` (VARCHAR2)
+- `COMMISSION_PCT` (NUMBER) – This field is used to populate rate code commission percentage for informational purposes for GDS and ORS reservation agents
+- `DISCOUNT_YN` (VARCHAR2)
+- `GROUP_CODE` (VARCHAR2)
+- `RATE_LEVEL` (NUMBER)
+- `ROD_YN` (VARCHAR2)
+- `ROD_BASED_YN` (VARCHAR2)
+- `ROD_BASE_FLT_PCT` (VARCHAR2)
+- `ROD_BASE_ROUNDING` (VARCHAR2)
+- `ROD_BASE_AMOUNT` (NUMBER)
+- `RATEINFO_URL` (VARCHAR2)
+- `COMMISSIONABLE_YN` (VARCHAR2) – PCR: is this rate code commissionable ?
+- `FIT_DISCOUNT_PERC` (NUMBER) – Published Corporate Rate: Discount Percentage.
+- `BFST_INCL_YN` (VARCHAR2) – PCR: Is breakfast is included in this rate code?
+- `BFST_PRICE` (NUMBER) – PCR: The estimated breakfast price for this ratecode.
+- `SERVICE_INCL_YN` (VARCHAR2) – PCR: Are Service Charges included in this rate code?
+- `FIT_DISCOUNT_LEVEL` (NUMBER) – Fit Discount Level.
+- `SERVICE_PERC` (NUMBER) – Service Percentage included.
+- `COMMISSIONABLE_PERC` (NUMBER) – PCR: Commissionable Percentage.
+- `DBL_RM_SUPPLEMENT_YN` (VARCHAR2) – Stores the double room supplement.
+- `DBL_RM_SUPPLEMENT_PRICE` (NUMBER) – Stores the double room supplement price.
+- `TAX_INCLUDED_YN` (VARCHAR2) – Tax is included in this rate.
+- `TAX_INCLUDED_PERC` (NUMBER) – Percentage of included Tax.
+- `DAILY_RATES_YN` (VARCHAR2)
+- `MAX_ADVANCE_BOOKING` (NUMBER) – Max number of days to book rate in advance.
+- `HOUSE_USE_YN` (VARCHAR2) – Rate code is house use Y/N
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `YM_CODE` (VARCHAR2) – Yield Market Code.
+- `MIN_OCCUPANCY` (NUMBER) – Minimum number of person rate code can be booked.
+- `MAX_OCCUPANCY` (NUMBER) – Maximum number of person rate code can be booked.
+- `AVAILABILITY_UPDATE_YN` (VARCHAR2) – Flag to indicate whether to send Rate code to AVH or not.
+- `RATES_TO_GDS_YN` (VARCHAR2) – Needs to send this rate to GDS or not.
+- `DISPLAY_REGIONAL_YN` (VARCHAR2) – Flag indicates rate needs to display in area availability or not.
+- `DBASE_RATE_CODE` (VARCHAR2) – The rate code on which this rate shedule is dynamically based on.
+- `DBASE_FLT_PCT` (VARCHAR2) – Flat or Percentage of the dynamic base rate code.
+- `DBASE_ROUNDING` (VARCHAR2) – Indicates if rounding of dynamic rate calculation is required.
+- `DBASE_AMOUNT` (NUMBER) – Indicates either Flat amount or Percentage increase or decrease from the dynamic base rate.
+- `DBASE_COMPARE_YN` (VARCHAR2) – This flag identify that while checking availability, calculated based amount should be compared to rate detail of rate code or not.
+- `RATE_FLOOR` (NUMBER) – Contains the minimum value of the rate amount which can be defined in the rate details.
+- `MFN_UPLOAD_YN` (VARCHAR2) – Flag used to determine if the rate code is to be sent to MyFidelio.net.
+- `ASB_RATE_CYCLE` (VARCHAR2) – Not null value in this column indicates that this is ASB Rate. This column also specifies the cycle of ASB rate. MC=Fixed Calendar Month Cycle, WC=Fixed Calendar Week Cycle, MF= Floating Monthly Cycle, WF=Floating Weekly Cycle.
+- `OWNER_RATE_YN` (VARCHAR2) – Indicates Owners Rate Code. This is used to perform rolling noshow.
+- `MANDATE_RESV_PROFILES` (VARCHAR2) – Indicates mandatory reservation profiles. This is used to force entry of profiles on the reservation header if this rate is picked. 
+- `CHANGE_STATE` (VARCHAR2) – Indicates the state of chaange of the rate code with values null=enabled D=disabled P=changes pending of approval
+- `SDOW_BEGIN_BOOKING_DATE` (DATE) – Holds a copy of the column begin_booking_date while the rate code is disabled or with changes pending of approval
+- `SDOW_END_BOOKING_DATE` (DATE) – Holds a copy of the column end_booking_date while the rate code is disabled or with changes pending of approval
+- `ADV_BASE_RATE_CODE` (VARCHAR2) – With Advanced Base Rate Parameter ON, this field stores the rate code on which this rate schedule is dynamically based on.
+- `ADV_BASE_ROUNDING` (VARCHAR2) – Indicates how rounding of advanced dynamic rate calculation is performed.[U]p , [D]own, [N]one, [C] -Up - keep decimal, [F] -Down - keep decimal.
+- `PENDING_APPROVAL_YN` (VARCHAR2) – Indicates whether the rate code is pending for approval or not
+- `UPSELL_YN` (VARCHAR2) – Indicates if the rate code can be upsold
+- `BBAR_COMPARE_YN` (VARCHAR2) – Identifies if during the availability check the calculated based amount should be compared to rate detail of BBAR rate code.
+- `BYPASS_HURDLE_YN` (VARCHAR2) – In case of ORMS when this flag is Y system ignore this rate code from Hurdle Check.
+- `ORS_SELL_SEQUENCE` (NUMBER) – Indicates the order in which this rate should be displayed during the booking process when the ors_rate_sell_sequence functionality is active.
+- `ADV_BASE_COMPARE_YN` (VARCHAR2) – Identifies if during the availability check the calculated based amount should be compared to rate detail of BAR rate code.
+- `BYPASS_RANK_CHECK_YN` (VARCHAR2) – Indicates that this rate code will not go through rank validations, if value is 'Y'.
+- `RANK_VALUE` (NUMBER) – Stores the Rank value, Integer between 0 and 10. 0 means that this rate code is Rank Exempt.
+- `DEFAULT_TO_HIGHEST_BAR_YN` (VARCHAR2) – For BAR dependent Rate Code, this flag indicates that, when all BAR Rates are closed, the Rate Amount should be calculated based on the highest BAR Rate Amount instead of based on its own Rate Detail.
+- `RATE_FLOOR_OVERRIDE_YN` (VARCHAR2) – This flag indicates if the Rate Floor Rate is overridden for a particular Rate Code.
+- `EXTRA_PERSON_CHARGE_BEGINS` (NUMBER) – Introduced for Holidex inbound delta rate processing, this column stores the value indicating at person level the extra charge begins.
+- `CURR_CODE_DECIMAL_POS` (NUMBER) – Introduced for Holidex inbound delta rate processing, this column stores the value indicating the decimal position specific to the received the currency code.
+- `BBAR_BASE_FLT_PCT` (VARCHAR2) – This flag column identify that amount column represent Flat or Percentage value.
+- `BBAR_BASE_ROUNDING` (VARCHAR2) – This column identify the rounding formula for the BBAR Rate calculation.
+- `CAT_PKG_CODE` (VARCHAR2) – Stores the catering package code linked to this rate code.
+- `DISCOUNT_RATE_AMOUNT` (NUMBER) – Discount rate amount value.
+- `DISCOUNT_RATE_PERCENTAGE_YN` (VARCHAR2) – Indicates if discount rate amount is a percentage value.
+- `POSTING_RHYTHM_NIGHTS` (NUMBER) – Number of nights for posting rhythm.
+- `ADV_DAILY_RATE_YN` (VARCHAR2) – Indicates if this rate code is an Advanced Daily Rate.
+- `ADV_DAILY_BASE_YN` (VARCHAR2) – Indicates if this rate code is an Advanced Daily Base Rate.
+- `VOUCHER_BENEFIT_RATE_YN` (VARCHAR2) – Flag to indicate if this is a voucher benefit rate code.
+- `BASE_TYPE` (VARCHAR2) – Indicating a rate type such as flat rate or percentage rate. Possible values are: FLAT, DIFFERENTIAL and NULL.
+- `PRIVILEGED_YN` (VARCHAR2) – Indicates if rate is privileged or not.
+- `PRIVILEGED_RESTRICTION_YN` (VARCHAR2) – Indicates if restriction for rate is privileged or not.
+- `DEPOSIT_MATURITY_PREFERENCE` (VARCHAR2) – Stores the Deposit maturity preference.
+- `MOBILE_CHKOUT_ALLOWED` (VARCHAR2) – Indicates if reservations with this rate are eligible to checkout via mobile messaging.
+- `ROOM_ASSIGNMENT_VALUE` (NUMBER) – Room assignment value.
+- `MARSHA_RATE_PROGRAM` (VARCHAR2) – Contains the rate program information from the MARSHA interface.
+- `MOBILE_CHECKIN_ALLOWED_YN` (VARCHAR2) – Indicates if mobile checkin is allowed with this rate code.
+- `OCCUPANCY_BASED_YN` (VARCHAR2) – Indicates if the rate code is occupancy based.
+- `OVERRIDE_PACKAGE_YN` (VARCHAR2) – Indicates if we need to override package for hurdle evaluation.
+- `CAT_PKG_YN` (VARCHAR2) – Specifies if a catering package is linked to this rate code.
+- `LOS_UNIT` (NUMBER) – Indicates the lengh of Stay Unit in days. If value is > 1 then it is a pkg rate code.
+- `NEGOTIATED` (VARCHAR2) – Negotiated rate Y/N
+- `COMPLIMENTARY_YN` (VARCHAR2) – If the room has this rate code where complimentary_yn='Y' then that night the room is free
+- `BBAR_YN` (VARCHAR2) – When value of this column is Y this rate code is consider as Best BAR Rate Code.
+- `BBAR_BASED_YN` (VARCHAR2) – This column will identify that Rate Code is Best BAR based rate code or not. Possible values are Y/N.
+- `BBAR_BASE_AMOUNT` (NUMBER) – This column use to store Percentage or Amount difference between BAR Rate code and this Rate Code.
+- `RANK_ADJUSTMENT_FACTOR` (NUMBER) – Any number between -10 and +10. This adjustment factor will be applied to the daily ranking value of table RESORT_DAY_TYPE_DATES for the stay date to determine the Rate code rank value.
+- `OCCUPANCY_LEVEL` (NUMBER) – Indicates the occupancy level for hurdle evaluation.
+- `REPEAT_POSTING_RHYTHM_YN` (VARCHAR2) – Indicates if the posting rhythm on the rate code is repeated until the end of the stay, otherwise the posting rhythm is applied only once.
+- `FLAT_OR_PERCENTAGE` (VARCHAR2) – In the case this rate is based on another, is it a percentage of or a flat rate +/- of the base rate
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RESORT$_MARKETS.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.MARKET_CODE **constraint** OPERA.RESORT$_MARKETS.MARKET_CODE (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RATE_BUCKETS.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.RATE_BUCKET **constraint** OPERA.RATE_BUCKETS.RATE_BUCKET_CODE (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.TRX$_CODES.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.TRX_CODE **constraint** OPERA.TRX$_CODES.TRX_CODE (confidence 0.9)
+- OPERA.RATE_ACCESS_EXCLUSIONS.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_ACCESS_EXCLUSIONS.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_HEADER_NEGOTIATED.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER_NEGOTIATED.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.SELL_MESSAGES.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.SELL_MESSAGES.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.BEST_AVAILABLE_RATES.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_TRANSLATION.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_TRANSLATION.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_ROOM_CATEGORIES.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_ROOM_CATEGORIES.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_SET_ERR.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_SET_ERR.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_POSTING_RHYTHM.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_POSTING_RHYTHM.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE$CODE_ROUT_INSTR.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE$CODE_ROUT_INSTR.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_DAILY_RANKING.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_DAILY_RANKING.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_TRANSACTIONS.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_TRANSACTIONS.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.DAY_TYPE_RATE_ORDER.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.DAY_TYPE_RATE_ORDER.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RESORT_RATE_PRODUCTS.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RESORT_RATE_PRODUCTS.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_SET.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_SET.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.CC_AUTH_RULES.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.CC_AUTH_RULES.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RATE_HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RESORT_ORIGINS_OF_BOOKING.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.SOURCE_CODE **constraint** OPERA.RESORT_ORIGINS_OF_BOOKING.SOURCE_CODE (confidence 0.9)
+- OPERA.BEST_AVAILABLE_RATES.RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)
+- OPERA.RATE_HEADER.BASE_RATE_CODE **constraint** OPERA.RATE_HEADER.RATE_CODE (confidence 0.9)

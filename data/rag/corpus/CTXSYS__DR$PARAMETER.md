@@ -1,0 +1,8 @@
+# CTXSYS.DR$PARAMETER
+
+## Columns
+- `PAR_NAME` (VARCHAR2) **NOT NULL**
+- `PAR_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,8 @@
+# DBSNMP.MGMT_RESPONSE_CONFIG
+
+## Columns
+- `INSTANCE_NUMBER` (NUMBER) **NOT NULL**
+- `STARTUP_TIME` (DATE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# CTXSYS.DR$THS
+
+## Columns
+- `THS_ID` (NUMBER) **NOT NULL**
+- `THS_NAME` (VARCHAR2) **NOT NULL**
+- `THS_OWNER#` (NUMBER) **NOT NULL**
+- `THS_CASE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

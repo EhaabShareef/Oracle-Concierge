@@ -1,0 +1,9 @@
+# CTXSYS.DR$PREFERENCE_VALUE
+
+## Columns
+- `PRV_PRE_ID` (NUMBER) **NOT NULL**
+- `PRV_OAT_ID` (NUMBER) **NOT NULL**
+- `PRV_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

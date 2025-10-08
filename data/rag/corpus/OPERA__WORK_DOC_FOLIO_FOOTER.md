@@ -1,0 +1,535 @@
+# OPERA.WORK_DOC_FOLIO_FOOTER
+
+## Columns
+- `RESV_NAME_ID_FOOTER` (NUMBER) – The internal identification number for the reservation to which this record applies.
+- `FOLIO_NO_FOOTER` (NUMBER) – The internal identification number of the Guest Folio to which this record applies.
+- `DIRECT_SUMMARY_BALANCE` (NUMBER) – Balance Amount equivalent for the folio, in the summary-currency chosen by the user, for the transaction to which this record applies, formatted as a number.
+- `TAX_DESC5` (VARCHAR2) – Transaction code description for transaction codes that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `VAT4_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_VATEUROAMT10` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `NET1_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET6_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_NETEUROAMT1` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XVAT1_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT5_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XVATEUROAMT2` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XNET6_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `FOLIO_STYLE` (VARCHAR2) – A number to indicate the Layout Style of the Folio to be printed.
+- `PROFILE_LANGUAGE_BALANCE` (VARCHAR2) – This is the balance of the folio translated into words using the profile language.
+- `RETURN_AMOUNT` (VARCHAR2) – Total of GROSS Amount.  Used by Sweden.
+- `TAX_PERC11` (NUMBER) – This is the tax percentage for the transaction code that has the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `VAT20_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_VATEUROAMT17` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `NET11_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_NETAMT16` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT17` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XVAT11_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET20_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XVATAMT17` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XNET14_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET15_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET16_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET17_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET18_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET20_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XNETAMT11` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT12` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT13` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT14` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT15` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT16` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT17` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT18` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT19` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT20` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT11` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT12` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT13` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT14` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XNET12_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET13_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XNETEUROAMT18` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT19` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT20` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `RESORT` (VARCHAR2) **NOT NULL** – The property this record belongs to.
+- `CHAIN_CODE` (VARCHAR2) – The Chain code of the chain for which this record belongs to.
+- `GUID` (RAW) – Unique Row Identifier.
+- `DIRECT_XNETEUROAMT17` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `SUMMARY_CURRENCY_DEBIT` (VARCHAR2) – Debit Amount equivalent in the summary currency chosen by the user, for the transaction to which this record applies formatted as a string.
+- `DIRECT_EURO_TAX_AMOUNT` (NUMBER) – Euro-Equivalent total of all the Taxes in this folio, formatted as a number.
+- `XNET11_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET19_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XNETEUROAMT15` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT15` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT16` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `WORKING_DOC_ID` (NUMBER) – Oracle Sequence to identify the folio for Information and Pro-forma folios. This is same as the folio_style column in gst_ar_folio_header table.
+- `BILL_NUMBER_FOOTER` (NUMBER) – The value of the field BILL_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `REVISION_NUMBER_FOOTER` (NUMBER) – The value of the field REVISION_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `FOLIO_VIEW_FOOTER` (NUMBER) – The Window number of the folio to which this record applies.
+- `TOTAL_CREDIT` (VARCHAR2) – This is the total sum of the Credit column.
+- `TOTAL_DEBIT` (VARCHAR2) – This is the total sum of the Debit column formatted as a string.
+- `TOTAL_EURO_DEBIT` (VARCHAR2) – Total of Euro-Equivalent Debit Amount of the transaction to which this record applies as a string.
+- `TOTAL_EURO_CREDIT` (VARCHAR2) – Total of Euro-Equivalent Credit Amount of the transaction to which this record applies as a string.
+- `TOTAL_PARALLEL_DEBIT` (VARCHAR2) – Total of Parallel Debit Amount of the transaction to which the record applies, formatted a string.
+- `TOTAL_PARALLEL_CREDIT` (VARCHAR2) – Total of Parallel Credit Amount of the transaction to which the record applies, formatted a string.
+- `TOTAL_EURO_BALANCE` (VARCHAR2) – Total Euro-Equivalent balance for the folio, formatted a string.
+- `TOTAL_PARALLEL_BALANCE` (VARCHAR2) – Parallel equivalent balance for the folio, , formatted a string.
+- `EURO_EXCHANGE_RATE` (NUMBER) – Euro-Equivalent Exchange Rate of the transaction to which this record applies.
+- `BALANCE` (VARCHAR2) – Total of DEBIT less CREDIT balance for the folio formatted as a string.
+- `PARALLEL_BALANCE` (VARCHAR2) – Total of Parallel Debit less Credit Amount of the transaction to which the record applies, formatted a string.
+- `SUMMARY_CURRENCY_CREDIT` (VARCHAR2) – Credit Amount equivalent in the summary currency chosen by the user, for the transaction to which this record applies formatted as a string.
+- `SUMMARY_BALANCE` (VARCHAR2) – Balance Amount equivalent in the summary currency chosen by the user, for the transaction to which this record applies formatted as a string.
+- `SUMMARY_CURRENCY` (VARCHAR2) – The Summary Currency Code chosen by the user.
+- `SUMMARY_CURRENCY_EXCHANGE_RT` (NUMBER) – The exchange rate of the summary currency chosen by the user.
+- `TOTAL_GROSS` (VARCHAR2) – The total of the GROSS_AMOUNT column for the folio, formatted as a string.
+- `TOTAL_DIFF` (VARCHAR2) – The total of GROSS_AMOUNT less NET_AMOUNT for the folio, formatted as a string.
+- `TOTAL_EURO_GROSS` (VARCHAR2) – Euro-Equivalent total of the GROSS_AMOUNT column for the folio.
+- `TOTAL_PARALLEL_GROSS` (VARCHAR2) – Parallel equivalent total of the GROSS_AMOUNT column formatted as a string.
+- `TOTAL_EURO_DIFF` (VARCHAR2) – Euro-Equivalent total of DEBIT less CREDIT columns for the folio.
+- `MERCHANT_NUMBER_FOOTER` (VARCHAR2) – The merchant number associated with this folio.
+- `DIRECT_TOTAL_CREDIT` (NUMBER) – The total of the GROSS_AMOUNT column for the folio formatted as a number.
+- `DIRECT_TOTAL_DEBIT` (NUMBER) – This is the total sum of the Debit column formatted as a number.
+- `DIRECT_TOTAL_EURO_DEBIT` (NUMBER) – Euro-Equivalent total Debit Amount of the transaction to which this record applies formatted as a number.
+- `DIRECT_TOTAL_EURO_CREDIT` (NUMBER) – Euro-Equivalent total Credit Amount of the transaction to which this record applies formatted as a number.
+- `DIRECT_SUMMARY_EURO_BALANCE` (NUMBER) – Euro-Equivalent total Debit less Credit Amounts of the transaction to which this record applies formatted as a number.
+- `DIRECT_BALANCE` (NUMBER) – Total of DEBIT less CREDIT balance for the folio formatted as a number.
+- `DIRECT_SUMMARY_CURRENCY_DEBIT` (NUMBER) – Debit Amount equivalent for the folio, in the summary-currency chosen by the user, for the transaction to which this record applies, formatted as a number.
+- `DIRECT_SUMMARY_CURRENCY_CREDIT` (NUMBER) – Credit Amount equivalent for the folio, in the summary-currency chosen by the user, for the transaction to which this record applies, formatted as a number.
+- `TOTAL_DEBIT_IN_WORDS` (VARCHAR2) – This is the SUM of the DEBIT column converted into words.
+- `TOTAL_CREDIT_IN_WORDS` (VARCHAR2) – This is the SUM of the CREDIT column converted into words.
+- `BALANCE_IN_WORDS` (VARCHAR2) – This is the SUM of DEBIT column less SUM of CREDIT column converted into words.
+- `AR_NUMBER_IN_FOOTER` (VARCHAR2) – This is the Accounts Receivable number for this bill.
+- `REF_INV_NUMBER` (VARCHAR2) – The reference invoice number for this folio.
+- `MEMBERSHIP_FOLIO_MESSAGE` (VARCHAR2) – The is the membership folio message for this bill.
+- `FOLIO_TEXT1` (VARCHAR2) – The folio text 1.
+- `FOLIO_TEXT2` (VARCHAR2) – The folio text 2.
+- `DEPOSITS` (NUMBER) – The sum of deposit for this folio, formatted as a string.
+- `PAIDOUTS` (NUMBER) – The sum of paidouts for this folio, formatted as a string.
+- `SETTLEMENTS` (NUMBER) – The sum of settllements for this folio, formatted as a string.
+- `TOTAL_BASE_EXCL` (NUMBER) – This is the SUM of VATAMT4 for this folio, formatted as a number.
+- `TOTAL_BASE_EXCL_EURO` (NUMBER) – Euro-Equivalent total SUM of the VATAMT4 column for this folio, formatted as a number.
+- `TOTAL_GROSS_EXCLVAT` (NUMBER) – This is the SUM of VATAMT4 + VATAMT7 for this folio, formatted as a number.
+- `TOTAL_GROSS_EXCLVAT_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT4 + VATAMT7 for this folio, formatted as a number.
+- `TOTAL_GROSS_INCLVAT` (NUMBER) – This is the SUM of VATAMT5 + VATAMT8 for this folio, formatted as a number.
+- `TOTAL_GROSS_INCLVAT_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT5 + VATAMT8 for this folio, formatted as a number.
+- `TOTAL_NET_INCL` (NUMBER) – This is the total SUM of VATAMT5 for the folio, formatted as a number.
+- `TOTAL_NET_INCL_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT5 for the folio, formatted as a number.
+- `TOTAL_NON_TAXABLE` (NUMBER) – This is the total SUM of VATAMT6 for the folio, formatted as a number.
+- `TOTAL_NON_TAXABLE_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT6 for the folio, formatted as a number.
+- `TOTAL_VAT_EXCL` (NUMBER) – This is the total SUM of VATAMT7 for the folio, formatted as a number.
+- `TOTAL_VAT_EXCL_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT7 for the folio, formatted as a number.
+- `TOTAL_VAT_INCL` (NUMBER) – This is the total SUM of VATAMT8 for the folio, formatted as a number.
+- `TOTAL_VAT_INCL_EURO` (NUMBER) – Euro-Equivalent total SUM of VATAMT8 for the folio, formatted as a number.
+- `NONHOTEL_SUPPLIES` (NUMBER) – The total of non hotel supplies transactions formatted as a string.
+- `TOTAL_NET` (VARCHAR2) – The total NET_AMOUNT of the folio, formatted as a string.
+- `TOTAL_EURO_NET` (VARCHAR2) – Euro-Equivalent total NET_AMOUNT of the folio, formatted as a string.
+- `TOTAL_PARALLEL_NET` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column, formatted as a string.
+- `TAX_AMOUNT` (VARCHAR2) – The total of all the Taxes in this folio, formatted as a string.
+- `EURO_TAX_AMOUNT` (VARCHAR2) – Euro-Equivalent total of all the Taxes in this folio formatted as a string.
+- `DIRECT_TAX_AMOUNT` (NUMBER) – The total of all the Taxes in this folio, formatted as a number.
+- `FOLIO_NO_TAX` (NUMBER) – The folio number associted to the tax transaction.
+- `BILL_NUMBER_TAX` (NUMBER) – The bill number associted to the tax transaction.
+- `REVISION_NUMBER_TAX` (NUMBER) – This is the revision number for the folio.
+- `TAX_DESC1` (VARCHAR2) – Transaction code description for transaction codes that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC2` (VARCHAR2) – Transaction code description for transaction codes that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC3` (VARCHAR2) – Transaction code description for transaction codes that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC4` (VARCHAR2) – Transaction code description for transaction codes that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC6` (VARCHAR2) – Transaction code description for transaction codes that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC7` (VARCHAR2) – Transaction code description for transaction codes that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC8` (VARCHAR2) – Transaction code description for transaction codes that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC9` (VARCHAR2) – Transaction code description for transaction codes that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC10` (VARCHAR2) – Transaction code description for transaction codes that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `VAT1_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT2_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT3_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT4_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT5_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT6_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT7_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT8_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT9_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT10_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT1_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT2_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT3_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT4_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT5_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT6_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT7_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT8_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT9_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT10_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT1_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT2_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT3_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT5_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT6_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT7_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT8_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT9_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT10_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_VATAMT1` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT2` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT3` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT4` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT5` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT6` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT7` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT8` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT9` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT10` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT1` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT2` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT3` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT4` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT5` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT6` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT7` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT8` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT9` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT1` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT2` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT3` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT4` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT5` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT6` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT7` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT8` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT9` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT10` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `NET2_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET3_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET4_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET5_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET6_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET7_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET8_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET9_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET10_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET1_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET2_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET3_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET4_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET5_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET7_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET8_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET9_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET10_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET1_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET2_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET3_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET4_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET5_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET6_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET7_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET8_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET9_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET10_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_NETAMT1` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT2` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT3` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT4` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT5` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT6` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT7` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT8` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT9` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT10` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT2` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT3` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT4` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT5` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT6` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT7` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT8` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT9` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT10` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT1` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT2` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT3` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT4` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT5` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT6` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT7` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT8` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT9` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT10` (NUMBER) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XVAT2_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT3_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT4_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT6_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT7_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `COLL_TAX_AMT3` (NUMBER) – Total of Collecting Agenet Taxes for transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XVAT8_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT9_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT10_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT1_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT2_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT3_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT4_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT5_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT6_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT7_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT8_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT9_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT10_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XVATAMT1` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT2` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT3` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT4` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT5` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT6` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT7` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT8` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT9` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT10` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT1` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT3` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `COLL_TAX_AMT4` (NUMBER) – Total of Collecting Agenet Taxes for transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `DIRECT_XVATEUROAMT4` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT5` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT6` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT7` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT8` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT9` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT10` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XNET1_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET2_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET3_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET4_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET5_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET6_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET7_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET8_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET9_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET10_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET1_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET2_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET3_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET4_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET5_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET7_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET8_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `COLL_TAX_AMT5` (NUMBER) – Total of Collecting Agenet Taxes for transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XNET9_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET10_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XNETAMT1` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT2` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT3` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT4` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT5` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT6` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT7` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT8` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT9` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETAMT10` (NUMBER) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT1` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT2` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT3` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT4` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT5` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT6` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT7` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT8` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT9` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XNETEUROAMT10` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `RESORT_LANGUAGE_BALANCE` (VARCHAR2) – This is the balance of the folio translated into words using the resort language.
+- `COLL_TAX_AMT1` (NUMBER) – Total of Collecting Agenet Taxes for transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `COLL_TAX_AMT2` (NUMBER) – Total of Collecting Agenet Taxes for transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC1` (NUMBER) – This is the tax percentage for the transaction code that has the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC2` (NUMBER) – This is the tax percentage for the transaction code that has the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC3` (NUMBER) – This is the tax percentage for the transaction code that has the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC4` (NUMBER) – This is the tax percentage for the transaction code that has the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC5` (NUMBER) – This is the tax percentage for the transaction code that has the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC6` (NUMBER) – This is the tax percentage for the transaction code that has the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC7` (NUMBER) – This is the tax percentage for the transaction code that has the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC8` (NUMBER) – This is the tax percentage for the transaction code that has the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC9` (NUMBER) – This is the tax percentage for the transaction code that has the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC10` (NUMBER) – This is the tax percentage for the transaction code that has the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TOTAL_ROUNDING` (VARCHAR2) – This is the Total of Rounding Transactions for thios folio.
+- `SIGNATURE_HASH` (VARCHAR2) – Signature Hash.
+- `DATA_TYPE` (VARCHAR2) – Indicates what type of data this record contains. Possible values: "BEFORE_CORRECTION", "AFTER_CORRECTION"
+- `COMMENTS_FOOTER` (VARCHAR2) – Posted comments for the transaction.
+- `TAX_DESC11` (VARCHAR2) – Transaction code description for transaction codes that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC12` (VARCHAR2) – Transaction code description for transaction codes that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC13` (VARCHAR2) – Transaction code description for transaction codes that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC14` (VARCHAR2) – Transaction code description for transaction codes that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC15` (VARCHAR2) – Transaction code description for transaction codes that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC16` (VARCHAR2) – Transaction code description for transaction codes that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC17` (VARCHAR2) – Transaction code description for transaction codes that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC18` (VARCHAR2) – Transaction code description for transaction codes that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC19` (VARCHAR2) – Transaction code description for transaction codes that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_DESC20` (VARCHAR2) – Transaction code description for transaction codes that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC12` (NUMBER) – This is the tax percentage for the transaction code that has the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC13` (NUMBER) – This is the tax percentage for the transaction code that has the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC14` (NUMBER) – This is the tax percentage for the transaction code that has the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC15` (NUMBER) – This is the tax percentage for the transaction code that has the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC16` (NUMBER) – This is the tax percentage for the transaction code that has the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC17` (NUMBER) – This is the tax percentage for the transaction code that has the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC18` (NUMBER) – This is the tax percentage for the transaction code that has the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC19` (NUMBER) – This is the tax percentage for the transaction code that has the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX_PERC20` (NUMBER) – This is the tax percentage for the transaction code that has the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `VAT11_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT12_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT13_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT14_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT15_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT16_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT17_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT18_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT19_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT20_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT11_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT12_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT13_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT14_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT15_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT16_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT17_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT18_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT19_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT11_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT12_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT13_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT14_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT15_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT16_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT17_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT18_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT19_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `VAT20_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_VATAMT11` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT12` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT13` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT14` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT15` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT16` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT17` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT18` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT19` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATAMT20` (NUMBER) – Total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT11` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT12` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT13` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT14` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT15` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT16` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT18` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT19` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATEUROAMT20` (NUMBER) – Euro-Equivalent total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT11` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT12` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT13` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT14` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT15` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT16` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT17` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT18` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT19` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_VATPARALLELAMT20` (NUMBER) – Parallel equivalent total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `NET11_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET12_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET13_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET14_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET15_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET16_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET17_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET18_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET19_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET20_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET12_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET13_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET14_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET15_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET16_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET17_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET18_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET19_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET20_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET11_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET12_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET13_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET14_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET15_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET16_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET17_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET18_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET19_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `NET20_AMTPARALLEL` (VARCHAR2) – Parallel equivalent total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_NETAMT11` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT12` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT13` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT14` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT18` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT19` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETAMT20` (NUMBER) – Total of the NET_AMOUNT column for this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT11` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT12` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT13` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT14` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT15` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT16` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT17` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT18` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT19` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETEUROAMT20` (NUMBER) – Euro-Equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT11` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT12` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT13` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT14` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT15` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT16` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT17` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT18` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT19` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_NETPARALLELAMT20` (NUMBER) – Parallel equivalent total of the NET_AMOUNT in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XVAT12_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT13_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT14_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT15_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT16_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT17_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT18_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT19_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT20_AMT` (VARCHAR2) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT11_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT12_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT13_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT14_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT15_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT16_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT17_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT18_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT19_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XVAT20_AMTEURO` (VARCHAR2) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `DIRECT_XVATAMT11` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT12` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT13` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT14` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT15` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT16` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT18` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT19` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATAMT20` (NUMBER) – Total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT11` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT12` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT13` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT14` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT15` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT16` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT17` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT18` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT19` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `DIRECT_XVATEUROAMT20` (NUMBER) – Euro-Equivalent total of the Taxes in this folio in other resorts, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a number.
+- `XNET11_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET12_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET13_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET14_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET15_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET16_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET17_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET18_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+- `XNET19_AMT` (VARCHAR2) – Total of the NET_AMOUNT column for this folio in other resorts, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table formatted as a string.
+
+## Synonyms
+- opera (weight 4.789999999999991)

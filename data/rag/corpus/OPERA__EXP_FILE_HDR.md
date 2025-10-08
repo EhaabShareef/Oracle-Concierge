@@ -1,0 +1,72 @@
+# OPERA.EXP_FILE_HDR
+
+## Columns
+- `EXP_FILE_ID` (NUMBER) **NOT NULL** – Primary  Export File Id.
+- `FILE_TYPE` (VARCHAR2) **NOT NULL** – Export File Type
+- `FILE_GROUP_ID` (VARCHAR2) **NOT NULL** – Group Id to know which group the file belongs
+- `RESORT` (VARCHAR2) – The property that the record belongs to
+- `FILE_TYPE_DESC` (VARCHAR2) – Description of the file type
+- `PROGRAM_NAME` (VARCHAR2) – Name of the program , the file belongs
+- `COMPANY` (VARCHAR2) – Name of the Company
+- `SOURCE_VIEW_CODE` (VARCHAR2) – Source View Name
+- `FILE_NAME` (VARCHAR2) – Name of the file
+- `WHERE_CLAUSE` (VARCHAR2) – Where clause for the file to select data form the Source View
+- `RUN_IN_NA_YN` (VARCHAR2) – Should this export be run in Night Audit
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `INACTIVE_YN` (VARCHAR2) – Active or not
+- `ZIP_FILE_LOC` (VARCHAR2) – Zip file location or path
+- `ZIP_FILE_NAME` (VARCHAR2) – Zip file name
+- `PRE_EXP_PROC` (VARCHAR2) – Name of the procedure to run prior to run the export
+- `POST_EXP_PROC` (VARCHAR2) – Name of the procedure to run post export
+- `PARAMETER_FORM` (VARCHAR2) – Indicates which parameter form should be called before export data is generated.
+- `BATCH_SEQ` (NUMBER) – Internal
+- `ADD_NEWLINE_YN` (VARCHAR2) – Add new line character after every row of data generated.
+- `NA_FREQUENCY` (VARCHAR2) – The frequency at which export should be generated. Eg. Nightly, End of Month or End of Year
+- `ALWAYS_HDRFOOTER_YN` (VARCHAR2) – Indicates if Export header and footer should always be created even if no data is generated.
+- `FTP_UPLOAD_YN` (VARCHAR2) – Export file has to be uploaded automatically by OXI to FTP site
+- `UPLOAD_TYPE` (VARCHAR2) – Type of FTP upload. Can be DCO,REV,FOLIO,PA or PS
+- `OXI_INTERFACE_ID` (VARCHAR2) – Interface ID from OXI, required if upload_type is not available. A valid OXI interface is required to upload to FTP
+- `HTTP_UPLOAD_YN` (VARCHAR2) – Export file has to be uploaded automatically by IAS to HTTP site.
+- `HTTP_ADDRESS` (VARCHAR2) – URL address of HTTP server which received export file.
+- `COMPONENT_EXPORT_YN` (VARCHAR2) – Indicates if this export contains export components.
+- `PARENT_ID` (NUMBER) – If this export is an export component, this column will contain the exp_file_id of the parent export.
+- `EXPORT_SEQUENCE` (NUMBER) – Sequence of running the export.
+- `APPEND_TO_FILE_YN` (VARCHAR2) – Indicates if the data should be appended to an existing file.
+- `TRANSFER_METHOD` (VARCHAR2) – Protocol used to upload the export file to HTTP server.
+- `SOAP_ACTION` (VARCHAR2) – Soap Action information if SOAP protocol is used to upload the export file.
+- `XML_YN` (VARCHAR2) – Indicates if the export is an XML file
+- `XML_DOC_NAME` (VARCHAR2) – Main tag for the xml document
+- `AUTO_EXPORT_YN` (VARCHAR2) – Configure Auto Export YN
+- `SFTP_YN` (VARCHAR2) – SFTP Y/N
+- `ENCRYPT_TYPE` (VARCHAR2) – Encryption Type.
+- `ENCRYPT_KEY` (VARCHAR2) – Encryption Key.
+- `LOG_LEVEL` (NUMBER) – Internal
+- `EXPORT_TYPE` (VARCHAR2) – Internal Column. Used to map this export to the iteration export type in the exp_iterations table.
+- `LARGE_REC_LENGTH_YN` (VARCHAR2) – Indicates if this export contains records where the data length can exceed 4k
+- `XML_ENCODING` (VARCHAR2) – For XML exports this allows to add the encoding attribute to the <?xml?> file header.
+- `XML_PROCESSING_INSTRUCTIONS` (VARCHAR2) – For XML exports the allows for additional processing instructions to the XML file header if needed.
+- `XML_DOCUMENT_TYPE_NAME` (VARCHAR2) – For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)
+- `XML_DOCUMENT_TYPE_SYSID` (VARCHAR2) – For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)
+- `XML_DOCUMENT_TYPE_PUBID` (VARCHAR2) – For XML exports this defines the optional document type name (<!DOCTYPE _doc_type_name SYSTEM "_system_id_" PUBLIC "_public_id_">)
+- `MULTI_PROPERTY_YN` (VARCHAR2) – Multi-property Export ?
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `PRE_DEFINED_DELIVERY_ID` (NUMBER) – EXP_FILE_ID of the pre-defined delivery method.
+- `SENSITIVE_YN` (VARCHAR2) – Indicates if this Export contains PII data.
+- `FILE_LOCATION` (VARCHAR2) – Location or Path of the file
+- `COL_SEPERATOR` (VARCHAR2) – Column seperatot of the export file
+- `FILE_EXTENSION` (VARCHAR2) – Extension of the file
+- `COMPRESSDATA_YN` (VARCHAR2) – Compress Data yes or no flag
+- `NA_WHEN_TO_EXPORT` (VARCHAR2) – Day of the week, when the export routine is run in the night audit and the NA_FREQUENCY is set to 'Day of Week'.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.EXP_FILE_DTL.EXP_FILE_ID **constraint** OPERA.EXP_FILE_HDR.EXP_FILE_ID (confidence 0.9)
+- OPERA.EXP_DATA_HDR.EXP_FILE_ID **constraint** OPERA.EXP_FILE_HDR.EXP_FILE_ID (confidence 0.9)
+- OPERA.EXP_FILE_DELIVERY.EXP_FILE_ID **constraint** OPERA.EXP_FILE_HDR.EXP_FILE_ID (confidence 0.9)
+- OPERA.EXP_FILE_HDR_RESORT.EXP_FILE_ID **constraint** OPERA.EXP_FILE_HDR.EXP_FILE_ID (confidence 0.9)
+- OPERA.EXP_PARAMETERS.EXP_FILE_ID **constraint** OPERA.EXP_FILE_HDR.EXP_FILE_ID (confidence 0.9)

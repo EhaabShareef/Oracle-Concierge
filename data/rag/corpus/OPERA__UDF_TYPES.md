@@ -1,0 +1,26 @@
+# OPERA.UDF_TYPES
+
+## Columns
+- `TABLE_NAME` (VARCHAR2) **NOT NULL**
+- `UDF_TYPE` (VARCHAR2) **NOT NULL**
+- `DESCRIPTION` (VARCHAR2)
+- `ATTRIBUTE_TYPE` (VARCHAR2)
+- `ATTRIBUTE_VERIFIED` (VARCHAR2)
+- `MULTIPLE_YN` (VARCHAR2)
+- `INACTIVE_DATE` (DATE)
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `ORDER_BY` (NUMBER) – The order in which records should be displayed
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – ASP Chain Code.
+- `UDF_CATEGORY` (VARCHAR2) **NOT NULL** – Category to which udf_type belongs to.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.UDF_ATTRIBUTES.TABLE_NAME **constraint** OPERA.UDF_TYPES.TABLE_NAME (confidence 0.9)
+- OPERA.UDF_ATTRIBUTES.UDF_TYPE **constraint** OPERA.UDF_TYPES.UDF_TYPE (confidence 0.9)
+- OPERA.UDF_ATTRIBUTES.UDF_CATEGORY **constraint** OPERA.UDF_TYPES.UDF_CATEGORY (confidence 0.9)
+- OPERA.UDF_ATTRIBUTES.CHAIN_CODE **constraint** OPERA.UDF_TYPES.CHAIN_CODE (confidence 0.9)

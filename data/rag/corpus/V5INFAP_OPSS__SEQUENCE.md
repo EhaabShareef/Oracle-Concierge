@@ -1,0 +1,8 @@
+# V5INFAP_OPSS.SEQUENCE
+
+## Columns
+- `SEQ_NAME` (VARCHAR2) **NOT NULL**
+- `SEQ_COUNT` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,17 @@
+# OPERA.QAS_SETUP
+
+## Columns
+- `COUNTRY_CODE` (VARCHAR2) **NOT NULL**
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `ISO_COUNTRY_CODE` (VARCHAR2) **NOT NULL**
+- `ADDRESS1` (VARCHAR2)
+- `ADDRESS2` (VARCHAR2)
+- `ADDRESS3` (VARCHAR2)
+- `CITY` (VARCHAR2)
+- `STATE` (VARCHAR2)
+- `ZIP_CODE` (VARCHAR2)
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – ASP chain code.
+- `BARCODE` (VARCHAR2) – The return position of postal barcode for the address.
+
+## Synonyms
+- opera (weight 4.789999999999991)

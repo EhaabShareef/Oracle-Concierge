@@ -1,0 +1,166 @@
+# OPERA.FOLIO_TAX_JRNL
+
+## Columns
+- `BUSINESS_DATE` (DATE) – Business Date.
+- `BILL_NO` (NUMBER) – The value of the field BILL_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `BILL_GENERATION_DATE` (DATE) – Date on which the bill number is generated.
+- `NAME_ID` (NUMBER) – The internal identification number for the guest  to which this record applies.
+- `RESV_NAME_ID` (NUMBER) – The internal identification number for the reservation to which this record applies.
+- `ROOM` (VARCHAR2) – Room Number to which this record applies.
+- `REVISION_NO` (NUMBER) – The value of the field REVISION_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `FOLIO_VIEW` (NUMBER) – The Window number of the folio to which this record applies.
+- `TOT_REV_TAXABLE` (NUMBER) – Total revenue amount that is taxable.
+- `TOT_NONREV_TAXABLE` (NUMBER) – Total non revenue amount that is not taxable.
+- `TOT_REV_NONTAXABLE` (NUMBER) – Total revenue amount that is non taxable.
+- `TOT_NONREV_NONTAXABLE` (NUMBER) – Total non revenue amount that is non taxable.
+- `DEPOSIT` (NUMBER) – Total deposits.
+- `CASHPAY` (NUMBER) – Total paid in cash.
+- `CCPAY` (NUMBER) – Total paid in the form of credit cards.
+- `CLPAY` (NUMBER) – The amount that has been paid using direct bill.
+- `PAIDOUT` (NUMBER) – Total paid outs.
+- `TOTAL_NET` (NUMBER) – Total net amount.
+- `TOTAL_GROSS` (NUMBER) – Total gross amount.
+- `TOTAL_NONTAXABLE` (NUMBER) – Total non taxable amount.
+- `TAX1_AMT` (NUMBER) – Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX2_AMT` (NUMBER) – Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX3_AMT` (NUMBER) – Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX4_AMT` (NUMBER) – Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX5_AMT` (NUMBER) – Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX6_AMT` (NUMBER) – Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX7_AMT` (NUMBER) – Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX8_AMT` (NUMBER) – Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `TAX9_AMT` (NUMBER) – Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `NET1_AMT` (NUMBER) – Net1 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET2_AMT` (NUMBER) – Net2 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET3_AMT` (NUMBER) – Net3 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET4_AMT` (NUMBER) – Net4 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET5_AMT` (NUMBER) – Net5 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET6_AMT` (NUMBER) – Net6 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET7_AMT` (NUMBER) – Net7 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET8_AMT` (NUMBER) – Net8 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET9_AMT` (NUMBER) – Net9 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `NET10_AMT` (NUMBER) – Net10 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `RESORT` (VARCHAR2) – Property this record belongs to.
+- `ASSOCIATED_BILL_NO` (VARCHAR2) – Associated Bill numbers.
+- `NAME_TAX_TYPE` (VARCHAR2) – Name tax type of the payee profile.
+- `PAYEE_NAME_ID` (NUMBER) – Name ID of the payee.
+- `INVOICE_NO` (NUMBER) – Invoice number.
+- `INSERT_USER` (NUMBER) – User that created this record.
+- `INSERT_DATE` (DATE) – Date this record was created.
+- `UPDATE_USER` (NUMBER) – User that modified this record.
+- `UPDATE_DATE` (DATE) – Date this record was modified.
+- `FOLIO_TYPE` (VARCHAR2) – Folio Type This would be valid only for some countries who use folio_tax setup.
+- `BILL_START_DATE` (DATE) – Date of the first charge in the bill.
+- `COMPRESS_BILL_NO` (VARCHAR2) – To store the Compressed Bill No. and Converted Bill number information.
+- `FOLIO_NO` (NUMBER) – Internal number to represent the folio window.
+- `ACCOUNT_CODE` (NUMBER) – Internal number to represent the AR account.
+- `CL_TRX_NO` (NUMBER) – Internal number given to the direct bill payment in financial_transactions.
+- `CASHIER_ID` (NUMBER) – Cashier ID.
+- `BILL_PAYMENT_TRX_NO` (NUMBER) – This is to represent the Latest trx_no of payment. This is significant only for the front office operations (Advance bill, Checkout, Passerby, Interim bill).
+- `STATUS_FLAG` (VARCHAR2) – Status flag for currenct record.  U=Update, D=Delete
+- `XTAX1_AMT` (NUMBER) – Total tax1 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX2_AMT` (NUMBER) – Total tax2 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX3_AMT` (NUMBER) – Total tax3 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX4_AMT` (NUMBER) – Total tax4 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX5_AMT` (NUMBER) – Total tax5 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX6_AMT` (NUMBER) – Total tax6 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX7_AMT` (NUMBER) – Total tax7 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX8_AMT` (NUMBER) – Total tax8 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX9_AMT` (NUMBER) – Total tax9 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XTAX10_AMT` (NUMBER) – Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `XNET1_AMT` (NUMBER) – Net1 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET2_AMT` (NUMBER) – Net2 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET3_AMT` (NUMBER) – Net3 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET4_AMT` (NUMBER) – Net4 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET5_AMT` (NUMBER) – Net5 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET6_AMT` (NUMBER) – Net6 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET7_AMT` (NUMBER) – Net7 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET8_AMT` (NUMBER) – Net8 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET9_AMT` (NUMBER) – Net9 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `XNET10_AMT` (NUMBER) – Net10 amount of the transaction for which the tax1 code is attached as one of the taxes.
+- `COLL_TAX1` (NUMBER) – Total Tax 1 value of the collection agent.
+- `COLL_TAX2` (NUMBER) – Total Tax 2 value of the collection agent.
+- `COLL_TAX3` (NUMBER) – Total Tax 3 value of the collection agent.
+- `STATUS` (VARCHAR2) – Status of the Bill O=	OKC=	CancelledV=	VoidCOMP=	CompressedD= 	DepositRFinRFF=	Turn ricevuta fiscala to Fattura.
+- `QUEUE_NAME` (VARCHAR2) – Name of the printer queue.
+- `FISCAL_BILL_CHECK_DIGIT` (NUMBER) – Check Digit for the Fiscal Bill No.
+- `BILL_GENERATION_TIME` (VARCHAR2) – Time which the bill number is generated.
+- `POSTIT_YN` (VARCHAR2) – Indicates whether this is a transaction generated from PostIt.
+- `POSTIT_NO` (NUMBER) – Internal sequence number for the PostIt transaction.
+- `TERMINAL` (VARCHAR2) – Workstation ID which generated this bill.
+- `FISCAL_UNIT_CONTROL_CODE` (VARCHAR2) – Control Code returned by the Fiscal Printer Unit.
+- `FOLIO_ATTACHMENT_LINK_ID` (NUMBER) – Links to LINKED_ATTACHMENTS view.
+- `FOLIO_ATTACHMENT_STATUS` (NUMBER) – Status of folio attachment.
+- `CREDIT_BILL_GENERATED_YN` (VARCHAR2) – Indicates if a credit bill has been generated for this folio.
+- `SYSTEM_DATE` (DATE) – Stores system date and time of transaction.
+- `JRNL_BUSINESS_DATE` (DATE) – Stores current business date.
+- `SIGNATURE_HASH` (VARCHAR2) – Digital Signature of the folio.
+- `LAST_SIGNATURE_HASH` (VARCHAR2) – The last digital signature used to generate the signature_hash of the folio.
+- `SIGNATURE_KEY_VERSION` (VARCHAR2) – The version number of the private/public key used to generate the signature.
+- `FOLIO_ADDRESS` (VARCHAR2) – Folio Full Address.
+- `FOLIO_ADDRESS_CORRECTED_YN` (VARCHAR2) – Indicates if the folio header was corrected.
+- `TAX11_AMT` (NUMBER) – Total tax11 amount, extension to the existing tax amounts.
+- `TAX12_AMT` (NUMBER) – Total tax12 amount, extension to the existing tax amounts.
+- `TAX13_AMT` (NUMBER) – Total tax13 amount, extension to the existing tax amounts.
+- `TAX14_AMT` (NUMBER) – Total tax14 amount, extension to the existing tax amounts.
+- `TAX15_AMT` (NUMBER) – Total tax15 amount, extension to the existing tax amounts.
+- `TAX16_AMT` (NUMBER) – Total tax16 amount, extension to the existing tax amounts.
+- `TAX17_AMT` (NUMBER) – Total tax17 amount, extension to the existing tax amounts.
+- `TAX18_AMT` (NUMBER) – Total tax18 amount, extension to the existing tax amounts.
+- `TAX19_AMT` (NUMBER) – Total tax19 amount, extension to the existing tax amounts.
+- `TAX20_AMT` (NUMBER) – Total tax20 amount, extension to the existing tax amounts.
+- `NET11_AMT` (NUMBER) – Net11 amount of the transaction for which the tax11 code is attached as one of the taxes.
+- `NET12_AMT` (NUMBER) – Net12 amount of the transaction for which the tax12 code is attached as one of the taxes.
+- `NET13_AMT` (NUMBER) – Net13 amount of the transaction for which the tax13 code is attached as one of the taxes.
+- `NET14_AMT` (NUMBER) – Net14 amount of the transaction for which the tax14 code is attached as one of the taxes.
+- `NET15_AMT` (NUMBER) – Net15 amount of the transaction for which the tax15 code is attached as one of the taxes.
+- `NET16_AMT` (NUMBER) – Net16 amount of the transaction for which the tax16 code is attached as one of the taxes.
+- `NET17_AMT` (NUMBER) – Net17 amount of the transaction for which the tax17 code is attached as one of the taxes.
+- `NET18_AMT` (NUMBER) – Net18 amount of the transaction for which the tax18 code is attached as one of the taxes.
+- `NET19_AMT` (NUMBER) – Net19 amount of the transaction for which the tax19 code is attached as one of the taxes.
+- `NET20_AMT` (NUMBER) – Net20 amount of the transaction for which the tax20 code is attached as one of the taxes.
+- `XTAX11_AMT` (NUMBER) – Total tax11 amount, extension to the existing xtax amounts.
+- `XTAX12_AMT` (NUMBER) – Total tax12 amount, extension to the existing xtax amounts.
+- `XTAX13_AMT` (NUMBER) – Total tax13 amount, extension to the existing xtax amounts.
+- `XTAX14_AMT` (NUMBER) – Total tax14 amount, extension to the existing xtax amounts.
+- `XTAX15_AMT` (NUMBER) – Total tax15 amount, extension to the existing xtax amounts.
+- `XTAX16_AMT` (NUMBER) – Total tax16 amount, extension to the existing xtax amounts.
+- `COLL_TAX5` (NUMBER) – Total Tax 5 value of the collection agent.
+- `FISCAL_BILL_NO` (VARCHAR2) – Bill Number returned by Fiscal Printer.
+- `XNET11_AMT` (NUMBER) – Net11 amount, extension to the existing xnet amounts.
+- `XNET12_AMT` (NUMBER) – Net12 amount, extension to the existing xnet amounts.
+- `XNET13_AMT` (NUMBER) – Net13 amount, extension to the existing xnet amounts.
+- `XNET14_AMT` (NUMBER) – Net14 amount, extension to the existing xnet amounts.
+- `XNET15_AMT` (NUMBER) – Net15 amount, extension to the existing xnet amounts.
+- `XNET16_AMT` (NUMBER) – Net16 amount, extension to the existing xnet amounts.
+- `XNET17_AMT` (NUMBER) – Net17 amount, extension to the existing xnet amounts.
+- `XNET18_AMT` (NUMBER) – Net18 amount, extension to the existing xnet amounts.
+- `XNET19_AMT` (NUMBER) – Net19 amount, extension to the existing xnet amounts.
+- `XNET20_AMT` (NUMBER) – Net20 amount, extension to the existing xnet amounts.
+- `SEQ_NO` (NUMBER) – Unique sequence number. Used to identify the current folio tax record.
+- `VOID_REASON` (VARCHAR2) – This column will store the reason for voiding the folio.
+- `TRANSACT_SIGNATURE_HASH` (VARCHAR2) – Signature hash for Transaction Totals.
+- `TRANSACT_LAST_SIGNATURE_HASH` (VARCHAR2) – Last Signature for Transaction Totals.
+- `TRANSACT_SIGNATURE_KEY_VERSION` (VARCHAR2) – Signature key version for Transaction Totals.
+- `DAILY_RUNNING_TOTAL` (NUMBER) – Daily running total.
+- `PERPETUAL_AMOUNT` (NUMBER) – Perpetual Amount.
+- `REAL_PERPETUAL_AMOUNT` (NUMBER) – Real perpetual amount at the time of generating the bill.
+- `FISCAL_BILL_GENERATION_DATE` (DATE) – Fiscal Bill Generation Date received from Fiscal device.
+- `FISCAL_BILL_GENERATION_TIME` (VARCHAR2) – Fiscal Bill Generation Time received from Fiscal device.
+- `GUID` (RAW) – Unique Row Identifier.
+- `PARTNER_FISCAL_FOLIO_STATUS` (VARCHAR2) – Stores the fiscal folio status for the partner system. Possible values: OFFLINE, IN PROGRESS, COMPLETED, REJECTED or WARNING.
+- `TRX_SERVICE_TYPE` (VARCHAR2) – Identify the service type of a folio, e.g. G=Goods, S=Services. If populated then all transactions included in the folio will be of the same service type.
+- `XTAX19_AMT` (NUMBER) – Total tax19 amount, extension to the existing xtax amounts.
+- `XTAX20_AMT` (NUMBER) – Total tax20 amount, extension to the existing xtax amounts.
+- `CLARPAY` (NUMBER) – This is to store amount posted from AR for a bill. In this case CLPAY will not have value if the bill is generated in AR.
+- `TAX_ID` (VARCHAR2) – Tax ID of the payee profile. This has been added to this table as this can be entered by the user at the time of payment and can change the value each time they enter. The same change would be reflected in the name table for that profile.
+- `COLL_TAX4` (NUMBER) – Total Tax 4 value of the collection agent.
+- `PALM_VIDEO_FLAG` (VARCHAR2) – Indicator to identify if the bill was generated from Video checkout or PALM.  (V->Video  P->PALM).
+- `XTAX17_AMT` (NUMBER) – Total tax17 amount, extension to the existing xtax amounts.
+- `XTAX18_AMT` (NUMBER) – Total tax18 amount, extension to the existing xtax amounts.
+- `TAX10_AMT` (NUMBER) – Total tax10 amount. Tax1 thru Tax10 are the codes that can be given to 10 different tax transaction codes in the setup.
+- `ADDRESSEE_NAME_ID` (NUMBER) – Internal Name ID for the Addressee used for the Addressee Functionality. (refers to NAME table)
+- `OPERA_FISCAL_FOLIO_STATUS` (VARCHAR2) – This coulumn is used to store the status of Fiscal Folio /Payload Generation. The values will be SUCCESS - Payload has been sent successfully, OFFLINE - User confirmed to generate Offline Folio i.e. Folio will be generated but Fiscal Folio/Payload not generated, FAILURE - User do not want to create OFFLINE FOLIO but as FISCAL service is not available so the status is FAILURE i.e. in this case VOID Folio generated with FAILURE Fiscal Folio Status, BLANK/NULL - Fiscal Printing is turned off or Past data after the upgrade.
+
+## Synonyms
+- opera (weight 4.789999999999991)

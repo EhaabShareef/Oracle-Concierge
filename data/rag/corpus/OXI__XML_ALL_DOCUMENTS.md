@@ -1,0 +1,9 @@
+# OXI.XML_ALL_DOCUMENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `DOCUMENT` (XML_DOCUMENT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

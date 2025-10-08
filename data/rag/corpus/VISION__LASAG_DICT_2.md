@@ -1,0 +1,10 @@
+# VISION.LASAG_DICT_2
+
+## Columns
+- `CODE` (VARCHAR2) **NOT NULL**
+- `TRANS_ID` (NUMBER)
+- `BLOCK` (NUMBER)
+- `DESCRIPTION` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OXI.XHG_ISSUE_AWARD_REQUEST_TABLE
+
+> XML Element: [IssueAwardRequest].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `ISSUE_AWARD_REQUEST` (XHG_ISSUE_AWARD_REQUEST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

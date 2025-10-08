@@ -1,0 +1,10 @@
+# OXI.XGP_CREATE_PROFILE_TABLE
+
+> XML Element: [CreateProfile].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `CREATE_PROFILE` (XGP_CREAT_PROFI_REQUE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,13 @@
+# V5INFAP_WLS.BEAUPC
+
+## Columns
+- `DOMN` (VARCHAR2) **NOT NULL**
+- `REALMN` (VARCHAR2) **NOT NULL**
+- `CREDN` (VARCHAR2) **NOT NULL**
+- `CTS` (TIMESTAMP(6))
+- `PN` (VARCHAR2)
+- `PP` (BLOB)
+- `MTS` (TIMESTAMP(6))
+
+## Synonyms
+- opera (weight 4.789999999999991)

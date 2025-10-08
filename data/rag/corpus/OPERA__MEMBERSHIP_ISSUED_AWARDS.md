@@ -1,0 +1,78 @@
+# OPERA.MEMBERSHIP_ISSUED_AWARDS
+
+## Columns
+- `ISSUED_AWARD_ID` (NUMBER) **NOT NULL** – PK of the table.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Membership Type.
+- `AWARD_TYPE` (VARCHAR2) **NOT NULL** – Award which is issued.
+- `MEMBERSHIP_LEVEL` (VARCHAR2)
+- `MEMBERSHIP_ID` (NUMBER) **NOT NULL** – FK to the memberships table.
+- `MEMBERSHIP_CARD_NO` (VARCHAR2) – Membership Card Number.
+- `PMS_RESV_NO` (VARCHAR2) – Link to the property reservation number.
+- `RESORT` (VARCHAR2) – Property where award is consumed.
+- `CRS_BOOK_NO` (VARCHAR2) – Link to the central reservation number.
+- `AWARD_STATUS` (VARCHAR2) – Current status of the award.
+- `DATE_AWARDED` (DATE) – Date when award was issued.
+- `AWARD_SOURCE` (VARCHAR2) – Origin of the award.
+- `DATE_OF_EXPIRY` (DATE) – Date when award is going to expire.
+- `CONSUMPTION_DATE` (DATE) – Date the award was consumed.
+- `POINTS_REQUIRED` (NUMBER) – Number of points required by the award.
+- `RATE_CODE` (VARCHAR2)
+- `CANCELLATION_NUMBER` (VARCHAR2)
+- `ARRIVAL_DATE` (DATE)
+- `DEPARTURE_DATE` (DATE)
+- `MEMBERSHIP_AWARD_ID` (NUMBER)
+- `ROOM_LABEL` (VARCHAR2)
+- `FROM_ROOM_LABEL` (VARCHAR2)
+- `TO_ROOM_LABEL` (VARCHAR2)
+- `PRODUCT` (VARCHAR2)
+- `AWARD_CANCELLATION_NO` (NUMBER)
+- `STAY_RECORD_ID` (NUMBER) – Internal stay record number.
+- `AUTO_CONSUMED_YN` (VARCHAR2) – Should award be auto consumed when.
+- `AWARD_CONSUMED_YN` (VARCHAR2) – Flag to indicate that award has been consumed.
+- `ISSUED_MANUALLY_YN` (VARCHAR2) – Issued Manually?
+- `AWARD_CANCEL_DATE` (DATE) – When award was cancelled.
+- `CANCEL_PENALTY_DAYS` (NUMBER)
+- `CANCEL_PENALTY_POINTS` (NUMBER)
+- `STATEMENT_ID` (NUMBER) – Internal statement number.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `MEMBER_STATEMENT_ID` (NUMBER) – Member statement ID.
+- `STAY_DATE` (DATE) – Stay date for which award is used.
+- `AWARD_VALUE` (NUMBER) – Value of the award in central currency.
+- `CANCEL_STATEMENT_ID` (NUMBER) – Internal statement number.
+- `CANCEL_MEMBER_STATEMENT_ID` (NUMBER) – Member statement ID.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `TRX_NO` (NUMBER) – Transaction no.
+- `EXT_TRX_NO` (VARCHAR2) – External system transaction no.
+- `TRX_CODE` (VARCHAR2) – Transaction code.
+- `REDEEMED_CENTRAL_AMOUNT` (NUMBER) – Amount value redeemed.(central/OCIS currency)
+- `EXCHANGE_RATE_TYPE` (VARCHAR2) – Type of exchange rate used.
+- `COMMENTS` (VARCHAR2) – Comments.
+- `BILLING_GROUP` (VARCHAR2) – Billing group attached to award when issued.
+- `CANCEL_POLICY_TYPE` (VARCHAR2) – Type of cancel policy.
+- `NUMBER_OF_NIGHTS` (NUMBER) – Number of nights cancel policy is applicable.
+- `AWARD_VOUCHER_NO` (VARCHAR2) – Global voucher no for award.
+- `PTS_SCH_CODE` (VARCHAR2) – Schedule code.
+- `LOCAL_RESV_NAME_ID` (NUMBER) – Local schema resv name id.
+- `FROM_ROOM_LABEL_NAME` (VARCHAR2) – Used when award is based on upgrade of room. Indicates the room label from which upgrade took place.
+- `TO_ROOM_LABEL_NAME` (VARCHAR2) – Used when award is based on upgrade of room. Indicates the room label to which upgrade took place.
+- `PMS_CURRENCY_CODE` (VARCHAR2) – Property currency code.
+- `CENTRAL_CURRENCY_CODE` (VARCHAR2) – Central/OCIS currency code.
+- `EXCHANGE_RATE` (NUMBER) – Exchange rate used.
+- `INV_ROOM_CATEGORY` (VARCHAR2) – The room category which is valid for this property.
+- `REDEEMED_LOCAL_AMOUNT` (NUMBER) – Amount value redeemed.
+- `TOTAL_CENTRAL_AMOUNT` (NUMBER) – Total amount.(central/OCIS currency)
+- `ACTUAL_CANCEL_POINTS` (NUMBER)
+- `TOTAL_LOCAL_AMOUNT` (NUMBER) – Total amount.
+- `ROOM_LABEL_NAME` (VARCHAR2) – Room label when award is based on rate. Indicates what room category was used with rate code.
+- `NAME_ID` (NUMBER) **NOT NULL** – FK to name. Indicates which profile has been issued this award.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_ISSUED_AWARDS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_AWARDS.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_ISSUED_AWARDS.AWARD_TYPE **constraint** OPERA.MEMBERSHIP_AWARDS.AWARD_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_ISSUED_AWARDS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_AWARDS.CHAIN_CODE (confidence 0.9)

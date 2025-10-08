@@ -1,0 +1,10 @@
+# OXI.XAO_APPLY_SETTLE_CREDIT_TABLE
+
+> XML Element: [ApplySettlementCredit].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `APPLY_SETTLE_CREDIT` (XAO_APPLY_SETTL_CREDI_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

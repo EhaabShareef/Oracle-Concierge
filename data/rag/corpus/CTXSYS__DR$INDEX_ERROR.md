@@ -1,0 +1,10 @@
+# CTXSYS.DR$INDEX_ERROR
+
+## Columns
+- `ERR_IDX_ID` (NUMBER)
+- `ERR_TIMESTAMP` (DATE)
+- `ERR_TEXTKEY` (VARCHAR2)
+- `ERR_TEXT` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

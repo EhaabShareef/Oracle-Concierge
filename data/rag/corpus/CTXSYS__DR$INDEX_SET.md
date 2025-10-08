@@ -1,0 +1,9 @@
+# CTXSYS.DR$INDEX_SET
+
+## Columns
+- `IXS_ID` (NUMBER) **NOT NULL**
+- `IXS_OWNER#` (NUMBER) **NOT NULL**
+- `IXS_NAME` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

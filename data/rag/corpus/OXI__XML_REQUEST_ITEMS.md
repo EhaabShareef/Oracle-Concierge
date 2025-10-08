@@ -1,0 +1,9 @@
+# OXI.XML_REQUEST_ITEMS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `REQUEST_ITEM` (XML_REQUEST_ITEM)
+
+## Synonyms
+- opera (weight 4.789999999999991)

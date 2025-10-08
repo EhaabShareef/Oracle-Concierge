@@ -1,0 +1,16 @@
+# OXI.V6_GE_ITMA
+
+## Columns
+- `ID_ORG` (VARCHAR2)
+- `NAME_ORG` (VARCHAR2)
+- `ITMC_LNK_ORG` (VARCHAR2)
+- `ITM_LNK_ORG` (VARCHAR2)
+- `SETUP_ORG` (NUMBER)
+- `SETDOWN_ORG` (NUMBER)
+- `ID1` (NUMBER)
+- `ID2` (NUMBER)
+- `ID3` (NUMBER)
+- `ID4` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

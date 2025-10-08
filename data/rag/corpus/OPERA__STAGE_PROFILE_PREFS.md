@@ -1,0 +1,19 @@
+# OPERA.STAGE_PROFILE_PREFS
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to.
+- `RESORT_NAME_ID` (VARCHAR2) **NOT NULL**
+- `PREFERENCE_TYPE` (VARCHAR2) **NOT NULL**
+- `PREFERENCE_VALUE` (VARCHAR2) **NOT NULL**
+- `REQUESTCOMMENTS` (VARCHAR2)
+- `VALID_YN` (VARCHAR2)
+- `ERROR_DESC` (VARCHAR2)
+- `RESORT_PREF` (VARCHAR2)
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.STAGE_PROFILE_PREFS.RESORT **constraint** OPERA.STAGE_PROFILES.RESORT (confidence 0.9)
+- OPERA.STAGE_PROFILE_PREFS.RESORT_NAME_ID **constraint** OPERA.STAGE_PROFILES.RESORT_NAME_ID (confidence 0.9)

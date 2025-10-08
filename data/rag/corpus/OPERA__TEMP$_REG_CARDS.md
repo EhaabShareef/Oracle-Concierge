@@ -1,0 +1,568 @@
+# OPERA.TEMP$_REG_CARDS
+
+## Columns
+- `UDFC33` (VARCHAR2)
+- `UDFC30` (VARCHAR2)
+- `UDFC31` (VARCHAR2)
+- `UDFC32` (VARCHAR2)
+- `SESSION_ID` (NUMBER)
+- `SORT_ORDER` (NUMBER)
+- `ADDRESSEE_ADDRESS2` (VARCHAR2) – Addressee Address 2.
+- `ADDRESSEE_CITY` (VARCHAR2) – Addressee City.
+- `ADDRESSEE_STATE` (VARCHAR2) – Addressee State.
+- `ADDRESSEE_ZIP_CODE` (VARCHAR2) – Addressee Postal Code.
+- `ADDRESSEE_COUNTRY` (VARCHAR2) – Addressee Country Code.
+- `TITLE` (VARCHAR2)
+- `DEPARTURE_DATE` (VARCHAR2)
+- `ARRIVAL_COMMENTS` (VARCHAR2)
+- `FULL_ADDRESS` (VARCHAR2)
+- `ADDRESSEE_FIRST_NAME` (VARCHAR2) – Addressee First Name.
+- `ADDRESSEE_LAST_NAME` (VARCHAR2) – Addressee Last Name.
+- `RESERVATION_MADE_DATE` (VARCHAR2)
+- `ARRIVAL_DATE` (VARCHAR2)
+- `HISTORY_TOTAL_ARRIVALS` (NUMBER)
+- `ARRIVAL_TRANSPORT_TYPE` (VARCHAR2)
+- `NO_ROOMS` (NUMBER)
+- `RESERVATION_TYPE` (VARCHAR2)
+- `RATE_CODE_DESCRIPTION` (VARCHAR2)
+- `OCCUPATION` (VARCHAR2)
+- `CONTACT_NAME` (VARCHAR2)
+- `RESORT_CURRENCY_CODE` (VARCHAR2)
+- `CURRENCY_CODE` (VARCHAR2)
+- `RESORT_CURRENCY_SYMBOL` (VARCHAR2)
+- `CUSTOM_MESSAGE` (VARCHAR2)
+- `CONFIRMATION_NO` (VARCHAR2)
+- `RESERVATION_STATUS` (VARCHAR2)
+- `TODAY_DATE_USA` (VARCHAR2)
+- `DEPARTURE_COMMENTS` (VARCHAR2)
+- `DEPARTURE_TIME` (VARCHAR2)
+- `DEPARTURE_TRANSPORT_TYPE` (VARCHAR2)
+- `SPOUSE_NAME` (VARCHAR2)
+- `RESERVATION_CLERK` (VARCHAR2)
+- `NO_OF_ADULTS` (NUMBER)
+- `FIRST_VISIT_DATE` (VARCHAR2)
+- `GUEST_COMPANY` (VARCHAR2)
+- `LANGUAGE_DESCRIPTION` (VARCHAR2)
+- `DATE_OF_BIRTH` (VARCHAR2)
+- `FAX_NO` (VARCHAR2)
+- `LANGUAGE_CODE` (VARCHAR2)
+- `PHONE_NO` (VARCHAR2)
+- `ROOM_REVENUE` (NUMBER)
+- `GUEST_NAME_ID` (NUMBER)
+- `RESORT_NAME` (VARCHAR2)
+- `RESORT_STREET` (VARCHAR2)
+- `RESORT_CITY` (VARCHAR2)
+- `RESORT_ZIP_CODE` (VARCHAR2)
+- `RESORT_STATE` (VARCHAR2)
+- `RESORT_COUNTRY` (VARCHAR2)
+- `RESORT_PHONE_NO` (VARCHAR2)
+- `RESORT_FAX_NO` (VARCHAR2)
+- `TODAY_DATE_EUROPEAN` (VARCHAR2)
+- `NO_OF_CRIBS` (VARCHAR2)
+- `LAST_TIME_CONTACTED` (DATE)
+- `LAST_VISIT_DATE` (DATE)
+- `LAST_ROOM_RATE` (NUMBER)
+- `MEMBERSHIP_INFO` (VARCHAR2) – Membership description and number for a reservation if the membership type is default membership type of the property.
+- `MEMBERSHIP_NO` (VARCHAR2) – Membership number for a reservation if the membership type is default membership type of the property.
+- `MULTIPLE_RATE_INFO` (VARCHAR2)
+- `FIRST_NAME` (VARCHAR2)
+- `LAST_NAME` (VARCHAR2)
+- `MIDDLE_NAME` (VARCHAR2)
+- `HISTORY_TOTAL_NIGHTS` (NUMBER)
+- `NO_OF_NIGHTS` (NUMBER)
+- `NO_SHOWS` (NUMBER)
+- `CITY` (VARCHAR2) – Guest City.
+- `LONG_TITLE` (VARCHAR2)
+- `PAID_BY` (VARCHAR2)
+- `RATE_CODE` (VARCHAR2)
+- `RESORT_FULL_ADDRESS` (VARCHAR2)
+- `RESERVATION_PACKAGES` (VARCHAR2)
+- `ZIP_CODE` (VARCHAR2) – Guest Postal Code.
+- `PAYMENT_METHOD` (VARCHAR2)
+- `ROOM_RATE` (VARCHAR2)
+- `PASSPORT_NUMBER` (VARCHAR2)
+- `RESORT_FULL_NAME` (VARCHAR2)
+- `ROOM_NUMBER` (VARCHAR2)
+- `NEXT_VISIT_DATE` (DATE)
+- `RESERVATION_COMMENTS` (VARCHAR2)
+- `ADDRESS1` (VARCHAR2) – Guest Address 1
+- `ADDRESS2` (VARCHAR2) – Guest Address 2
+- `SPECIAL_REQUEST_CODES` (VARCHAR2)
+- `SHARE_LIST` (VARCHAR2)
+- `SOURCE_NAME` (VARCHAR2)
+- `SPECIAL_REQUESTS_DESCRIPTION` (VARCHAR2)
+- `SPECIAL_REQUESTS_STRING` (VARCHAR2)
+- `HISTORY_TOTAL_CANCELLATIONS` (NUMBER)
+- `FIXED_CHARGE_FOR_STAY` (NUMBER)
+- `JOB_TITLE` (VARCHAR2)
+- `TRAVEL_AGENT_NAME` (VARCHAR2)
+- `TOTAL_COST_OF_STAY` (NUMBER)
+- `TOTAL_DEPOSIT_PAID` (VARCHAR2)
+- `PREFERRED_ROOM_TYPE` (VARCHAR2)
+- `NO_OF_EXTRABEDS` (VARCHAR2)
+- `ARRIVAL_TIME` (VARCHAR2)
+- `EXTERNAL_REFERENCE` (VARCHAR2)
+- `GROUP_NAME` (VARCHAR2)
+- `ORIGIN_OF_BOOKING` (VARCHAR2)
+- `ORIGIN_OF_BOOKING_DESCRIPTION` (VARCHAR2)
+- `MARKET_CODE_DESCRIPTION` (VARCHAR2)
+- `ROOM_TYPE` (VARCHAR2)
+- `EXCHANGE_RATE` (NUMBER)
+- `LAST_ROOM_NUMBER` (VARCHAR2)
+- `VIP` (VARCHAR2)
+- `FIXED_CHARGE_AMOUNT` (NUMBER)
+- `INCLUSIVE_PACKAGES` (VARCHAR2)
+- `RATE_PACKAGES` (VARCHAR2)
+- `ADDITIONAL_PACKAGES` (VARCHAR2)
+- `RESV_NAME_ID` (NUMBER)
+- `RESV_TYPE_MODE` (VARCHAR2)
+- `PAYMENT_METHOD_DESCRIPTION` (VARCHAR2)
+- `BLOCK_CODE` (VARCHAR2)
+- `DEPOSIT_AMOUNT_PAID` (VARCHAR2)
+- `DEPOSIT_PAID_DATE` (VARCHAR2)
+- `ROOM_TYPE_DESCRIPTION` (VARCHAR2)
+- `COUNTRY` (VARCHAR2) – Guest Country.
+- `NATIONALITY` (VARCHAR2)
+- `NATIONALITY_DESCRIPTION` (VARCHAR2)
+- `CO_TIME` (VARCHAR2)
+- `PRINT_USER` (VARCHAR2)
+- `MARKET_CODE` (VARCHAR2)
+- `ROOM_CLASS` (VARCHAR2)
+- `ROOM_CLASS_DESCRIPTION` (VARCHAR2)
+- `ARRIVAL_CARRIER_CODE` (VARCHAR2)
+- `DEPARTURE_CARRIER_CODE` (VARCHAR2)
+- `PICKUP_ARRIVAL_DATE` (VARCHAR2)
+- `PICKUP_ARRIVAL_TIME` (VARCHAR2)
+- `DROPOFF_DEPARTURE_DATE` (VARCHAR2)
+- `DROPOFF_DEPARTURE_TIME` (VARCHAR2)
+- `DEPARTURE_TRANSPORT_CODE` (VARCHAR2)
+- `MEMBERSHIP_NUMBERS` (VARCHAR2) – List of all membership numbers for a reservation separated by chr(10).
+- `MEMBERSHIPS` (VARCHAR2) – List of all membership types plus numbers for a reservation separated by chr(10).
+- `ARRIVAL_TRANSPORT_REQUIRED` (VARCHAR2)
+- `DEPARTURE_TRANSPORT_REQUIRED` (VARCHAR2)
+- `ARRIVAL_STATION_CODE` (VARCHAR2)
+- `DEPARTURE_STATION_CODE` (VARCHAR2)
+- `NAME_TAX_TYPE_DESCRIPTION` (VARCHAR2)
+- `TAX_EXEMPT_NO` (VARCHAR2)
+- `CRS_ROOM_TYPE_DESCRIPTION` (VARCHAR2)
+- `EMAIL_ADDRESS` (VARCHAR2)
+- `ALT_TOTAL_COST_OF_STAY` (NUMBER)
+- `ALT_ROOM_REVENUE` (NUMBER)
+- `ALT_MULTIPLE_RATE_INFO` (VARCHAR2)
+- `ALT_LAST_ROOM_RATE` (VARCHAR2)
+- `ALT_ROOM_RATE` (VARCHAR2)
+- `ALT_CURRENCY_CODE` (VARCHAR2)
+- `ALT_RATE_PACKAGES` (VARCHAR2)
+- `ALT_ADDITIONAL_PACKAGES` (VARCHAR2)
+- `ALT_TOTAL_DEPOSIT_PAID` (VARCHAR2)
+- `ALT_FIXED_CHARGE_FOR_STAY` (NUMBER)
+- `RESERVATION_CONTACT` (VARCHAR2)
+- `UDFC01` (VARCHAR2)
+- `UDFC02` (VARCHAR2)
+- `UDFC03` (VARCHAR2)
+- `UDFC04` (VARCHAR2)
+- `UDFC05` (VARCHAR2)
+- `UDFC06` (VARCHAR2)
+- `UDFC07` (VARCHAR2)
+- `UDFC08` (VARCHAR2)
+- `UDFC09` (VARCHAR2)
+- `UDFC10` (VARCHAR2)
+- `UDFC11` (VARCHAR2)
+- `UDFC12` (VARCHAR2)
+- `UDFC13` (VARCHAR2)
+- `UDFC14` (VARCHAR2)
+- `UDFC15` (VARCHAR2)
+- `UDFC16` (VARCHAR2)
+- `UDFC17` (VARCHAR2)
+- `UDFC19` (VARCHAR2)
+- `UDFC20` (VARCHAR2)
+- `UDFC21` (VARCHAR2)
+- `UDFC22` (VARCHAR2)
+- `UDFC23` (VARCHAR2)
+- `UDFC24` (VARCHAR2)
+- `UDFC25` (VARCHAR2)
+- `UDFC26` (VARCHAR2)
+- `UDFC27` (VARCHAR2)
+- `UDFC28` (VARCHAR2)
+- `UDFC29` (VARCHAR2)
+- `DEPOSIT_DUE_DATE` (VARCHAR2)
+- `COUNTRY_DESCRIPTION` (VARCHAR2)
+- `UDFC38` (VARCHAR2)
+- `UDFC39` (VARCHAR2)
+- `UDFC40` (VARCHAR2)
+- `UDFN01` (NUMBER)
+- `UDFN02` (NUMBER)
+- `UDFN03` (NUMBER)
+- `UDFN04` (NUMBER)
+- `UDFN05` (NUMBER)
+- `UDFN06` (NUMBER)
+- `UDFN07` (NUMBER)
+- `UDFN08` (NUMBER)
+- `UDFN09` (NUMBER)
+- `UDFN10` (NUMBER)
+- `UDFN11` (NUMBER)
+- `UDFN12` (NUMBER)
+- `UDFN13` (NUMBER)
+- `UDFN14` (NUMBER)
+- `UDFN15` (NUMBER)
+- `UDFN16` (NUMBER)
+- `UDFN17` (NUMBER)
+- `UDFN18` (NUMBER)
+- `UDFN19` (NUMBER)
+- `UDFN20` (NUMBER)
+- `UDFN21` (NUMBER)
+- `UDFN23` (NUMBER)
+- `UDFN24` (NUMBER)
+- `UDFN25` (NUMBER)
+- `UDFN26` (NUMBER)
+- `UDFN27` (NUMBER)
+- `UDFN28` (NUMBER)
+- `UDFN29` (NUMBER)
+- `UDFN30` (NUMBER)
+- `UDFN31` (NUMBER)
+- `UDFN32` (NUMBER)
+- `UDFN33` (NUMBER)
+- `UDFN34` (NUMBER)
+- `UDFN35` (NUMBER)
+- `UDFN36` (NUMBER)
+- `UDFN37` (NUMBER)
+- `UDFN38` (NUMBER)
+- `UDFN39` (NUMBER)
+- `UDFN40` (NUMBER)
+- `UDFD01` (DATE)
+- `UDFD02` (DATE)
+- `UDFD03` (DATE)
+- `UDFD04` (DATE)
+- `UDFD05` (DATE)
+- `UDFD06` (DATE)
+- `UDFD07` (DATE)
+- `UDFD08` (DATE)
+- `UDFD10` (DATE)
+- `UDFD11` (DATE)
+- `UDFD12` (DATE)
+- `UDFD13` (DATE)
+- `UDFD14` (DATE)
+- `UDFD15` (DATE)
+- `UDFD16` (DATE)
+- `UDFD17` (DATE)
+- `UDFD18` (DATE)
+- `UDFD19` (DATE)
+- `UDFD20` (DATE)
+- `NAME_UDFC01` (VARCHAR2)
+- `NAME_UDFC02` (VARCHAR2)
+- `NAME_UDFC03` (VARCHAR2)
+- `NAME_UDFC04` (VARCHAR2)
+- `NAME_UDFC05` (VARCHAR2)
+- `NAME_UDFC06` (VARCHAR2)
+- `NAME_UDFC07` (VARCHAR2)
+- `NAME_UDFC09` (VARCHAR2)
+- `NAME_UDFC10` (VARCHAR2)
+- `NAME_UDFC11` (VARCHAR2)
+- `NAME_UDFC12` (VARCHAR2)
+- `NAME_UDFC13` (VARCHAR2)
+- `NAME_UDFC14` (VARCHAR2)
+- `NAME_UDFC15` (VARCHAR2)
+- `UDFC35` (VARCHAR2)
+- `UDFC36` (VARCHAR2)
+- `NAME_UDFC19` (VARCHAR2)
+- `NAME_UDFC20` (VARCHAR2)
+- `NAME_UDFC21` (VARCHAR2)
+- `NAME_UDFC22` (VARCHAR2)
+- `NAME_UDFC23` (VARCHAR2)
+- `NAME_UDFC24` (VARCHAR2)
+- `NAME_UDFC25` (VARCHAR2)
+- `NAME_UDFC26` (VARCHAR2)
+- `NAME_UDFC27` (VARCHAR2)
+- `NAME_UDFC28` (VARCHAR2)
+- `NAME_UDFC29` (VARCHAR2)
+- `NAME_UDFC30` (VARCHAR2)
+- `NAME_UDFC31` (VARCHAR2)
+- `NAME_UDFC32` (VARCHAR2)
+- `NAME_UDFC33` (VARCHAR2)
+- `NAME_UDFC35` (VARCHAR2)
+- `NAME_UDFC36` (VARCHAR2)
+- `NAME_UDFC37` (VARCHAR2)
+- `NAME_UDFC38` (VARCHAR2)
+- `NAME_UDFC39` (VARCHAR2)
+- `NAME_UDFC40` (VARCHAR2)
+- `NAME_UDFN01` (NUMBER)
+- `NAME_UDFN02` (NUMBER)
+- `NAME_UDFN03` (NUMBER)
+- `NAME_UDFN04` (NUMBER)
+- `NAME_UDFN05` (NUMBER)
+- `NAME_UDFN06` (NUMBER)
+- `NAME_UDFN07` (NUMBER)
+- `NAME_UDFN08` (NUMBER)
+- `NAME_UDFN09` (NUMBER)
+- `NAME_UDFN10` (NUMBER)
+- `NAME_UDFN11` (NUMBER)
+- `NAME_UDFN12` (NUMBER)
+- `NAME_UDFN13` (NUMBER)
+- `NAME_UDFN14` (NUMBER)
+- `NAME_UDFN15` (NUMBER)
+- `NAME_UDFN16` (NUMBER)
+- `NAME_UDFN17` (NUMBER)
+- `NAME_UDFN18` (NUMBER)
+- `NAME_UDFN19` (NUMBER)
+- `NAME_UDFN20` (NUMBER)
+- `NAME_UDFN22` (NUMBER)
+- `NAME_UDFN23` (NUMBER)
+- `NAME_UDFN24` (NUMBER)
+- `NAME_UDFN25` (NUMBER)
+- `NAME_UDFN26` (NUMBER)
+- `NAME_UDFN27` (NUMBER)
+- `NAME_UDFN28` (NUMBER)
+- `NAME_UDFN29` (NUMBER)
+- `NAME_UDFN30` (NUMBER)
+- `NAME_UDFN31` (NUMBER)
+- `NAME_UDFN32` (NUMBER)
+- `NAME_UDFN33` (NUMBER)
+- `NAME_UDFN34` (NUMBER)
+- `NAME_UDFN35` (NUMBER)
+- `NAME_UDFN36` (NUMBER)
+- `NAME_UDFN37` (NUMBER)
+- `NAME_UDFN38` (NUMBER)
+- `NAME_UDFN39` (NUMBER)
+- `NAME_UDFN40` (NUMBER)
+- `NAME_UDFD01` (DATE)
+- `NAME_UDFD02` (DATE)
+- `NAME_UDFD03` (DATE)
+- `NAME_UDFD04` (DATE)
+- `NAME_UDFD05` (DATE)
+- `NAME_UDFD06` (DATE)
+- `NAME_UDFD07` (DATE)
+- `NAME_UDFD09` (DATE)
+- `NAME_UDFD10` (DATE)
+- `NAME_UDFC17` (VARCHAR2)
+- `NAME_UDFC18` (VARCHAR2)
+- `NAME_UDFD14` (DATE)
+- `NAME_UDFD15` (DATE)
+- `NAME_UDFD16` (DATE)
+- `NAME_UDFD18` (DATE)
+- `NAME_UDFD19` (DATE)
+- `NAME_UDFD20` (DATE)
+- `TAX1_NO` (VARCHAR2)
+- `MUL_BIRTH_DATE` (VARCHAR2)
+- `MUL_BIRTH_PLACE` (VARCHAR2)
+- `REGISTRATION_CARD_NO` (VARCHAR2)
+- `GENDER` (VARCHAR2)
+- `BIRTH_PLACE` (VARCHAR2)
+- `BIRTH_DATE` (DATE)
+- `BIRTH_COUNTRY` (VARCHAR2)
+- `ID_DATE` (DATE)
+- `ID_PLACE` (VARCHAR2)
+- `ID_NUMBER` (VARCHAR2)
+- `ID_TYPE` (VARCHAR2)
+- `PROFESSION` (VARCHAR2)
+- `PROPERTY_EMAIL` (VARCHAR2)
+- `XLAST_NAME` (VARCHAR2)
+- `XFIRST_NAME` (VARCHAR2)
+- `XTITLE` (VARCHAR2)
+- `XSALUTATION` (VARCHAR2)
+- `XCOMPANY_NAME` (VARCHAR2)
+- `XGROUP_NAME` (VARCHAR2)
+- `XSOURCE_NAME` (VARCHAR2)
+- `XRESERVATION_CONTACT` (VARCHAR2)
+- `XBILLING_CONTACT` (VARCHAR2)
+- `PRINT_RATE_YN` (VARCHAR2)
+- `ADDRESSEE_STATE_DESCRIPTION` (VARCHAR2) – Addressee State Description.
+- `ID_COUNTRY` (VARCHAR2) – Country Code
+- `CANCEL_DATE` (VARCHAR2)
+- `CANCEL_AMOUNT` (VARCHAR2)
+- `CANCEL_TIME` (VARCHAR2)
+- `CALLER_NAME` (VARCHAR2)
+- `CALLER_PHONE` (VARCHAR2)
+- `CALL_BEGIN_DATE` (VARCHAR2)
+- `CALL_END_DATE` (VARCHAR2)
+- `CALLER_EMAIL` (VARCHAR2)
+- `CALLER_FAX` (VARCHAR2)
+- `CHILDREN1` (NUMBER)
+- `CHILDREN2` (NUMBER)
+- `CHILDREN3` (NUMBER)
+- `SHARERS_DEPARTURE` (VARCHAR2) – Departure dates of all sharing guests, one line per guest.
+- `SHARERS_SHARE_AMT` (VARCHAR2) – Rate amounts of all sharing guests, one line per guest.
+- `SHARERS_FULL_NAME` (VARCHAR2) – Full names of all sharing guests, one line per guest.
+- `SHARE_ADULTS` (NUMBER) – Number of sharing adults.
+- `SHARE_CHILDREN` (NUMBER) – Number of sharing children.
+- `ARRIVAL_DATE_LONG_FORMAT` (VARCHAR2) – Arrival date using long date format defined in hotel setup.
+- `DEPARTURE_DATE_LONG_FORMAT` (VARCHAR2) – Departure date using long date format defined in hotel setup.
+- `SHARERS_XFULL_NAME` (VARCHAR2) – Sharers Full Names in extended bytes.
+- `CC_CURRENCY_CODE` (VARCHAR2) – Dynamic Currency Conversion Currency code.
+- `CC_EXCHANGE_RATE` (NUMBER) – Dynamic Currency Conversion Exchange Rate.
+- `ACTIVITY_TYPE` (VARCHAR2) – List of Activity Types with chr(10) separating multiple activities.
+- `ACTIVITY_DATE` (VARCHAR2) – List of Activity Date for a reservation separated by chr(10).
+- `ACTIVITY_LOCATION_CODE` (VARCHAR2) – List of Activity Location_code for a reservation separated by chr(10).
+- `ACTIVITY_LOCATION_DESC` (VARCHAR2) – List of Activity Location_description for a reservation separated by chr(10).
+- `NAME_UDFD12` (DATE)
+- `NAME_UDFD13` (DATE)
+- `ACTIVITY_DURATION` (VARCHAR2) – List of Activity Duration for a reservation separated by chr(10).
+- `ACTIVITY_END_TIME` (VARCHAR2) – List of Activity End Time for a reservation separated by chr(10).
+- `ACTIVITY_STATUS_CODE` (VARCHAR2) – List of Activity Status Code for a reservation separated by chr(10).
+- `ACTIVITY_NOTES` (VARCHAR2) – List of Activity Notes for a reservation separated by chr(10).
+- `ADDRESSEE_ADDRESS3` (VARCHAR2) – Addressee Address 3.
+- `ADDRESSEE_ADDRESS4` (VARCHAR2) – Addressee Address 4.
+- `ADDRESS3` (VARCHAR2) – Guest Address 3
+- `ADDRESS4` (VARCHAR2) – Guest Address 4
+- `GDS_RECORD_LOCATOR` (VARCHAR2) – GDS Record Locator is the reservation identifier generated by the external system.
+- `CREDIT_CARD_ID` (NUMBER) – Numeric ID for the credit card attached to this reservation. Links to NAME_CREDIT_CARD.
+- `ADDRESSEE_CITY_EXT` (VARCHAR2) – Addressee City Extension.
+- `CITY_EXT` (VARCHAR2) – Guest City Extension.
+- `CANCELLATION_NO` (VARCHAR2) – Cancellation Number.
+- `POINTS_REQUIRED` (NUMBER)
+- `PENALTY_DAYS` (NUMBER)
+- `PENALTY_POINTS` (NUMBER)
+- `TA_RECORD_LOCATOR` (VARCHAR2) – Travel Agent Locator
+- `GRAND_TOTAL` (NUMBER) – Grand Total of current reservation.
+- `INVENTORY_ITEMS` (VARCHAR2) – List of all Inventory Items attached to the Reservation.
+- `ROOM_DEPOSIT` (NUMBER) – Deposit amount scheduled for lodding.
+- `ACTIVITY_DEPOSIT` (NUMBER) – Deposit amount scheduled for activities.
+- `FIXED_CHG_DET_QUANTITY` (VARCHAR2) – List of fixed charge quantities for a reservation separated by chr(10).
+- `FIXED_CHG_DET_AMOUNT` (VARCHAR2) – List of fixed charge amounts for a reservation separated by chr(10).
+- `FIXED_CHG_DET_TOTAL` (VARCHAR2) – List of fixed charge totals (quantity * price) for a reservation separated by chr(10).
+- `FIXED_CHG_DET_DESCRIPTION` (VARCHAR2) – List of fixed charge descriptions for a reservation separated by chr(10).
+- `PACKAGE_GROUPS` (VARCHAR2) – List of package groups separated by chr(10).
+- `BARCODE` (VARCHAR2) – The postal barcode for the address.
+- `ROOM_TYPE_DESCRIPTION_LONG` (VARCHAR2) – Long decscription of room type.
+- `ARRIVAL_DAY_OF_WEEK` (VARCHAR2) – Day of week of the arrival date in the guest language.
+- `DEPARTURE_DAY_OF_WEEK` (VARCHAR2) – Day of week of the departure date in the guest language.
+- `RATE_CODE_INFO_SHORT` (VARCHAR2) – The short info of the rate code of the reservation.
+- `RATE_CODE_INFO_LONG` (VARCHAR2) – The long info of the rate code of the reservation.
+- `CUSTOM_REFERENCE` (VARCHAR2) – Custom reference field of the reservation.
+- `ADDRESSEE_COUNTRY_DESCRIPTION` (VARCHAR2) – Addressee country description.
+- `CASHIER_COMMENT` (VARCHAR2) – The lastest cashier comment attached to the reservation.
+- `ROOM_FEATURE_CODES` (VARCHAR2) – List of room feature codes.
+- `ROOM_FEATURE_DESCRIPTIONS` (VARCHAR2) – List of room feature descriptions.
+- `RESV_PREFERENCE_CODES` (VARCHAR2) – List of reservation preference codes.
+- `RESV_PREFERENCE_DESCRIPTIONS` (VARCHAR2) – List of reservation preference descriptions.
+- `RTC_ROOM_TYPE` (VARCHAR2) – Room type to charge room type.
+- `RTC_ROOM_TYPE_DESCRIPTION` (VARCHAR2) – Room type to charge room type description.
+- `RTC_ROOM_TYPE_DESCRIPTION_LONG` (VARCHAR2) – Room type to charge room type long description.
+- `RESV_MEMBERSHIP_TYPES` (VARCHAR2) – List of all membership types attached to the reservation.
+- `RESV_MEMBERSHIP_NUMBERS` (VARCHAR2) – List of all membership numbers attached to the reservation.
+- `ACTIVITY_PAX` (VARCHAR2) – List of Activity Persons for a reservation separated by chr(10).
+- `ACTIVITY_START_TIME` (VARCHAR2) – List of Activity Start Time for a reservation separated by chr(10).
+- `ASB_CYCLE_RATE` (NUMBER) – Apartment Style Billing Monthly/Weekly Rate Amount.
+- `ASB_PARTIAL_CYCLE_RATE` (NUMBER) – Apartment Style Billing Monthly/Weekly Pro-rated Rate Amount.
+- `PROFILE_FLOOR_CODES` (VARCHAR2) – Floor preference codes of the profile.
+- `PROFILE_FLOOR_DESC` (VARCHAR2) – Floor preference description of the profile.
+- `PROFILE_SMOKING_CODES` (VARCHAR2) – Smoking preference codes of the profile.
+- `PROFILE_SMOKING_DESC` (VARCHAR2) – Smoking preference description of the profile.
+- `PROFILE_SPECIAL_CODES` (VARCHAR2) – Special preference codes of the profile.
+- `PROFILE_SPECIAL_DESC` (VARCHAR2) – Special preference description of the profile.
+- `PROFILE_OTHER_PREFERENCE_CODES` (VARCHAR2) – Other preference codes of the profile.
+- `PROFILE_OTHER_PREFERENCE_DESC` (VARCHAR2) – Other preference description of the profile.
+- `ALT_DAILY_RATE_INFO` (VARCHAR2) – Rate amounts from the Daily Details screen in alternate currency in case there is a change in rate amount during the stay, separated by CHR(10).
+- `KEY_PIN_CODE` (VARCHAR2) – Track3 value from ifc_keys table.
+- `ASB_TOTAL_LEASE` (NUMBER) – Apartment Style Billing total lease amount.
+- `TOTAL_TAX` (VARCHAR2) – Total Tax
+- `ACTIVITY_GUESTNAME` (VARCHAR2) – Activity GuestName
+- `ALT_TOTAL_TAX` (VARCHAR2) – Total Tax in alternate currency.
+- `SHARE_AMOUNT` (NUMBER) – Share amount for the reservation date.
+- `ALT_SHARE_AMOUNT` (NUMBER) – Alternate share amount for the reservation date.
+- `SHARERS_FULL_NAME2` (VARCHAR2) – All sharing guests names of the reservation in the format of Title First Last.
+- `MEMBERSHIP_FOLIO_MESSAGE` (VARCHAR2) – Membership Folio Message
+- `ADDL_ADDRESSEE_NAME_ID` (NUMBER) – Internal Name ID for the Addressee used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_NAME` (VARCHAR2) – Addressee Name used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_FULL_ADDRESS` (VARCHAR2) – Addressee Full Address used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ADDRESS1` (VARCHAR2) – Addressee address line 1 used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ADDRESS2` (VARCHAR2) – Addressee address line 2 used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_CITY` (VARCHAR2) – Addressee City used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_STATE` (VARCHAR2) – Addressee state code used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_COUNTRY` (VARCHAR2) – Addressee country code used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_COUNTRY_DESC` (VARCHAR2) – Addressee country used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_STATE_DESC` (VARCHAR2) – Addressee state used for the Addressee Functionality.
+- `ADDL_ADDRESSEE_ZIP_CODE` (VARCHAR2) – Addressee postal code used for the Addressee Functionality.
+- `RESV_MEMBERSHIP_LEVEL` (VARCHAR2) – List of all membership levels for a reservation separated by chr(10).
+- `CANCELLATION_DATE` (VARCHAR2) – Cancellation Date of the Reservation.
+- `CANCELLATION_REASON_CODE` (VARCHAR2) – Reason Code associated with the Reservation Cancellation.
+- `CANCELLATION_REASON_DESC` (VARCHAR2) – Cancellation Code description associated with the Reservation.
+- `AWRD_REDEEM_UPGRD_POINTS` (NUMBER) – Points used for award redemption upgrade.
+- `IS_UPSELL_AVAILABLE_YN` (VARCHAR2) – Indicates if the reservation has potential of being upsold.
+- `IS_UPSOLD_YN` (VARCHAR2) – Indicates if the reservation has already been upsold.
+- `UPSOLD_BY_USER_ID` (NUMBER) – User ID who upsold the reservation.
+- `UPSELL_RULE_ID` (NUMBER) – Upsell Rule ID used in upsale.
+- `UPSELL_RULE_CODE` (VARCHAR2) – Upsell Rule Code used in upsale.
+- `RESV_MEMBERSHIPS` (VARCHAR2) – List of all membership information (Type/Number format) attached to the reservation.
+- `ASB_CYCLE` (VARCHAR2) – Apartment Style Billing reservation monthly/weekly cycle.
+- `TOTAL_UPSELL_CHARGE` (NUMBER) – Incremental Upsell Charge for the entire stay.
+- `TOTAL_STAY_COST_AFTER_UPSELL` (NUMBER) – Total Cost of Stay after upsale.
+- `RESORT_CHECK_IN_TIME` (VARCHAR2) – The official check-in time of the property.
+- `RESORT_CHECK_OUT_TIME` (VARCHAR2) – The official check-out time of the property.
+- `OPERA_ECERTIFICATE` (VARCHAR2) – Opera E-Certificates used during the stay, separated by CHR(10).
+- `PROMOTION_COUPONS` (VARCHAR2) – Promotion Coupons used during the stay, separated by CHR(10).
+- `LOYALTY_MEM_NO` (VARCHAR2) – Loyalty program membership number.
+- `LOYALTY_MEM_LEVEL_CODE` (VARCHAR2) – Loyalty program level code.
+- `LOYALTY_MEM_LEVEL_DESC` (VARCHAR2) – Loyalty program level description.
+- `LOYALTY_MEM_BALANCE` (VARCHAR2) – Loyalty program points balance.
+- `LOYALTY_NIGHTS_TO_RENEW` (VARCHAR2) – Nights needed to renew membership in current loyalty program level.
+- `LOYALTY_NIGHTS_NEXT_LEVEL` (VARCHAR2) – Nights needed to get to next higher loyalty program level.
+- `PRIMARY_GUEST_FULL_NAME` (VARCHAR2) – Primary Guest Full Name.
+- `XPRIMARY_GUEST_FULL_NAME` (VARCHAR2) – XPrimary Guest Full Name.
+- `ID_EXPIRATION_DATE` (DATE) – Expiration date of the ID document.
+- `ORS_RESORT` (VARCHAR2) – CRO resort code of the reservation.
+- `GUEST_DONOTEMAIL` (VARCHAR2) – Guest opted for Email Y or N.
+- `GUEST_DONOTMAIL` (VARCHAR2) – Guest opted for mail Y or N.
+- `GUEST_GREETING_LONG` (VARCHAR2) – Guest full title
+- `ADDRESSEE_TITLE` (VARCHAR2) – Title of the addressee
+- `ADDRESSEE_NAME_ID` (VARCHAR2) – Addresse Name id
+- `MEMBERSHIP_LEVEL` (VARCHAR2) – Membership level of the membership card.
+- `ACCOMPANYING_NAMES` (VARCHAR2) – Accompanying guest names.
+- `ACCOMPANYING_YN` (VARCHAR2) – Guest Accompanying Y or N
+- `CHANNEL` (VARCHAR2) – Reservation channel.
+- `CHILDREN_AGE` (NUMBER) – Age of the children belonging to reservation.
+- `TRANSACTION_CODE` (VARCHAR2) – Rate transaction code
+- `TRX_TAX_INCL_YN` (VARCHAR2) – Rate transaction tax inclusive Y or N
+- `RTC_ROOM_CLASS` (VARCHAR2) – Booked room class
+- `CONTACT_ADDRESS_BUILDING` (VARCHAR2) – Reservation Contact id address building information.
+- `CONTACT_ADDRESS_CITY` (VARCHAR2) – Reservation Contact id address city information.
+- `CONTACT_ADDRESS_STATE_CODE` (VARCHAR2) – Reservation Contact id address state code information.
+- `CONTACT_ADDRESS_STREET` (VARCHAR2) – Reservation Contact id address street information.
+- `CONTACT_ADDRESS_ZIP` (VARCHAR2) – Reservation Contact id address zip code information.
+- `BOOKER_CRM_ID` (VARCHAR2) – Reservation Contact id CRM id information.
+- `CONTACT_NAME_ID` (VARCHAR2) – Reservation Contact id information.
+- `CONTACT_TITLE` (VARCHAR2) – Reservation Contact id title information.
+- `CONTACT_FIRSTNAME` (VARCHAR2) – Reservation Contact id first name information.
+- `CONTACT_MIDDLENAME` (VARCHAR2) – Reservation Contact id middle name information.
+- `CONTACT_LASTNAME` (VARCHAR2) – Reservation Contact id last name information.
+- `CONTACT_GENDER` (VARCHAR2) – Reservation Contact id gender information.
+- `CONTACT_EMAIL` (VARCHAR2) – Reservation Contact id salutation information.
+- `CONTACT_GREETING` (VARCHAR2) – Reservation Contact id title information.
+- `CONTACT_GREETING_LONG` (VARCHAR2) – Reservation Contact id full title information.
+- `TRAVEL_AGENT_COMMISSION` (VARCHAR2) – Reservation travel agent commission.
+- `ORG_STAY_COST` (NUMBER) – Total Cost of Stay prior to upsale.
+- `FIRST_NIGHT_UPSELL` (NUMBER) – Incremental Upsell Charge for the first night.
+- `PACKAGE_ADDL_CODES` (VARCHAR2) – Package addition codes for the reservation.
+- `ADDRESSEE_ADDRESS1` (VARCHAR2) – Addressee Address 1.
+- `RESERVATION_TYPE_DESCRIPTION` (VARCHAR2)
+- `NO_OF_CHILDREN` (NUMBER)
+- `MEMBERSHIP_DESCRIPTION` (VARCHAR2) – Membership type description for a reservation if the membership type is default membership type of the property.
+- `FIXED_CHARGE_DESCRIPTION` (VARCHAR2)
+- `DEPOSIT_DUE_AMOUNT` (VARCHAR2)
+- `ARRIVAL_TRANSPORT_CODE` (VARCHAR2)
+- `UDFC18` (VARCHAR2)
+- `UDFC34` (VARCHAR2)
+- `UDFC37` (VARCHAR2)
+- `UDFN22` (NUMBER)
+- `UDFD09` (DATE)
+- `NAME_UDFC08` (VARCHAR2)
+- `NAME_UDFC16` (VARCHAR2)
+- `NAME_UDFC34` (VARCHAR2)
+- `NAME_UDFN21` (NUMBER)
+- `NAME_UDFD08` (DATE)
+- `NAME_UDFD11` (DATE)
+- `NAME_UDFD17` (DATE)
+- `XTRAVEL_AGENT_NAME` (VARCHAR2)
+- `SHARERS_ARRIVAL` (VARCHAR2) – Arrival dates of all sharing guests, one line per guest.
+- `ACTIVITY_DESC` (VARCHAR2) – List of Activity Description for a reservation separated by chr(10).
+- `MEMBERSHIP_DESCRIPTIONS` (VARCHAR2) – List of all membership type descriptions for a reservation separated by chr(10).
+- `DAILY_RATE_INFO` (VARCHAR2) – Rate amounts from the Daily Details screen in case there is a change in rate amount during the stay, separated by CHR(10).
+- `ORG_ROOM_CATEGORY` (VARCHAR2) – Room Category prior to upsale.
+- `ORG_ROOM_CATEGORY_LABEL` (VARCHAR2) – Room Category Label prior to upsale.
+- `CONTACT_ADDRESS_COUNTRY_CODE` (VARCHAR2) – Reservation Contact id address country code information.
+- `ROUTING_CODES` (VARCHAR2) – Reservation routing code.
+- `PACKAGES_INCLUSIVE_CODES` (VARCHAR2) – Package inclusive codes for the reservation.
+- `MEMBERSHIP_TYPES` (VARCHAR2) – List of all membership types for a reservation separated by chr(10).
+- `RESV_MEMBERSHIP_DESCRIPTIONS` (VARCHAR2) – List of all membership type descriptions attached to the reservation.
+
+## Synonyms
+- opera (weight 4.789999999999991)

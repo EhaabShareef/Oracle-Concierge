@@ -1,0 +1,10 @@
+# CTXSYS.DR$DELETE
+
+## Columns
+- `DEL_IDX_ID` (NUMBER) **NOT NULL**
+- `DEL_IXP_ID` (NUMBER) **NOT NULL**
+- `DEL_DOCID` (NUMBER) **NOT NULL**
+- `DEL_UPDATED` (CHAR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

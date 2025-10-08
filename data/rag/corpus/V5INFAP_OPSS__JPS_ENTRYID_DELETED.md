@@ -1,0 +1,7 @@
+# V5INFAP_OPSS.JPS_ENTRYID_DELETED
+
+## Columns
+- `ENTRYID` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

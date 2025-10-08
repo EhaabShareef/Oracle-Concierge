@@ -1,0 +1,9 @@
+# OXI.INT_AR_RECORDS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `AR_RECORD` (INT_AR_RECORD)
+
+## Synonyms
+- opera (weight 4.789999999999991)

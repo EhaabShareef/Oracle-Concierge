@@ -1,0 +1,9 @@
+# OXI.XML_EVENT_NOTES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `EVENT_NOTE` (XML_EVENT_NOTE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

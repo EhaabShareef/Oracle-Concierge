@@ -1,0 +1,9 @@
+# V5INFAP_OPSS.JPS_DN
+
+## Columns
+- `ENTRYID` (NUMBER) **NOT NULL**
+- `RDN` (VARCHAR2) **NOT NULL**
+- `PARENTDN` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

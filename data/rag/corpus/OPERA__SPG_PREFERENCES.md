@@ -1,0 +1,13 @@
+# OPERA.SPG_PREFERENCES
+
+## Columns
+- `PREFERENCE` (VARCHAR2) **NOT NULL** – Preference Code
+- `PREFERENCE_TYPE` (VARCHAR2) **NOT NULL** – Preference type
+- `DESCRIPTION` (VARCHAR2) – Preference description
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GUEST_ENROLLMENT_PREF.PREFERENCE **constraint** OPERA.SPG_PREFERENCES.PREFERENCE (confidence 0.9)
+- OPERA.GUEST_ENROLLMENT_PREF.PREFERENCE_TYPE **constraint** OPERA.SPG_PREFERENCES.PREFERENCE_TYPE (confidence 0.9)

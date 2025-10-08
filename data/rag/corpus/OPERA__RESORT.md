@@ -1,0 +1,303 @@
+# OPERA.RESORT
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `BEGIN_DATE` (DATE) **NOT NULL** – The date this resort becomes valid for use by the system
+- `NAME` (VARCHAR2) – The name of this property.
+- `LEGAL_OWNER` (VARCHAR2) – The owner who owns this property
+- `COUNTRY_CODE` (VARCHAR2) – The name of the country in which this property resides.
+- `CRS_RESORT` (VARCHAR2) – Not used
+- `STREET` (VARCHAR2) – The street of the property.
+- `POST_CODE` (VARCHAR2) – The postal code of this property.
+- `CITY` (VARCHAR2) – The physical city in which this property resides.
+- `STATE` (VARCHAR2) – The state in which this property is located.
+- `TELEPHONE` (VARCHAR2) – The direct dial phone number of this property
+- `FAX` (VARCHAR2) – The fax phone number
+- `WEBADDRESS` (VARCHAR2) – Webaddress of the property
+- `TOLLFREE` (VARCHAR2) – Toll free telephone number.
+- `EMAIL` (VARCHAR2) – Email id for the property.
+- `KEEP_AVAILABILITY` (NUMBER) – To calculate the entire availability of the Hotel for future reservations
+- `BUDGET_MONTH` (NUMBER) – Financial Year of the Property
+- `SAVE_PROFILES` (NUMBER) – To store number of days before deleting the gest profile
+- `DEFAULT_RESERVATION_TYPE` (VARCHAR2) – The Default reservation type for this property
+- `BLOCK` (VARCHAR2) – It contains the reservation type to be used when making group block
+- `CURRENCY_SYMBOL` (VARCHAR2) – Symbol to designate default currency
+- `SOURCE_COMMISSION` (VARCHAR2) – For default commission percentage
+- `TA_COMMISSION` (VARCHAR2) – For default commission percentage
+- `CHECK_IN_TIME` (DATE) – The Hotel official check intime
+- `CHECK_OUT_TIME` (DATE) – The Hotel official check out time
+- `LONG_STAY_CONTROL` (NUMBER) – The default length of stay
+- `CREDIT_LIMIT` (NUMBER) – The default credit limit for guests.
+- `RHYTHM_SHEETS` (NUMBER) – Total number of Sheets
+- `RHYTHM_TOWELS` (NUMBER) – Total number of Towels
+- `BASE_LANGUAGE` (VARCHAR2) – The base language of the Hotel
+- `FOLIO_LANGUAGE1` (VARCHAR2) – Other languages
+- `FOLIO_LANGUAGE2` (VARCHAR2) – Other languages
+- `FOLIO_LANGUAGE3` (VARCHAR2) – Other languages
+- `FOLIO_LANGUAGE4` (VARCHAR2) – Other languages
+- `WARNING_AMOUNT` (NUMBER) – Amount at which warning is raised.
+- `THOUSAND_SEPARATOR` (VARCHAR2) – Separator for monetory values
+- `PACKAGE_PROFIT` (VARCHAR2) – Package Profit code for a particular Package
+- `PACKAGE_LOSS` (VARCHAR2) – Package Loss code for a particular package
+- `DECIMAL_PLACES` (NUMBER) – Number of places for the default currency
+- `DECIMAL_SEPARATOR` (VARCHAR2) – Type of decimal separator
+- `SHORT_DATE_FORMAT` (VARCHAR2) – Short date format for the property.
+- `LONG_DATE_FORMAT` (VARCHAR2) – Long date format for the property.
+- `FONT` (NUMBER) – Not used
+- `COPIES` (NUMBER) – Number of copies to be printed
+- `DEFAULT_FOLIO_STYLE` (NUMBER) – Folio style to be used for all guests
+- `INDIVIDUAL_ROOM_WARNING` (NUMBER) – To define an upper limit to the number of rooms for group
+- `GROUP_ROOM_WARNING` (NUMBER) – To define an upper limit to the number of rooms for Group
+- `VIDEO_CO_START` (DATE) – Video check out start time.
+- `VIDEO_CO_STOP` (DATE) – Video check out end time.
+- `PASSERBY_SOURCE` (VARCHAR2) – Source code for passerby
+- `PASSERBY_MARKET` (VARCHAR2) – Market code for passerby
+- `AR_COMPANY` (VARCHAR2) – Default Account Type for a Company for the Property
+- `AR_AGENT` (VARCHAR2) – Default Account Type for an Agent for the Property
+- `AR_GROUPS` (VARCHAR2) – Default Account Type for a Group for the Property
+- `AR_INDIVIDUALS` (VARCHAR2) – Default Account Type for Individual for the Property
+- `AR_ACCT_NO_MAND_YN` (VARCHAR2) – Specifies if the AR acct No is mandatory(Y/N)
+- `AGING_LEVEL1` (NUMBER) – Aging bucket 1
+- `AGING_LEVEL2` (NUMBER) – Aging bucket 2
+- `AGING_LEVEL3` (NUMBER) – Aging bucket 3
+- `AGING_LEVEL4` (NUMBER) – Aging bucket 4
+- `AGING_LEVEL5` (NUMBER) – Aging bucket 5
+- `AR_ACCT_NO_FORMAT` (VARCHAR2) – Number format of AR account no.
+- `DATE_FOR_AGING` (VARCHAR2) – Date the aging should begin
+- `ZERO_INV_PUR_DAYS` (NUMBER) – Internal
+- `MIN_DAYS_BET_2_REMINDER_LETTER` (NUMBER) – Minimum days for reminder letter.
+- `ALLOWANCE_PERIOD_ADJ` (VARCHAR2) – Period for the allowance
+- `HOTEL_ID` (VARCHAR2) – Hotel id
+- `INSERT_DATE` (DATE) – The date the record was created
+- `INSERT_USER` (NUMBER) – The user that created the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `CURRENCY_CODE` (VARCHAR2) – The base currency code for this property.
+- `CURRENCY_DECIMALS` (NUMBER) – Number of decimals to designate currency
+- `EXCHANGE_POSTING_TYPE` (VARCHAR2) – Default Exchange posting status for the property
+- `TURNAWAY_CODE` (VARCHAR2) – Turnaway code for the property.
+- `SUMM_CURRENCY_CODE` (VARCHAR2) – Internal
+- `FAX_NO_FORMAT` (VARCHAR2) – Fax number formats.
+- `TELEPHONE_NO_FORMAT` (VARCHAR2) – Formats for telephone number
+- `LOCAL_CURRENCY_FORMAT` (VARCHAR2) – Format for the local currency.
+- `DEFAULT_PROPERTY_ADDRESS` (VARCHAR2) **NOT NULL** – Default property address format.
+- `DEFAULT_GUEST_ADDRESS` (VARCHAR2) **NOT NULL** – Default guest address format.
+- `LICENSE_CODE` (VARCHAR2) – Not used
+- `EXPIRY_DATE` (DATE) – Not used.
+- `TIME_FORMAT` (VARCHAR2) – Default time format for the property.
+- `NAME_ID_LINK` (NUMBER) – Internal
+- `NUMBER_FLOORS` (NUMBER) – Total number of floors in this property
+- `NUMBER_BEDS` (NUMBER) – Total number of beds in this property
+- `GENMGR` (VARCHAR2) – Future use
+- `DIRSALES` (VARCHAR2) – Future use
+- `LEADSEND` (VARCHAR2) – Future use
+- `AIRPORT` (VARCHAR2) – The Airport Code for the airport near the property
+- `AIRPORT_TIME` (VARCHAR2) – Time it takes to travel the distance between the Property and the Airport specified in AIRPORT_CODE column
+- `HOTEL_TYPE` (VARCHAR2) – Future use
+- `OWNERSHIP` (VARCHAR2) – Future use
+- `QUOTED_CURRENCY` (VARCHAR2) – Future use
+- `COM_METHOD` (VARCHAR2) – Internal
+- `COM_ADDRESS` (VARCHAR2) – Internal
+- `INVENTORY_YN` (VARCHAR2) – Future use
+- `NOTES` (VARCHAR2) – Notes for the property
+- `SGL_NUM` (VARCHAR2) – Future use
+- `SGL_RATE1` (NUMBER) – Future use
+- `SGL_RATE2` (NUMBER) – Future use
+- `DBL_NUM` (VARCHAR2) – Not used
+- `DBL_RATE1` (NUMBER) – Not used
+- `DBL_RATE2` (NUMBER) – Not used
+- `TPL_NUM` (VARCHAR2) – Future use
+- `TPL_RATE1` (NUMBER) – Future use
+- `TPL_RATE2` (NUMBER) – Future use
+- `SUI_NUM` (VARCHAR2) – Future use
+- `SUI_RATE1` (NUMBER) – Future use
+- `SUI_RATE2` (NUMBER) – Future use
+- `TOT_ROOMS` (NUMBER) – Future use
+- `SEASON1` (VARCHAR2) – Future use
+- `SEASON2` (VARCHAR2) – Future use
+- `SEASON3` (VARCHAR2) – Future use
+- `SEASON4` (VARCHAR2) – Future use
+- `SEASON5` (VARCHAR2) – Future use
+- `HOTEL_FC` (VARCHAR2) – Future use
+- `MEETING_FC` (VARCHAR2) – Future use
+- `BR_AREA` (VARCHAR2) – Ball Room Area
+- `BR_SEATS` (NUMBER) – No of Ballroom Seats
+- `MEET_SPACE` (NUMBER) – Future use
+- `MEET_ROOMS` (NUMBER) – Future use
+- `MEET_SEATS` (NUMBER) – Future use
+- `RESTAURANT` (NUMBER) – Future use
+- `IMG_HOTEL_ID` (NUMBER) – Future use
+- `IMG_DIRECTION_ID` (NUMBER) – Future use
+- `IMG_MAP_ID` (NUMBER) – Future use
+- `ALLOW_LOGIN_YN` (VARCHAR2) – Allow loggin in to this resort(Y/N)
+- `AR_BAL_TRX_CODE` (VARCHAR2) – Internal
+- `AR_CREDIT_TRX_CODE` (VARCHAR2) – Internal
+- `AR_TYPEWRITER` (VARCHAR2) – Internal
+- `AR_SETTLE_CODE` (VARCHAR2) – Internal
+- `CASH_SHIFT_DROP` (VARCHAR2) – Internal
+- `CHECK_EXG_PAIDOUT` (VARCHAR2) – Internal
+- `CHECK_SHIFT_DROP` (VARCHAR2) – Internal
+- `CHECK_TRXCODE` (VARCHAR2) – Internal
+- `CURRENCY_EXG_PAIDOUT` (VARCHAR2) – Not used
+- `DEPOSIT_LED_TRX_CODE` (VARCHAR2) – Future use
+- `FISCAL_START_DATE` (DATE) – Future use
+- `FISCAL_END_DATE` (DATE) – Future use
+- `FISCAL_PERIOD_TYPE` (VARCHAR2) – Future use
+- `DEFAULT_COMMISSION_PERCENTAGE` (VARCHAR2) – Not used
+- `DEFAULT_PREPAID_COMM` (VARCHAR2) – Not used.
+- `DEFAULT_TRX_COMM_CODE` (VARCHAR2) – Not used.
+- `FILE_TRANSFER_FORMAT` (VARCHAR2) – Not used.
+- `CONFIGURATION_MODE` (VARCHAR2) – Internal
+- `CONFIRM_REGCARD_PRINTER` (VARCHAR2) – Internal
+- `DEFAULT_PRINTER` (VARCHAR2) – Not Used
+- `WEEKEND_DAYS` (VARCHAR2) – Weekend days for the property.
+- `DEFAULT_GROUPS_RATE_CODE` (VARCHAR2) – Not used
+- `MAX_NO_NIGHTS` (NUMBER) – Not used
+- `AWARDS_TIMEOUT` (NUMBER) – Internal
+- `DEFAULT_POSTING_ROOM` (VARCHAR2) – Future use
+- `GUEST_LOOKUP_TIMEOUT` (NUMBER) – Future use
+- `VIDEOCHECKOUT_PRINTER` (VARCHAR2) – Future use
+- `RESORT_TYPE` (VARCHAR2) – Type of resort.
+- `END_DATE` (DATE) – Future use.
+- `DEFAULT_FAX_TYPE` (VARCHAR2) – Not used
+- `DEFAULT_MEMBERSHIP_TYPE` (VARCHAR2) – Future use
+- `INDIVIDUAL_ADDRESS_TYPE` (VARCHAR2) – Future use
+- `INDIVIDUAL_PHONE_TYPE` (VARCHAR2) – Future use
+- `DFLT_PKG_TRAN_CODE` (VARCHAR2) – Future use
+- `DFLT_TRAN_CODE_RATE_CODE` (VARCHAR2) – Future use
+- `MAX_OCCUPANCY` (NUMBER) – Future use
+- `INACTIVE_DAYS_FOR_GUEST_PROFIL` (NUMBER) – Future use
+- `DEFAULT_RATE_CODE` (VARCHAR2) – Future use
+- `PER_RESERVATION_ROOM_LIMIT` (NUMBER) – Future use
+- `SCRIPT_ID` (NUMBER) – Future use
+- `CRO_CODE` (VARCHAR2) – Code for the CRO
+- `FLOW_CODE` (VARCHAR2) – Future use
+- `EXT_PROPERTY_CODE` (VARCHAR2) – Future use
+- `EXT_EXP_FILE_LOCATION` (VARCHAR2) – Future use
+- `REGION_CODE` (VARCHAR2) – Future use
+- `OPUS_CURRENCY_CODE` (VARCHAR2) – Future use
+- `COM_NAME_XREF_ID` (NUMBER) – Internal
+- `HOTEL_CODE` (VARCHAR2) – Future use
+- `CURTAIN_COLOR` (VARCHAR2) – Color that of the background
+- `PATH_ID` (NUMBER) – Used to link the path id in Interfaces with the resort. This is required to enable the Cross Postings possible. This value we give here should match with the path id used in interfaces otherwise the Cross Postings may yield wrong results.
+- `XRESORT_NUMBER` (NUMBER) – Numbers (1 thru 10) given to the resorts in the schema to print the tax collected by that resort in the gstfolio when proper merge codes are selected.
+- `DIRECTIONS` (VARCHAR2)
+- `DESTINATION_ID` (VARCHAR2)
+- `MAX_CREDIT_DAYS` (NUMBER) – Maximum number of days that are allowed to credit a bill. (Country requirements.) Used in CASHIERING MODULE.
+- `PATH` (VARCHAR2)
+- `ACCESS_CODE` (VARCHAR2)
+- `FLAGS` (VARCHAR2)
+- `TOURIST_NUMBER` (VARCHAR2)
+- `DISABLE_LOGIN_YN` (VARCHAR2) – LOGIN into the application is disabled.
+- `INT_TAX_INCLUDED_YN` (VARCHAR2)
+- `DOWNLOAD_REST_YN` (VARCHAR2)
+- `TIMEZONE_REGION` (VARCHAR2)
+- `PROPINFO_URL` (VARCHAR2) – URL where property information is located.
+- `LATITUDE` (NUMBER) – Latitude of the property in decimal
+- `LONGITUDE` (NUMBER) – Longitude of the property in decimal
+- `TRANSLATE_MULTICHAR_YN` (VARCHAR2) – Indicates whether the property handles multi byte characters and whether they are translateable or not
+- `PROP_PIC_URL` (VARCHAR2) – Property picture URL.
+- `PROP_MAP_URL` (VARCHAR2) – Property MAP URL.
+- `CATERING_CURRENCY_CODE` (VARCHAR2) – Catering Currency Code, used when Catering Currency differs from base currency.
+- `CATERING_CURRENCY_FORMAT` (VARCHAR2) – Catering currency format.
+- `QTY_SINGLE_ROOMS` (NUMBER) – Number of single rooms.
+- `QTY_DOUBLE_ROOMS` (NUMBER) – Number of double rooms.
+- `QTY_TWIN_ROOMS` (NUMBER) – Number of twin rooms.
+- `QTY_SUITES` (NUMBER) – Number of suites.
+- `QTY_GUEST_ROOM_FLOORS` (NUMBER) – Total of guest rooms floors.
+- `QTY_GUEST_ELEVATORS` (NUMBER) – Number of guest elevators.
+- `QTY_NON_SMOKING_ROOMS` (NUMBER) – Number of non smoking rooms.
+- `QTY_CONNECTING_ROOMS` (NUMBER) – Number of connecting rooms.
+- `QTY_HANDICAPPED_ROOMS` (NUMBER) – Number of handicapped rooms.
+- `QTY_FAMILY_ROOMS` (NUMBER) – Number of family rooms.
+- `MAX_ADULTS_FAMILY_ROOM` (NUMBER) – Maximum adults in family rooms.
+- `MAX_CHILDREN_FAMILY_ROOM` (NUMBER) – Maximum children in family rooms.
+- `FLOOR_NUM_EXECUTIVE_FLOOR` (VARCHAR2) – Floor number of executive floor.
+- `ROOM_AMENITY` (VARCHAR2) – Room amenity.
+- `COMPANY_ADDRESS_TYPE` (VARCHAR2) – Internal
+- `COMPANY_PHONE_TYPE` (VARCHAR2) – Internal
+- `EXTERNAL_SC_YN` (VARCHAR2) – Indicates that the property uses an external SC system.
+- `SEND_LEAD_AS_BOOKING_YN` (VARCHAR2) – Indicates that the property accepts leads as bookings.
+- `EXP_HOTEL_CODE` (VARCHAR2) – Hotel code used for third party exports
+- `LIC_ROOM_INFO` (RAW) – Internally used license room information.
+- `FNS_TIER` (VARCHAR2) – Property Free Nights Stay Tier.
+- `BRAND_CODE` (VARCHAR2) – Brand Code of the property.
+- `MBS_SUPPORTED_YN` (VARCHAR2) – Indicates whether the property supports MBS. Used in some file exports.
+- `VAT_ID` (VARCHAR2) – VAT ID of this property.
+- `DEFAULT_RATECODE_PCR` (VARCHAR2) – Rate code used to default a PCR rate code, used in FIT Contracts.
+- `BLACKOUT_PERIOD_NOTES` (VARCHAR2) – Blackout period notes defaulted onto the FIT Contract at time of creation.
+- `NUMBER_ROOMS` (NUMBER) – Total number of rooms in this property
+- `DATE_SEPARATOR` (VARCHAR2) – Type of separator to distinguish between DD MM and YYYY
+- `DUTY_MANAGER_PAGER` (VARCHAR2) – Pager number for the Manager on duty for the property.
+- `CHAIN_CODE` (VARCHAR2) – Chain Code for the chain to which the property belongs
+- `AIRPORT_DISTANCE` (VARCHAR2) – Distance of the Airport specified in the AIRPORT_CODE column from the Property
+- `DEFAULT_REGISTRATION_CARD` (VARCHAR2) – Default registration card for the property.
+- `WAKE_UP_DELAY` (NUMBER) – Future use
+- `NIGHT_AUDIT_CASHIER_ID` (VARCHAR2) – Future use
+- `RECONCILE_DATE` (DATE) – Minimim last Reconciliation Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process.
+- `SHOP_DESCRIPTION` (VARCHAR2) – Shop description.
+- `DEFAULT_RATECODE_RACK` (VARCHAR2) – Rate code used to default a RACK rate code, used for FIT Contracts.
+- `PAYMENT_DATE` (DATE) – Minimim Payment Date for the Property used in Cross Property Postings. This will get updated while running the user defined procedure during the night audit process.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.DEPARTMENT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.BM_RESORTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.COMMISSION_RESV_DATA.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_IMAGE_ID.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_CREDIT_CARD.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.BUSINESSDATE.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.CRO_FEATURES.CRO_CODE **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_ACCESS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESERVATION_NAME.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.ALTERNATE_RESORT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.OVOS_FEES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.FINANCIAL_TRANSACTIONS_JRNL.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_RESTRICTIONS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.PROPERTY_PRICE_RANGE.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.USER_CRO_ACCESS_LINK.CRO_CODE **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.APP$_TRUSTEE_PERMISSION.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.APP_GRANTED_PERMISSIONS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_ROOM_CLASSES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.LEAD$DISPLAY_SETUP.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.PREFERENCES$.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RATE_TRANSLATION.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.BUILDING.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.CRO_CHAINS.CRO_CODE **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.DATABASE_RESORTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.EV$FORECAST.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.HOTEL_ACCOUNTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT$SPACE_INFO.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.OVOS_RESORT_DOC.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_ATTRACTION.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_DAY_LABEL.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_FEATURE.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.SC$FIELDDEF.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.DAILY$FORECAST.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_GUARANTEES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.SFA_CHAINS.SFA_CODE **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_TRANSPORTATION.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT$_ROOM_CATEGORY.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_FNS_RULES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_OUTLET.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.NIGHT_AUDIT$_PROCEDURES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_FACILITIES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.GEM$EVENT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.MEETING_ROOM$IMAGES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.SC$ATTACHMENT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.ASCII_FFORMAT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_PRODUCTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$DETAIL.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT$NOTES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.OVOS_RESORT_INSURANCE.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_RATE_CATEGORY.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_RATE_CLASSES.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.FIN_TRX_TRANSLATION.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT.NAME_ID_LINK **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.RESORT$SPACE_SETUP.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESERVATION$_RESTRICTIONS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT_RESTAURANTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)

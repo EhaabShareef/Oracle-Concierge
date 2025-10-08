@@ -1,0 +1,25 @@
+# OPERA.MAIL_VIRTUAL_FIELDS
+
+## Columns
+- `SOURCE_ID` (NUMBER) **NOT NULL**
+- `TABLE_NAME` (VARCHAR2) **NOT NULL**
+- `FIELD_NAME` (VARCHAR2) **NOT NULL**
+- `DESCRIPTION` (VARCHAR2) **NOT NULL**
+- `DATA_TYPE` (VARCHAR2) **NOT NULL**
+- `REALISATION` (VARCHAR2)
+- `PARAMETER_USE_YN` (VARCHAR2)
+- `PARAMETER_YN` (VARCHAR2)
+- `REPLACEABLE_YN` (VARCHAR2)
+- `CONDITION_YN` (VARCHAR2)
+- `CALCULATED_YN` (VARCHAR2)
+- `FIELD_CODE` (VARCHAR2) – Unique field code
+- `TAG_YN` (VARCHAR2) – Indicates if this field can be used as a mailing tag.
+- `FIELD_ID` (NUMBER) **NOT NULL**
+- `SUBQUERY_YN` (VARCHAR2) – Indicates that this virtual field can be used only in a subquery.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MAIL_FIELD_DEPENDENCY.DEPENDENT_FIELD_ID **constraint** OPERA.MAIL_VIRTUAL_FIELDS.FIELD_ID (confidence 0.9)
+- OPERA.MAIL_FIELD_DEPENDENCY.FIELD_ID **constraint** OPERA.MAIL_VIRTUAL_FIELDS.FIELD_ID (confidence 0.9)

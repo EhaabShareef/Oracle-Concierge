@@ -1,0 +1,11 @@
+# OXI.XAS_AWARD_CRITERIA_FILTER_LIST
+
+> XML Element: [AwardCriteriaFilter].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AWARD_CRITERIA_FILTER` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

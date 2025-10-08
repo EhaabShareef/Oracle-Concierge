@@ -1,0 +1,11 @@
+# OXI.XS3_ADDRESS_LIST
+
+> XML Element: [Address].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `ADDRESS` (XS3_SI_UPDATABLE_ADDRESS_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_PROFILE_HOSTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `PROFILE_HOST` (XML_PROFILE_HOST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

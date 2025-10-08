@@ -1,0 +1,9 @@
+# OXI.XML_OVOS_PROFILES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `OVOS_PROFILE` (XML_OVOS_PROFILE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

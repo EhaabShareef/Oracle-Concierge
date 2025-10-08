@@ -1,0 +1,10 @@
+# CTXSYS.DR$SECTION_ATTRIBUTE
+
+## Columns
+- `SCA_SGP_ID` (NUMBER) **NOT NULL**
+- `SCA_SEC_ID` (NUMBER) **NOT NULL**
+- `SCA_SAT_ID` (NUMBER) **NOT NULL**
+- `SCA_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

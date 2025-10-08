@@ -1,0 +1,8 @@
+# OXI.XML_RESTRICTION_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `RESTRICTION` (XML_RESTRICTION)
+
+## Synonyms
+- opera (weight 4.789999999999991)

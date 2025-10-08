@@ -1,0 +1,8 @@
+# OXI.XML_SCBOOKPROD_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `SCBOOKPROD` (XML_SCBOOKPROD)
+
+## Synonyms
+- opera (weight 4.789999999999991)

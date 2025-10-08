@@ -1,0 +1,8 @@
+# OPERA.TEMP_RATE_QUERY
+
+## Columns
+- `COL` (VARCHAR2)
+- `GDS_ON_REQUEST` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,8 @@
+# V5INFAP_UMS.STATUS_ORPHAN
+
+## Columns
+- `GMID` (VARCHAR2) **NOT NULL**
+- `STATUS_ID` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

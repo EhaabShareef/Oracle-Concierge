@@ -1,0 +1,12 @@
+# OPERA.AQ$_CACHED$_MEM_Q_TAB_G
+
+## Columns
+- `MSGID` (RAW) **NOT NULL**
+- `SUBSCRIBER#` (NUMBER) **NOT NULL**
+- `NAME` (VARCHAR2) **NOT NULL**
+- `ADDRESS#` (NUMBER) **NOT NULL**
+- `SIGN` (AQ$_SIG_PROP)
+- `DBS_SIGN` (AQ$_SIG_PROP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

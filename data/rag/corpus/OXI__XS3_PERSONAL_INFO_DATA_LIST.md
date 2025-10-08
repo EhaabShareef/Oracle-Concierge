@@ -1,0 +1,11 @@
+# OXI.XS3_PERSONAL_INFO_DATA_LIST
+
+> XML Element: [PersonalInfoData].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PERSONAL_INFO_DATA` (XS3_PERSONAL_INFO_DATA_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

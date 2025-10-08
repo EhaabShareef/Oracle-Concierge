@@ -1,0 +1,9 @@
+# WMSYS.WM$MODIFIED_TABLES$
+
+## Columns
+- `VTID#` (NUMBER) **NOT NULL**
+- `VERSION` (NUMBER) **NOT NULL**
+- `WORKSPACE#` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

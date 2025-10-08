@@ -1,0 +1,9 @@
+# OXI.XML_TABLELIST
+
+## Columns
+- `SCHEMA` (VARCHAR2)
+- `TABLENAME` (VARCHAR2)
+- `PARENT` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

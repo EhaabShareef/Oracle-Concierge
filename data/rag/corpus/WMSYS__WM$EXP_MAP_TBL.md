@@ -1,0 +1,13 @@
+# WMSYS.WM$EXP_MAP_TBL
+
+## Columns
+- `CODE` (NUMBER)
+- `NFIELD1` (NUMBER)
+- `NFIELD2` (NUMBER)
+- `NFIELD3` (NUMBER)
+- `VFIELD1` (VARCHAR2)
+- `VFIELD2` (VARCHAR2)
+- `VFIELD3` (CLOB)
+
+## Synonyms
+- opera (weight 4.789999999999991)

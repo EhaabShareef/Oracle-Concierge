@@ -1,0 +1,9 @@
+# OXI.XML_ROOM_NUMBER
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ROOM_NUMBER` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

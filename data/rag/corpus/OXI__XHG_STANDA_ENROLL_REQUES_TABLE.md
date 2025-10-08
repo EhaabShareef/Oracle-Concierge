@@ -1,0 +1,10 @@
+# OXI.XHG_STANDA_ENROLL_REQUES_TABLE
+
+> XML Element: [StandardEnrollRequest].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `STANDA_ENROLL_REQUES` (XHG_STANDARD_ENROLL_REQUEST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

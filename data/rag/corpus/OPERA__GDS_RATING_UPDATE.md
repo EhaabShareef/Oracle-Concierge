@@ -1,0 +1,12 @@
+# OPERA.GDS_RATING_UPDATE
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `RATING` (VARCHAR2) **NOT NULL**
+- `PROPUP_ID` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GDS_RATING_UPDATE.PROPUP_ID **constraint** OPERA.GDS_PROPUP_UPDATE.PROPUP_ID (confidence 0.9)

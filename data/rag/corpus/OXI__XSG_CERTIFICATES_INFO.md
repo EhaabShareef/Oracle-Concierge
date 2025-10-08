@@ -1,0 +1,11 @@
+# OXI.XSG_CERTIFICATES_INFO
+
+> XML Element: [Certificate].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `CERTIFICATE` (XSG_CERTIFICATE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

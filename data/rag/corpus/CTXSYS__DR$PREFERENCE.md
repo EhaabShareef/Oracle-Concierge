@@ -1,0 +1,12 @@
+# CTXSYS.DR$PREFERENCE
+
+## Columns
+- `PRE_ID` (NUMBER) **NOT NULL**
+- `PRE_OWNER#` (NUMBER)
+- `PRE_NAME` (VARCHAR2)
+- `PRE_OBJ_ID` (NUMBER)
+- `PRE_CLA_ID` (NUMBER)
+- `PRE_VALID` (CHAR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

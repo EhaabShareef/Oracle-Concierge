@@ -1,0 +1,16 @@
+# DBSNMP.BSLN_BASELINES
+
+> Baselines Designated for Metric Statistics Calculation
+
+## Columns
+- `DBID` (NUMBER) **NOT NULL**
+- `INSTANCE_NAME` (VARCHAR2) **NOT NULL**
+- `BASELINE_ID` (NUMBER) **NOT NULL**
+- `BSLN_GUID` (RAW) **NOT NULL**
+- `TIMEGROUPING` (VARCHAR2)
+- `AUTO_TIMEGROUP` (VARCHAR2) **NOT NULL**
+- `STATUS` (VARCHAR2) **NOT NULL**
+- `LAST_COMPUTE_DATE` (DATE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.MIGRTAG_OPERASID
+
+## Columns
+- `VERSION` (VARCHAR2)
+- `SIDTYPE` (VARCHAR2)
+- `SIDSCRIPT` (CLOB)
+
+## Synonyms
+- opera (weight 4.789999999999991)

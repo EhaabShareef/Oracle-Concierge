@@ -1,0 +1,9 @@
+# V5INFAP_OPSS.CT_91
+
+## Columns
+- `ATTRVAL` (VARCHAR2)
+- `JPS_ATTRS_ID` (NUMBER) **NOT NULL**
+- `JPS_DN_ENTRYID` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

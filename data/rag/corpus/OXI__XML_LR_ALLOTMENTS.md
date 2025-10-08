@@ -1,0 +1,9 @@
+# OXI.XML_LR_ALLOTMENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LR_ALLOTMENT` (XML_LR_ALLOTMENT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

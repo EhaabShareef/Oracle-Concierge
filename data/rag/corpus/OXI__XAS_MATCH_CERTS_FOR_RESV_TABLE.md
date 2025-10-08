@@ -1,0 +1,10 @@
+# OXI.XAS_MATCH_CERTS_FOR_RESV_TABLE
+
+> XML Element: [MatchCertsForResv].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `MATCH_CERTS_FOR_RESV` (XAS_MATCH_CERTS_FOR_RESV_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

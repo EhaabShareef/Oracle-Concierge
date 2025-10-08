@@ -1,0 +1,14 @@
+# OPERA.WORKSTATION_PRINTERS
+
+## Columns
+- `STATION_ID` (VARCHAR2) **NOT NULL** – Workstation ID
+- `PRINT_TASK` (VARCHAR2) **NOT NULL** – Print task.
+- `OUTPUT_DEVICE` (VARCHAR2) **NOT NULL** – Name of the printer.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.WORKSTATION_PRINTERS.STATION_ID **constraint** OPERA.PMS_TERMINALS.STATION_ID (confidence 0.9)
+- OPERA.WORKSTATION_PRINTERS.CHAIN_CODE **constraint** OPERA.PMS_TERMINALS.CHAIN_CODE (confidence 0.9)

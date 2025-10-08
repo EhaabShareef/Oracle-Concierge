@@ -1,0 +1,11 @@
+# OXI.INT_LOGTAB
+
+## Columns
+- `CODE` (NUMBER)
+- `TEXT` (VARCHAR2)
+- `MACHINE` (VARCHAR2)
+- `PROGRAM` (VARCHAR2)
+- `SEQNO` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

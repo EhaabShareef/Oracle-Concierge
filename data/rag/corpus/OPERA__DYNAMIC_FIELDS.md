@@ -1,0 +1,53 @@
+# OPERA.DYNAMIC_FIELDS
+
+## Columns
+- `FORM_MODE` (VARCHAR2) – Stores the modes of each form.
+- `DYNAMIC_FIELDS_ID` (NUMBER) **NOT NULL** – Primary Key  for this table.Sequence no. dynamic_fields_seqno is used to fill this value.
+- `FORM_NAME` (VARCHAR2) **NOT NULL** – Name of the form which is being screenpainted.
+- `BLOCK_NAME` (VARCHAR2) **NOT NULL** – block name of the item to which it belongs to.
+- `ITEM_NAME` (VARCHAR2) **NOT NULL** – Item name  in the form which is being screen painted.
+- `X_POS` (NUMBER) **NOT NULL** – x position of the item at which it is displayed.
+- `Y_POS` (NUMBER) **NOT NULL** – Y position of the item at which it is displayed.
+- `HEIGHT` (NUMBER) **NOT NULL** – Height of the item displayed on the screen.
+- `WIDTH` (NUMBER) **NOT NULL** – Displayed Width of the item  on the screen in that particular mode.
+- `DISPLAYED_YN` (VARCHAR2) **NOT NULL** – Possible Values  'Y' - which means displayed , 'N' - which means it's not displayed in that form mode.
+- `NAVIGABLE_YN` (VARCHAR2) **NOT NULL** – Possible Values  'Y' - which means Navigable , 'N' - which means it's not navigable  in that form mode.
+- `VISUAL_ATTRIBUTE` (VARCHAR2) – Visual Attribute group name assigned to that item.group contains details related to visual attributes like FONT,COLOR,FONT SIZE etc.
+- `DBCOLUMNNAME` (VARCHAR2) – Table column name if that item is a Database columnvalue is null if that is any temporary item in the form.
+- `VALIDATE_ITEM_TRIG` (VARCHAR2) – When-Validate-Item-trigger Pl/Sql  code of that particular item to be fired.This code is entered by the user dynamically at runtime using ScreenPainter features.will fire when the user tries to entersome value into the field and moves to next item.
+- `POST_TEXT_ITEM_TRIG` (VARCHAR2) – Post-Text-Item trigger Pl/Sql  code of that particular item to be fired.This code is entered by the userdynamically at runtime using ScreenPainter features.Fires when a user navigates to this field on the screen and then uses TAB to move to next item even
+- `PROFILETYPE` (VARCHAR2) – Exclusively for PRFORM00. Type of the profile I-INDIVIDUAL S-Source G-Group T-Travel Agent C-Company.
+- `ITEMVALUE` (VARCHAR2) – Initial Value of the item  defined in the form.for Display Items and Buttons value label is saved.for few buttons value of the itemname is saved for which this button acts as a list button to show an LOV.
+- `TABORDER` (NUMBER) – Tab order in the screen.
+- `LOV_SQL` (VARCHAR2) – If the item is an TEXT ITEM and is having a LOV attached to it then the select statement for that LOV s stored in this field. Only for UDF user definable fields.
+- `USED_FOR` (VARCHAR2) – Purpose of the UDF created.
+- `CANVAS_NAME` (VARCHAR2) – Name of the canvas on which this field is displayed.
+- `TAB_NAME` (VARCHAR2) – If the canvas is a tabbed canvas then the name of the tab on which this item is placed.
+- `REQUIRED_YN` (VARCHAR2) – Allowable values 'Y'  column  is mandatory  and 'N' column may be null.
+- `ITEMTYPE` (VARCHAR2) – Type of the item DISPLAY ITEM - LabelTEXT ITEM - Can store value if editable,navigable.BUTTON - Push ButtonCHECK BOX IMAGE - For displayLIST ITEM - field with list of values.
+- `DYNF_ID_HEADER` (NUMBER) – Dynamic_Fields_id of the actual item is stored in this new record for the same item if that item is changed in current form mode for back tracking to find out the actual item in null mode.
+- `PROMPT` (VARCHAR2) – Label of the Item.
+- `ACCESS_KEY` (VARCHAR2) – Internal.
+- `TOOLTIP` (VARCHAR2) – Bubble Help (if applicable) for the item.
+- `VERSION` (VARCHAR2) – Build / Revision of item created.
+- `ITEM_LENGTH` (NUMBER) – Length of the Item.
+- `DATATYPE` (VARCHAR2) – Type of the item (Varchar2, Number, Date).
+- `SUBCLASS_GROUP` (VARCHAR2) – Parent Item  Information.
+- `VALIDATE_FROM_LIST` (VARCHAR2) – Should UDF be validated across an  LOV.
+- `MULTI_SELECT_LOV` (VARCHAR2) – Is UDF  Multi select LOV (Y,N).
+- `AMOUNT_YN` (VARCHAR2) – This field signifies if the value is a numeric field whether it should be formated to the amount format or not
+- `RESORT` (VARCHAR2) – Property this record belongs to
+- `ORG_FIELD_ID` (NUMBER) – links to Field ID in dynamic_fields_sid  /used  to restore original values in multi property environment
+- `FLAGS` (NUMBER) – Screen Painter flags to indicate whether an item is changable/ movable etc.
+- `PROMPT_VA` (VARCHAR2) – Prompt Visual Attribute
+- `NEXT_ITEM` (VARCHAR2) – Related to Navigation of the Items in the Screen.Which is the next item to which the control shouldnavigate.
+- `PREVIOUS_ITEM` (VARCHAR2) – Related to Navigation of the Items in the Screen.Which was the previous  item to which the control was  navigated from.
+- `CHAIN_CODE` (VARCHAR2)
+- `PROMPT_ALIGNMENT_OFFSET` (NUMBER) – Prompt Alignment offset for items.
+- `PROMPT_ATTACHMENT_OFFSET` (NUMBER) – Prompt Attachment offset for items.
+- `COMPARE_DATE` (DATE)
+- `STATUS` (VARCHAR2) – Status possible values - AVAIL - means the UserDefinable field is available to create a new field in the form,CHANGED-means properties  of this field are changed,NULL-means the field remains as it is.
+- `PRE_TEXT_ITEM_TRIG` (VARCHAR2) – Pre-Text-Item trigger Pl/Sql  code of that particular item to be fired.This code is entered by the userdynamically at runtime using ScreenPainter features.
+
+## Synonyms
+- opera (weight 4.789999999999991)

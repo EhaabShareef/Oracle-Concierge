@@ -1,0 +1,139 @@
+# OPERA.TEMP_OLD_ALLOTMENT_DATA
+
+## Columns
+- `TAX_AMOUNT` (NUMBER) – Tax Amount.
+- `ALLOTMENT_HEADER_ID` (NUMBER) **NOT NULL** – Unique Business Block ID.
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to.
+- `ALIAS` (VARCHAR2) – Alias name for the business block.
+- `ALLOTMENT_CODE` (VARCHAR2) – Group code.
+- `ALLOTMENT_ORIGION` (VARCHAR2) – PMS or SC, determines which application create the Business block.
+- `ATTENDEES` (NUMBER) – Number of Attendees for Catering Events.
+- `AVERAGE_RATE` (NUMBER) – Approximate / average rate.
+- `AVG_PEOPLE_PER_ROOM` (NUMBER) – Not used.
+- `BEGIN_DATE` (DATE) – The day this record becomes valid for use by the system.
+- `BFST_DESC` (VARCHAR2) – Breakfast Description.
+- `BFST_PRICE` (NUMBER) – Breakfast Price.
+- `BFST_YN` (VARCHAR2) – Breakfast Included ?.
+- `BOOKINGMETHOD` (VARCHAR2) – Booking Method.
+- `BOOKINGTYPE` (VARCHAR2) – Booking Type.
+- `BOOKING_STATUS` (VARCHAR2) – Business block status of the record.
+- `CANCELLATION_DATE` (DATE) – Cancellation Date. ( Applicable only for cancelled business blocks ).
+- `CANCELLATION_DESC` (VARCHAR2) – User defined description that explains the reason for cancellation. ( Applicable only for cancelled business blocks ).
+- `CANCELLATION_NO` (NUMBER) – Used to store the cancellation number.
+- `CATERINGONLY_YN` (VARCHAR2) – This is a Catering Only Booking ?.
+- `CATERING_PKGS_YN` (VARCHAR2) – Catering packages can be added to the Business Block
+- `CAT_CANX_CODE` (VARCHAR2) – Catering Cancellation code.
+- `CAT_CANX_DATE` (DATE) – Catering Cancellation Date.
+- `CAT_CANX_DESC` (VARCHAR2) – Cancellation Description.
+- `CAT_CANX_NO` (NUMBER) – Catering Cancellation ID.
+- `CAT_CUTOFF` (DATE) – Catering Cutoff Date.
+- `CAT_DECISION` (DATE) – Catering Decision Date.
+- `CAT_EXCHANGE` (NUMBER) – Catering Currency Exchange rate.
+- `CAT_FOLLOWUP` (DATE) – Catering Followup Date.
+- `CAT_OWNER_CODE` (VARCHAR2) – Primary Catering Owner SalesRep Code.
+- `CAT_QUOTE_CURR` (VARCHAR2) – Quoted Catering Currency.
+- `CAT_STATUS` (VARCHAR2) – Catering Status.
+- `CHANNEL` (VARCHAR2) – Channel code attached to this business block.
+- `COMMISSION` (VARCHAR2) – Commission.
+- `COMPANY_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Company attached to this business block.
+- `CONTACT_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Contact Person.
+- `AGENT_CONTACT_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Agent Contact attached to this business block.
+- `CONTRACT_NR` (VARCHAR2) – Contract Number.
+- `DATE_ACL` (DATE) – Date Lead was accepted.
+- `DATE_CFL` (DATE) – Date Lead was confirmed.
+- `DATE_LSL` (DATE) – Date Lead was lost.
+- `DISTRIBUTED_YN` (VARCHAR2) – BEO is distributed.
+- `DUE_DATE` (DATE) – Not in use.
+- `ELASTIC` (NUMBER) – No of days can be extended from End Date even after expiry.
+- `END_DATE` (DATE) – The day this record ceases to be valid for use by the system.
+- `EVENTS_GUARANTEED_YN` (VARCHAR2) – Customer guaranteed the Events.
+- `EXCHANGE_RATE` (NUMBER)
+- `FUNCTIONTYPE` (VARCHAR2) – Type of Catering Function.
+- `GUARANTEE_CODE` (VARCHAR2) – Guarantee Code attached to this Business Block.
+- `HIDE_ACC_INFO_YN` (VARCHAR2) – Hides Account/Contact Info if Y.
+- `INFOBOARD` (VARCHAR2) – Catering Infoboard Name.
+- `INV_CUTOFF_DATE` (DATE) – Date on which the available inventory for the block will be cut-off by the system.
+- `INV_CUTOFF_DAYS` (NUMBER) – Number of days prior to Arrival the whole block will be cut off.
+- `LEADSTATUS` (VARCHAR2) – Lead Status [PEL|LSL|CFL]
+- `LEAD_NEW_YN` (VARCHAR2) – New Lead (Y/N) ?
+- `LEAD_ORIGIN` (VARCHAR2) – Property Code of Lead Origin.
+- `LEAD_RECEIVED_YN` (VARCHAR2) – Lead has been received, not used.
+- `MAINMARKET` (VARCHAR2) – Main Market Code.
+- `MARKET_CODE` (VARCHAR2) – Market code attached to this business block.
+- `METHOD_DUE` (DATE) – Due Date.
+- `OWNER_CODE` (VARCHAR2) – Business Block Owner SREPCODE.
+- `PAYMENT_METHOD` (VARCHAR2) – Mode of payment.
+- `PENDING_SEND_YN` (VARCHAR2) – Indicates if Lead gets send via Lead Server.
+- `PORTERAGE_PRICE` (NUMBER) – Porterage Price.
+- `PORTERAGE_YN` (VARCHAR2) – Porterage Included.
+- `PROPOSAL_VIEW_TOKEN` (VARCHAR2) – The webProposal token to view the proposal.
+- `RATE_CODE` (VARCHAR2) – The rate code for which this record applies.
+- `REPLY_BY` (NUMBER) – Replied by User ID.
+- `REPLY_DATE` (DATE) – Reply Date.
+- `REPLY_STATUS` (VARCHAR2) – Lead Replystatus [ACL|TDL]
+- `REPLY_VIA` (VARCHAR2) – Reply Communication Method.
+- `REPRESENTATIVE` (VARCHAR2) – Group Representative.
+- `RMS_DECISION` (DATE) – Decision Date for Rooms.
+- `RMS_EXCHANGE` (NUMBER) – Rooms Exchange Rate.
+- `RMS_FOLLOWUP` (DATE) – Rooms Followup Date.
+- `RMS_OWNER_CODE` (VARCHAR2) – Primary Rooms Owner SalesRep Code.
+- `RMS_QUOTE_CURR` (VARCHAR2) – Rooms quotes currency code.
+- `ROOMS_PER_DAY` (NUMBER) – Approximate number of rooms per day to be booked.
+- `SENT_BY` (NUMBER) – Lead Sent by User ID.
+- `SENT_DATE` (DATE) – Lead Sent Date.
+- `SENT_VIA` (VARCHAR2) – Lead Sent Communication Method.
+- `SENT_YN` (VARCHAR2) – Lead has been send.
+- `SERVICE_CHARGE` (NUMBER) – Service Charge.
+- `SHOULDER_BEGIN_DATE` (DATE) – Earliest Arrival Date.
+- `SHOULDER_END_DATE` (DATE) – Latest Departure Date.
+- `SOURCE` (VARCHAR2) – Origin of booking that is attached to this business block.
+- `SOURCE_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Source attached to this business block.
+- `DATE_TDL` (DATE) – Date Lead was turned down.
+- `DETAILS_OK_YN` (VARCHAR2) – Contractual Details finalized.
+- `UDFC02` (VARCHAR2) – User-defined character field.
+- `UDFC03` (VARCHAR2) – User-defined character field.
+- `UDFC04` (VARCHAR2) – User-defined character field.
+- `UDFC05` (VARCHAR2) – User-defined character field.
+- `UDFC06` (VARCHAR2) – User-defined character field.
+- `UDFC07` (VARCHAR2) – User-defined character field.
+- `UDFC08` (VARCHAR2) – User-defined character field.
+- `UDFC09` (VARCHAR2) – User-defined character field.
+- `UDFC10` (VARCHAR2) – User-defined character field.
+- `UDFD01` (DATE) – User-defined date field.
+- `UDFD02` (DATE) – User-defined date field.
+- `UDFD03` (DATE) – User-defined date field.
+- `UDFD04` (DATE) – User-defined date field.
+- `UDFD05` (DATE) – User-defined date field.
+- `UDFD06` (DATE) – User-defined date field.
+- `UDFD07` (DATE) – User-defined date field.
+- `UDFD08` (DATE) – User-defined date field.
+- `UDFD09` (DATE) – User-defined date field.
+- `UDFD10` (DATE) – User-defined date field.
+- `UDFN01` (NUMBER) – User-defined numeric field.
+- `UDFN02` (NUMBER) – User-defined numeric field.
+- `UDFN04` (NUMBER) – User-defined numeric field.
+- `UDFN05` (NUMBER) – User-defined numeric field.
+- `UDFN06` (NUMBER) – User-defined numeric field.
+- `UDFN07` (NUMBER) – User-defined numeric field.
+- `UDFN08` (NUMBER) – User-defined numeric field.
+- `UDFN09` (NUMBER) – User-defined numeric field.
+- `UDFN10` (NUMBER) – User-defined numeric field.
+- `OWNER` (NUMBER) – Business Block Owner ID.
+- `RMS_OWNER` (NUMBER) – Rooms Salesmanager ID.
+- `CAT_OWNER` (NUMBER) – Catering SalesManager ID.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `TRACECODE` (VARCHAR2) – Trace Code.
+- `UDFC01` (VARCHAR2) – User-defined character field.
+- `AGENT_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Travel Agent attached to this business block.
+- `DATE_PEL` (DATE) – Date Lead turned Pending.
+- `DESCRIPTION` (VARCHAR2) – Description for Allotment Code.
+- `PROPOSAL_SENT_DATE` (DATE) – The date/time when the proposal was last send out in webProposal for this booking.
+- `TDL_REASON` (VARCHAR2) – Turn Down Reason from entity_detail (TURNDOWNCODES).
+- `UDFN03` (NUMBER) – User-defined numeric field.
+- `CANCELLATION_CODE` (VARCHAR2) – User defined code that idenfies the reason for cancellation. ( Applicable only for cancelled business blocks ).
+
+## Synonyms
+- opera (weight 4.789999999999991)

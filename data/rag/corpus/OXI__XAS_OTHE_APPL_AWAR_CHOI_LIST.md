@@ -1,0 +1,11 @@
+# OXI.XAS_OTHE_APPL_AWAR_CHOI_LIST
+
+> XML Element: [OtherApplicableAwardsChoice].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `OTHER_APPLI_AWARD_CHOIC` (XAS_OTHE_APPL_AWAR_CHOI_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

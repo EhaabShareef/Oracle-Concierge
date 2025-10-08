@@ -1,0 +1,14 @@
+# OPERA.MAIL_TABLES
+
+## Columns
+- `SOURCE_ID` (NUMBER) **NOT NULL**
+- `TABLE_NAME` (VARCHAR2) **NOT NULL**
+- `TABLE_ALIAS` (VARCHAR2)
+- `JOIN_ONLY_YN` (VARCHAR2)
+- `JOIN_ORDER` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MAIL_TABLES.SOURCE_ID **constraint** OPERA.MAIL_SOURCE.SOURCE_ID (confidence 0.9)

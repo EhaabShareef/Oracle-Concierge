@@ -1,0 +1,9 @@
+# CTXSYS.DR$IDX_DICTIONARIES
+
+## Columns
+- `IDX_ID` (NUMBER) **NOT NULL**
+- `DICT_LANG` (VARCHAR2) **NOT NULL**
+- `DICT_LOB` (CLOB)
+
+## Synonyms
+- opera (weight 4.789999999999991)

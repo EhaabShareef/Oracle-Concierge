@@ -1,0 +1,91 @@
+# OPERA.IMPSTAY_TEMP
+
+## Columns
+- `IMPORT_DATE` (DATE) **NOT NULL** – Date the record is uploaded into temporary table.
+- `IMPORT_STATUS` (VARCHAR2) **NOT NULL** – Record Status. New,Complete,Error
+- `IMPORT_MSG` (VARCHAR2) – Error message in case of error.
+- `INTERFACE_ID` (VARCHAR2) **NOT NULL** – Interface Used to import data.
+- `RESORT` (VARCHAR2) – Property
+- `PMS_RESV_NO` (VARCHAR2) – Reservation no of external system.
+- `PMS_RESV_NAME_ID` (VARCHAR2) – Unique id of external system. Incase of null it copies value of PMS_RESV_NO.
+- `RECORD_TYPE` (VARCHAR2) – Type of record. Stay 'ST' or No show 'NS', Cancellation 'CX'.
+- `ARRIVAL_DATE` (DATE) – Arrival date.
+- `DEPARTURE_DATE` (DATE) – Departure date.
+- `NO_OF_NIGHTS` (NUMBER) – Number of nights. Departure date or Number of nights, one of them is required.
+- `BOOK_DATE` (DATE) – Book Date. In case of null takes the value of Arrival date.
+- `BOOKED_ARRIVAL_DATE` (DATE) – Booked Arrival date.
+- `BOOKED_DEPARTURE_DATE` (DATE) – Booked Departure date.
+- `SHARE_NO` (VARCHAR2) – Share no if any.
+- `CANCELLATION_DATE` (DATE) – Cancellation date. Required in case of 'CX' type of records.
+- `ADULTS` (NUMBER) – Number of adults.
+- `CHILDREN` (NUMBER) – Number of children.
+- `ORS_BOOK_NO` (VARCHAR2) – Ors Booking number if any.
+- `ROOM_LABEL` (VARCHAR2) – Room label if any.
+- `ROOM_NUMBER` (VARCHAR2) – Room number if any.
+- `PMS_CURRENCY_CODE` (VARCHAR2) – External System currency code.
+- `SOURCE_CODE` (VARCHAR2) – Source code if any.
+- `CHANNEL` (VARCHAR2) – Channel if any.
+- `PAYMENT_METHOD` (VARCHAR2) – Payment method.
+- `COMP_YN` (VARCHAR2) – Not used.
+- `PMS_NAME_ID` (VARCHAR2) – Name id of external system.In some cases opera name id.Populate using membership card no  if null.
+- `PMS_COMPANY_ID` (VARCHAR2) – External system company name id.
+- `PMS_TRAVEL_ID` (VARCHAR2) – External system travel agent name id.
+- `PMS_WHOLESALER_ID` (VARCHAR2) – External system wholeseller name id.
+- `PMS_GROUP_ID` (VARCHAR2) – External system group name id.
+- `PMS_MISC_ID` (VARCHAR2) – Not used.
+- `RES_INSERT_SOURCE` (VARCHAR2) – Reservation source.
+- `RES_INSERT_SOURCE_TYPE` (VARCHAR2) – Reservation source type.
+- `EXCHANGE_RATE` (VARCHAR2) – Exchange Rate.
+- `ALLOTMENT_CODE` (VARCHAR2) – Block code.
+- `PRIMARY_SHARER_FLAG` (VARCHAR2) – Primary Sharer.
+- `POINTS_YN` (VARCHAR2) – Not used.
+- `UDFC01` (VARCHAR2) – UDF Field.
+- `UDFC02` (VARCHAR2) – UDF Field.
+- `UDFC03` (VARCHAR2) – UDF Field.
+- `UDFC04` (VARCHAR2) – UDF Field.
+- `UDFC05` (VARCHAR2) – UDF Field.
+- `UDFC06` (VARCHAR2) – UDF Field.
+- `UDFC07` (VARCHAR2) – UDF Field.
+- `UDFC08` (VARCHAR2) – UDF Field.
+- `UDFC09` (VARCHAR2) – UDF Field.
+- `UDFC10` (VARCHAR2) – UDF Field.
+- `UDFN01` (NUMBER) – UDF Field.
+- `UDFN02` (NUMBER) – UDF Field.
+- `UDFN03` (NUMBER) – UDF Field.
+- `UDFN04` (NUMBER)
+- `UDFN05` (NUMBER) – UDF Field.
+- `UDFD01` (DATE) – UDF Field.
+- `UDFD02` (DATE) – UDF Field.
+- `UDFD03` (DATE) – UDF Field.
+- `UDFD04` (DATE) – UDF Field.
+- `UDFD05` (DATE) – UDF Field.
+- `P_MEMBERSHIP_NUMBER` (VARCHAR2) – Primary Membership card no of the guest.
+- `BATCH_ID` (NUMBER) **NOT NULL** – Batch Id for the process.
+- `SEQ_NO` (NUMBER) **NOT NULL** – Sequence no.
+- `RATE_AMOUNT` (NUMBER) – Rate amount.
+- `MARKET_CODE` (VARCHAR2) – Market code.
+- `POS_NEG_REV_AMOUNT` (VARCHAR2) – +ve value (1), -ve value (2).
+- `REVENUE_TYPE_1` (VARCHAR2) – Revenue Type.
+- `REVENUE_AMOUNT_1` (NUMBER) – Amount
+- `REVENUE_TYPE_2` (VARCHAR2) – Revenue Type.
+- `REVENUE_AMOUNT_2` (NUMBER) – Amount
+- `REVENUE_TYPE_3` (VARCHAR2) – Revenue Type.
+- `REVENUE_AMOUNT_3` (NUMBER) – Amount
+- `REVENUE_TYPE_4` (VARCHAR2) – Revenue Type.
+- `REVENUE_AMOUNT_4` (NUMBER) – Amount
+- `REVENUE_TYPE_5` (VARCHAR2) – Revenue Type.
+- `REVENUE_AMOUNT_5` (NUMBER) – Amount
+- `POS_CODE` (VARCHAR2) – Point of sales code.
+- `LOCAL_BASE_RATE_AMOUNT` (NUMBER) – Base Rate Amount expressed in property's currency.
+- `BASE_RATE_CURRENCY_CODE` (VARCHAR2) – Currency Code of the Base Rate Code.
+- `BOOKED_ROOM_LABEL` (VARCHAR2) – Holds the category of room originally booked.
+- `CHAIN_CODE` (VARCHAR2) – ASP chain code.
+- `RATE_CODE` (VARCHAR2) – Rate code.
+- `P_MEMBERSHIP_TYPE` (VARCHAR2) – Primary membership type.
+- `FF_MEMBERSHIP_TYPE` (VARCHAR2) – Frequent flyer membership type.
+- `BASE_RATE_CODE` (VARCHAR2) – Rate Code used to calculate current Rate Code dynamically.
+- `EXTERNAL_RESORT_ID` (VARCHAR2) – External code for resort.Either resort or External_resort_id should exist.
+- `FF_MEMBERSHIP_NUMBER` (VARCHAR2) – Frequent flyer Membership card no of the guest.
+
+## Synonyms
+- opera (weight 4.789999999999991)

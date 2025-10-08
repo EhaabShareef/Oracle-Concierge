@@ -1,0 +1,81 @@
+# OPERA.RESORT$_ROOM_CATEGORY
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `ROOM_CLASS` (VARCHAR2) **NOT NULL** – The room class to which this room category belongs
+- `NUMBER_ROOMS` (NUMBER) **NOT NULL** – The physical number of rooms in this room category at this property
+- `SHORT_DESCRIPTION` (VARCHAR2) – The short description for this room category. This field is displayed in lieu of a classic "Room type"
+- `LONG_DESCRIPTION` (VARCHAR2) – The long description for this room category.  If automatically compiled, the concatenated descriptio
+- `COMPILED` (VARCHAR2) – Has this room category's long and short description been compiled from the feature list? Y/N
+- `PSUEDO_ROOM_TYPE` (VARCHAR2) – To Identify Psuedo Room Types. Null indicates not a Psuedo room
+- `ACTIVE_DATE` (DATE) – The date this record becomes valid for use by the system.  User enterable
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `REPLACES_CATEGORY` (VARCHAR2) – When room categories are renamed, this flag indicates which room category this category replaces.
+- `ORDER_BY` (NUMBER) – The order that the booking screen should display this room category. (The display is usually ascendi
+- `MAX_OCCUPANCY` (NUMBER) – The maximum occupancy for this room category
+- `MAX_ROLLAWAYS` (NUMBER) – Not used
+- `RATE_CATEGORY` (VARCHAR2) – Rate category that room category belongs
+- `LABEL` (VARCHAR2) **NOT NULL** – Room type description (4 letter)
+- `GENERIC_FLAG` (VARCHAR2) – Room type generic Y/N
+- `SUITE_YN` (VARCHAR2) – Room type is Suite Y/N.
+- `MEETINGROOM_YN` (VARCHAR2) – Room type is a Meeting Room Y/N.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `RATE_CODE` (VARCHAR2) – Default rate code for the room type
+- `RATE_AMOUNT` (NUMBER) – Default rate amount for the room type
+- `DEF_OCCUPANCY` (NUMBER) – Default occupancy for the room type
+- `IMAGE_ID` (NUMBER) – Internal ID for the room type image.
+- `PSEUDO_YN` (VARCHAR2) – Pseudo room type Y/N
+- `SEND_TO_INTERFACE_YN` (VARCHAR2) – Room type sent to interface Y/N
+- `YIELDABLE_YN` (VARCHAR2) – Room type is yieldable Y/N
+- `YIELD_CATEGORY` (VARCHAR2) – Yield category the room type belongs
+- `AUTO_INCLUDE_YN` (VARCHAR2) – Include room type in the rate header for Myfidelio rates.
+- `INITIAL_ROUND_UP` (NUMBER) – Initial round up value for rates by day by LOS.
+- `INCREMENTS` (NUMBER) – Increment value for rates by day by LOS.
+- `ROTATION_GROUP` (VARCHAR2) – Rotation Group this Room Type belongs to.
+- `AUTO_ROOM_ASSIGN_YN` (VARCHAR2) – A setting of Y will automatically assign an available room number to any reservation that is made for this room type.
+- `SALES_FLAG` (VARCHAR2) – Sales strategy flag for Room Types: L=Lead, U=Upsell, A=Alternate.
+- `UPSELL_YN` (VARCHAR2) – Indicates if the room category can be upsold
+- `ORMS_UPSELL_RANK` (NUMBER) – Relative rank (low to high) of the room category per yield category.
+- `ORMS_UPSELL_AMT` (NUMBER) – Relative amount increase per room category per yield category. Used only in ADF10.
+- `ORMS_DRXTRA_ADULT` (NUMBER) – Daily Rate extra adult additional charge for this room type.
+- `ORMS_DRXTRA_CHILD` (NUMBER) – Daily Rate extra children additional charge for this room type.
+- `MAX_OCCUPANCY_ADULTS` (NUMBER) – The maximum occupancy of adults for this room category.
+- `MAX_OCCUPANCY_CHILDREN` (NUMBER) – The maximum occupancy of children for this room category.
+- `ROOM_POOL` (VARCHAR2) – Room Pool that this room type belongs to. (Used in Marriott mode).
+- `MEMBER_AWARD_ROOM_GRP` (VARCHAR2) – Specifies which membership award room group the room category belongs to.
+- `ORMS_DRXTRA_2ND_ADULT` (NUMBER) – The extra charge on 2nd adult.
+- `ORMS_DRTIER1` (NUMBER) – The extra charge on child in age tier1
+- `ORMS_DRTIER2` (NUMBER) – The extra charge on child in age tier2
+- `ORMS_DRTIER3` (NUMBER) – The extra charge on child in age tier3
+- `RATE_FLOOR` (NUMBER) – This column stores the minimum Rate Amount at which this Room Type can be configured.
+- `MAX_FIX_BED_OCCUPANCY` (NUMBER) – Maximum number of persons that can be accommodated in this room type without providing an extra bed.
+- `MAINTENANCE_YN` (VARCHAR2) – Indicates if rooms of this room type will be available for Room Maintenance functionality.
+- `SMOKING_PREFERENCE` (VARCHAR2) – Specifies the smoking preference for this room type. e.g: SM, NS.
+- `S_LABEL` (VARCHAR2) – Sheratons room category label. Valid values are A..X
+- `S_BEDTYPE` (VARCHAR2) – Mandatory feature from feature table with feature with type b(bed_type)
+- `SELL_THRU_RULE_YN` (VARCHAR2) – Sell through rule
+- `CRS_DESCRIPTION` (VARCHAR2) – CRS description
+- `EVISITOR_FACILITY_ID` (VARCHAR2) – Facility ID for eVisitor.
+- `MIN_OCCUPANCY` (NUMBER) – The minimum occupancy for this room category.
+- `ACCESSIBLE_YN` (VARCHAR2) – Indicates if this room type is accessibility compliant.
+- `CAN_DELETE_YN` (VARCHAR2) – Can delete room type Y/N
+- `OWNER_YN` (VARCHAR2) – Indicates that this room type is for owned units which are not in the rental program.
+- `HOUSEKEEPING` (VARCHAR2) – Room type shows in housekeeping Y/N
+- `ROOMINFO_URL` (VARCHAR2) – URL where room information is stored.
+- `ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – The room category which is valid for this property.  This is actually a synthetic key which the room
+- `AUTO_CHECKIN_YN` (VARCHAR2) – Indicated if a new reservation should be created and automatically checked in whenever the room is checked out. Available for pseudo room types only.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.RESORT$_ROOM_CATEGORY.RESORT **constraint** OPERA.RESORT_ROOM_CLASSES.RESORT (confidence 0.9)
+- OPERA.CC_AUTH_RULES.RESORT **constraint** OPERA.RESORT$_ROOM_CATEGORY.RESORT (confidence 0.9)
+- OPERA.RESORT$_ROOM_CATEGORY.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)
+- OPERA.RESORT$_ROOM_CATEGORY.RESORT **constraint** OPERA.YIELD_CATEGORIES.RESORT (confidence 0.9)
+- OPERA.RESORT$_ROOM_CATEGORY.YIELD_CATEGORY **constraint** OPERA.YIELD_CATEGORIES.YIELD_CATEGORY (confidence 0.9)
+- OPERA.RESORT$_ROOM_CATEGORY.ROOM_CLASS **constraint** OPERA.RESORT_ROOM_CLASSES.ROOM_CLASS (confidence 0.9)
+- OPERA.CC_AUTH_RULES.ROOM_CATEGORY **constraint** OPERA.RESORT$_ROOM_CATEGORY.ROOM_CATEGORY (confidence 0.9)

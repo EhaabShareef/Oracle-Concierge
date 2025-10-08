@@ -1,0 +1,11 @@
+# OXI.XBW_POINT_PARTNER
+
+> XML Element: [PointPartner].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `POINT_PARTNER` (XBW_BWI_POINT_PARTNER_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

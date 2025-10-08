@@ -1,0 +1,9 @@
+# OPERA.BDE_EXCEPTIONS
+
+## Columns
+- `RESORT` (VARCHAR2)
+- `RESV_NAME_ID` (NUMBER)
+- `ERROR_MSG` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OXI.XGP_DEACTIVATE_PROFILE_TABLE
+
+> XML Element: [DeactivateProfile].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `DEACTIVATE_PROFILE` (XGP_DEACTIVATE_PROFILE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

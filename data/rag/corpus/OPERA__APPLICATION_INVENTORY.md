@@ -1,0 +1,9 @@
+# OPERA.APPLICATION_INVENTORY
+
+## Columns
+- `APPLICATION_NAME` (VARCHAR2) – Not Used
+- `MEMBER_NAME` (VARCHAR2) – Not Used
+- `MEMBER_TYPE` (VARCHAR2) – Not Used
+
+## Synonyms
+- opera (weight 4.789999999999991)

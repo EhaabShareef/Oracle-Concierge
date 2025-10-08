@@ -1,0 +1,9 @@
+# OXI.XML_ITEM_INV_COUNTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ITEM_INV_COUNT` (XML_ITEM_INV_COUNT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,8 @@
+# V5INFAP_IAU.IAU_AUDITSERVICE
+
+## Columns
+- `IAU_ID` (NUMBER) **NOT NULL**
+- `IAU_TRANSACTIONID` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

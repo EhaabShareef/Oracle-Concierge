@@ -1,0 +1,9 @@
+# APPQOSSYS.WLM_METRICS_STREAM
+
+## Columns
+- `TIMESTAMP` (DATE)
+- `PC` (VARCHAR2)
+- `NEGATIVE_INTERVAL` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

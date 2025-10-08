@@ -1,0 +1,12 @@
+# OPERA.STAGE_RECORD_ERRORS
+
+## Columns
+- `STAGE_TABLE` (VARCHAR2) **NOT NULL**
+- `ERROR_FIELD` (VARCHAR2) **NOT NULL**
+- `ERROR_DESC` (VARCHAR2)
+- `ERROR_VALUE` (VARCHAR2)
+- `RESORT` (VARCHAR2) **NOT NULL** – The property this record belongs to.
+- `STAGE_RECORD_ID` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

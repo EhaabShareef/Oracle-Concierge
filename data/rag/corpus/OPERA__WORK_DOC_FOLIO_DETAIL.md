@@ -1,0 +1,134 @@
+# OPERA.WORK_DOC_FOLIO_DETAIL
+
+## Columns
+- `DETAIL_CURRENCY_CREDIT` (VARCHAR2) – Credit Amount equivalent in the detail-currency chosen by the user, for the transaction to which this record applies formatted as a string.
+- `DETAIL_CURRENCY` (VARCHAR2) – The Detail-currency Code chosen by the user.
+- `TARGET_RESORT` (VARCHAR2) – Target Resort which is involved in the Cross Property Posings.
+- `TAX_CODE_NO` (VARCHAR2) – Tax code attribute TAX_CODE_NO from TRX$_CODES table.
+- `ACTUAL_POSTING_DATE_TIME` (VARCHAR2) – Actual posting date and time for Interface. Contains the interface posting date and time in hotel date/time format for Interface Postings and Oracle insert date for regular postings.
+- `WORKING_DOC_ID` (NUMBER) **NOT NULL** – Oracle Sequence to identify the folio for Information and Pro-forma folios. This is same as the folio_style column in gst_ar_folio_header table.
+- `RESV_NAME_ID_DETAIL` (NUMBER) – The internal identification number for the reservation to which this record applies.
+- `SOURCE_RESV_NAME_ID` (NUMBER) – The internal identification number for the reservation which this record was generated from.
+- `FOLIO_NO_DETAIL` (NUMBER) – The internal identification number of the Guest Folio to which this record applies.
+- `BILL_NUMBER_DETAIL` (NUMBER) – The value of the field BILL_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `FOLIO_VIEW_DETAIL` (NUMBER) – The Window number of the folio to which this record applies.
+- `REVISION_NUMBER_DETAIL` (NUMBER) – The value of the field REVISION_NO taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `WINDOW_NO` (NUMBER) – The Window number of the folio to which this record applies.
+- `FOLIO_STYLE` (VARCHAR2) – A number to indicate the Layout Style of the Folio to be printed.
+- `PHONE_DETAILS` (VARCHAR2) – Indicate if the Telephone number(s) of the phone call(s) made by the guest during his stay, if any, should be printed in the details part of the guest folio.
+- `ROOM_NUMBER_DETAIL` (VARCHAR2) – Room Number to which this record applies.
+- `TRX_DATE` (VARCHAR2) – The Transaction Date of the transaction to which this record applies.
+- `TRANSACTION_CODE` (VARCHAR2) – Transaction Code to which this record applies.
+- `QUANTITY` (NUMBER) – The value of the field QUANTITY taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `REFERENCE` (VARCHAR2) – The value of the field REFERENCE taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `DESCRIPTION` (VARCHAR2) – The Description of the transaction to which this record applies.
+- `SUPPLEMENT` (VARCHAR2) – The value of the field SUPPLEMENT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `DEBIT` (VARCHAR2) – Debit Amount of the transaction to which this record applies as a string.
+- `CREDIT` (VARCHAR2) – Credit Amount of the transaction to which this record applies as a string.
+- `EURO_DEBIT` (VARCHAR2) – Euro-Equivalent Debit Amount of the transaction to which this record applies as a string.
+- `EURO_CREDIT` (VARCHAR2) – Euro-Equivalent Credit Amount of the transaction to which this record applies as a string.
+- `EXCHANGE_RATE` (VARCHAR2) – Exchange Rate of the transaction to which this record applies.
+- `DETAIL_CURRENCY_DEBIT` (VARCHAR2) – Debit Amount equivalent in the detail-currency chosen by the user, for the transaction to which this record applies formatted as a string.
+- `DETAIL_CURRENCY_EXCHANGE_RT` (NUMBER) – The exchange rate of the detail-currency chosen by the user.
+- `CC_APPROVAL_CODE` (VARCHAR2) – Credit Card Approval Code for the transaction to which this record applies.
+- `EXPIRY_DATE_DETAIL` (DATE) – Expiry Date of the Credit Card used in the transaction that this record applies to.
+- `CURRENCY_DETAIL` (VARCHAR2) – The Currency in which the transaction this record applies to.
+- `EXCH_RATE` (NUMBER) – Exchange rate for this transaction.
+- `EURO_EXCH_RATE` (NUMBER) – Exchange Rate of Euro Currency, as against the Hotels local currency.
+- `POSTED_AMOUNT` (NUMBER) – The value of the field POSTED_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `POSTED_AMOUNT_CHAR` (VARCHAR2) – The value of the field POSTED_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a formatted string
+- `CURR_FORMAT_MASK` (VARCHAR2) – The format mask to be used for printing amounts, as maintained in the hotel data.
+- `REFINVO` (VARCHAR2) – Formatted Invoice Number.
+- `CHEQUE_NUMBER` (VARCHAR2) – The value of the field CHEQUE_NUMBER  taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `NET_AMOUNT` (VARCHAR2) – The value of the field NET_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a formatted string.
+- `GROSS_AMOUNT` (VARCHAR2) – The value of the field GROSS_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a formatted string.
+- `EURO_NET_AMOUNT` (VARCHAR2) – Euro Equivalent of the value of the field NET_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a formatted string.
+- `EURO_GROSS_AMOUNT` (VARCHAR2) – Euro Equivalent of the value of the field GROSS_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a formatted string.
+- `TRX_NO` (NUMBER) – Internally generated Transaction Identification Number to which this record applies.
+- `TRAN_ACTION_ID` (NUMBER) – Internally generated Transaction Action Identification Number for the transaction to which this record applies.
+- `DIRECT_TRX_DATE` (DATE) – The Transaction Date of the transaction to which this record applies.
+- `DIRECT_DEBIT` (NUMBER) – Debit Amount of the transaction to which this record applies as a number.
+- `DIRECT_CREDIT` (NUMBER) – Credit Amount of the transaction to which this record applies as a number.
+- `DIRECT_EURO_DEBIT` (NUMBER) – Euro-Equivalent Debit Amount of the transaction to which this record applies as a number.
+- `DIRECT_EURO_CREDIT` (NUMBER) – Euro-Equivalent Credit Amount of the transaction to which this record applies as a number.
+- `DIRECT_DETAIL_CURRENCY_DEBIT` (NUMBER) – Debit Amount equivalent in the detail-currency chosen by the user, for the transaction to which this record applies formatted as a number.
+- `DIRECT_DETAIL_CURRENCY_CREDIT` (NUMBER) – Credit Amount equivalent in the detail-currency chosen by the user, for the transaction to which this record applies formatted as a number.
+- `DIRECT_NET_AMOUNT` (NUMBER) – The value of the field NET_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a number.
+- `DIRECT_GROSS` (NUMBER) – The value of the field GROSS_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a number.
+- `DIRECT_EURO_NET` (NUMBER) – Euro Equivalent of the value of the field NET_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a number.
+- `DIRECT_EURO_GROSS` (NUMBER) – Euro Equivalent of the value of the field GROSS_AMOUNT taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies as a number.
+- `RECORD_TYPE` (VARCHAR2) – This field used by the Guest Folio Related Views to differentiate if the record provides detail information or summarised information.
+- `SOURCE_ROOM_NUMBER` (VARCHAR2) – Room from where the transaction was generated from.
+- `TRX_CODE_TYPE` (VARCHAR2) – The value of the field TRX_CODE_TYPE taken from the table Financial_Transactions, for the Transaction Identification number to which this record applies.
+- `TOTAL_INCLUSIVE_TAX` (NUMBER) – Total inclusive Tax Amount.
+- `TAX_ELEMENTS` (VARCHAR2) – Comma delimited Tax-List, e.g. if the charge is inclusive of taxes 8% and 9%, this merge code provides 8%,9%.
+- `NAME_ID_DETAIL` (NUMBER) – The internal identification number for the guest  to which this record applies.
+- `GUEST_NAME` (VARCHAR2) – The guest name associated with this transaction
+- `NET_PRICE` (VARCHAR2) – GROSS Amount less total inclusive tax divide by quantity.
+- `ACCOUNT_CODE` (NUMBER) – Internal Number to identify an AR account.
+- `INVOICE_NUMBER` (NUMBER) – Internal invoice number.
+- `TC_TRANSACTION_TYPE` (VARCHAR2) – Transaction type for the transaction indicates if this is payment.
+- `TAX_INCLUSIVE_YN` (VARCHAR2) – Indicates if the Transaction is tax_inclusive.
+- `PRICE_PER_UNIT` (NUMBER) – Price per unit for the transacition posted.
+- `TAX1_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX2_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX3_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX4_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX5_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX6_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX7_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX8_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX9_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX10_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX11_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX12_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX13_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX14_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX15_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX16_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX17_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX18_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX19_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX20_AMT` (VARCHAR2) – Total of the Taxes in this folio, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TOTAL_NET_PRICE` (VARCHAR2) – Total of GROSS Amount less Total Inclusive Tax divide by quantity
+- `FISCAL_TRX_CODE_TYPE` (VARCHAR2) – Fiscal Transaction Code indicator defined in TRX_CODES setup.
+- `ARRANGEMENT_CODE` (VARCHAR2) – Arrangment Code for the Transaction code.
+- `ARRANGEMENT_DESCRIPTION` (VARCHAR2) – Arrangement Description for the Transaction Code.
+- `CREDIT_CARD_NUMBER_DETAIL` (VARCHAR2) – Credit Card used for the payment.
+- `EXPIRY_DATE_CHAR_DETAIL` (VARCHAR2) – Expiry Date of the Credit Card converted to character used in the transaction that this record applies to.
+- `BONUS_CHECK_NUMBER_DETAIL` (VARCHAR2) – Bonus Check Number.
+- `COUPON_NO` (VARCHAR2) – Coupon Number entered when the payment is made through a credit card.
+- `CREDIT_DEBIT_AMOUNT` (VARCHAR2) –  Debit Amount or Credit*-1 Amount converted to string.
+- `PARALLEL_DEBIT` (VARCHAR2) – Parallel debit amount of the transaction to which the record applies. Formatted as string.
+- `PARALLEL_CREDIT` (VARCHAR2) – Parallel credit amount of the transaction to which the record applies. Formatted as string.
+- `DIRECT_PARALLEL_DEBIT` (NUMBER) – Parallel debit amount of the transaction to which the record applies.
+- `DIRECT_PARALLEL_CREDIT` (NUMBER) – Parallel credit amount of the transaction to which the record applies.
+- `INSTALLMENTS_DETAIL` (NUMBER) – The number of installments associated with a credit card payment to show on the folio.
+- `CREDIT_CARD_NO` (VARCHAR2) – Credit Card used for the payment.
+- `TAXAMOUNT` (NUMBER) – Total Tax amount in the folio.
+- `ROUNDING_AMOUNT` (NUMBER) – The value of column GUEST_ACCOUNT_DEBIT when ROUND_LINK_TRXNO is not null.
+- `REVENUE_PAYMENT_TYPE` (VARCHAR2) – Indicates if this record is a revenue or payment type. Possibe values: "REV, PAY,OTH". Used for certain folio styles.
+- `TRX_SERVICE_TYPE` (VARCHAR2) – Transaction Service Type referred from TRX$_CODES. Used for certain country requirements.
+- `TRX_TAX_TYPE_CODE` (VARCHAR2) – Transaction tax type number referred from TRX$_CODES. Used for certain country requirements.
+- `DATA_TYPE` (VARCHAR2) – Indicates what type of data this record contains. Possible values: "BEFORE_CORRECTION", "AFTER_CORRECTION"
+- `COMMENTS` (VARCHAR2) – Posted comments for the transaction.
+- `MEMBER_POINT_ELIGIBILE_IND` (VARCHAR2) – HYATT mode: Indicates the eligibility of a transaction for Membership Credit on the folio: [*] - Not Eligible / [NULL] indicates Eligibility.
+- `INST_REDEMPTION_ELIGIBILE_IND` (VARCHAR2) – HYATT mode: Indicates the eligibility of a transaction for Instant Award on the folio: [§] - Not Eligible / [NULL] indicates Eligibility.
+- `ORIGINAL_ROOM` (VARCHAR2) – Room from where the transaction was originated.
+- `INSERT_DATE` (DATE) – The date the record was inserted.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `CREDIT_CARD_ID` (NUMBER) – Stores the Credit Card ID of the credit card posting.
+- `ORIGINAL_RESV_NAME_ID` (NUMBER) – Internal Reservation ID where this transaction was originated from.
+- `GUID` (RAW) – Unique Row Identifier.
+- `ACCOUNTING_CODE` (VARCHAR2) – Tax Service Accounting Codes used for some Country Legal Requirements.
+- `CORPORATE_DESCRIPTION` (VARCHAR2) – Corporate level description of the transaction code.
+- `DEPOSIT_TRANSACTION_ID` (VARCHAR2) – Deposit Transaction Id for Deposit Transaction.
+- `QUANTITY_CODE` (VARCHAR2) – Quantity Code to determine the quantity of the item used.
+- `TRX_NO_ADDED_BY` (NUMBER) – Transaction number of the parent would be stored in case of Tax generations.
+- `TRX_NO_HEADER` (NUMBER) – Transaction number to link the deposit postings.
+- `TRX_NO_AGAINST_PACKAGE` (NUMBER) – The Transaction number used to link the all the package elements for a particular day.
+- `TAX_RATE` (NUMBER) – The tax rate for this transaction.
+- `TAX_RATE_TYPE` (VARCHAR2) – The tax rate type for this transaction. Possible values: PERCENT, AMOUNT, UDF, TAXTYPES-PERCENT, TAXTYPES-AMOUNT, TAXTYPES-UDF.
+
+## Synonyms
+- opera (weight 4.789999999999991)

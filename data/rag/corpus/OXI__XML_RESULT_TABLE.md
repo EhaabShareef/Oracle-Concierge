@@ -1,0 +1,8 @@
+# OXI.XML_RESULT_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `RESULT` (XML_RESULT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

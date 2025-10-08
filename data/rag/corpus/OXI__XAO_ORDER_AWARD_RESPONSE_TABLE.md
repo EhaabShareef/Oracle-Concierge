@@ -1,0 +1,10 @@
+# OXI.XAO_ORDER_AWARD_RESPONSE_TABLE
+
+> XML Element: [OrderAwardResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `ORDER_AWARD_RESPONSE` (XAO_ORDER_AWARD_RESPONSE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

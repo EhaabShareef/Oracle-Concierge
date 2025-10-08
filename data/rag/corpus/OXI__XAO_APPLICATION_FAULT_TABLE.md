@@ -1,0 +1,10 @@
+# OXI.XAO_APPLICATION_FAULT_TABLE
+
+> XML Element: [ApplicationFault].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `APPLICATION_FAULT` (XAO_APPLICATION_FAULT_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

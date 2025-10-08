@@ -1,0 +1,9 @@
+# OXI.XML_RES_CREDIT_CARDS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RES_CREDIT_CARD` (XML_RES_CREDIT_CARD)
+
+## Synonyms
+- opera (weight 4.789999999999991)

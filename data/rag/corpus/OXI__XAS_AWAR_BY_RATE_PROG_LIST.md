@@ -1,0 +1,11 @@
+# OXI.XAS_AWAR_BY_RATE_PROG_LIST
+
+> XML Element: [AwardsByRateProgram].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AWARDS_BY_RATE_PROGRAM` (XAS_AWAR_BY_RATE_PROG_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

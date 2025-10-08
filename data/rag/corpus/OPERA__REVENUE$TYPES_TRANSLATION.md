@@ -1,0 +1,14 @@
+# OPERA.REVENUE$TYPES_TRANSLATION
+
+## Columns
+- `REV_TYPE` (VARCHAR2) **NOT NULL** – Revenue Type
+- `LANGUAGE` (VARCHAR2) **NOT NULL** – Language Code
+- `DESCRIPTION` (VARCHAR2) – Translation
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.REVENUE$TYPES_TRANSLATION.REV_TYPE **constraint** OPERA.REVENUE$TYPES.REV_TYPE (confidence 0.9)
+- OPERA.REVENUE$TYPES_TRANSLATION.CHAIN_CODE **constraint** OPERA.REVENUE$TYPES.CHAIN_CODE (confidence 0.9)

@@ -1,0 +1,9 @@
+# OXI.XML_NEXT_STATUSES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `NEXT_STATUS` (XML_NEXT_STATUS)
+
+## Synonyms
+- opera (weight 4.789999999999991)

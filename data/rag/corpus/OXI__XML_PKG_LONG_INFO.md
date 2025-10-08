@@ -1,0 +1,9 @@
+# OXI.XML_PKG_LONG_INFO
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `PKG_LONG_INFO` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

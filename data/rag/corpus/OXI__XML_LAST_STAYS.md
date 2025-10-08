@@ -1,0 +1,9 @@
+# OXI.XML_LAST_STAYS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LAST_STAY` (XML_LAST_STAY)
+
+## Synonyms
+- opera (weight 4.789999999999991)

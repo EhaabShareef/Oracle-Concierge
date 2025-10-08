@@ -1,0 +1,8 @@
+# OXI.V6_TELECAT
+
+## Columns
+- `CATEGORY_ORG` (VARCHAR2)
+- `SEQUENCE_ORG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

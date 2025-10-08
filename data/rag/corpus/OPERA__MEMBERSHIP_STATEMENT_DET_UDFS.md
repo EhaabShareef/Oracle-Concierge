@@ -1,0 +1,59 @@
+# OPERA.MEMBERSHIP_STATEMENT_DET_UDFS
+
+## Columns
+- `MEMBER_STATEMENT_ID` (NUMBER) **NOT NULL** – System generated id.
+- `STATEMENT_BATCH_ID` (NUMBER) **NOT NULL** – System generated id.
+- `UDFC01` (VARCHAR2) – User Defined Column.
+- `UDFC02` (VARCHAR2) – User Defined Column.
+- `UDFC03` (VARCHAR2) – User Defined Column.
+- `UDFC04` (VARCHAR2) – User Defined Column.
+- `UDFC05` (VARCHAR2) – User Defined Column.
+- `UDFC06` (VARCHAR2) – User Defined Column.
+- `UDFC07` (VARCHAR2) – User Defined Column.
+- `UDFC08` (VARCHAR2) – User Defined Column.
+- `UDFC09` (VARCHAR2) – User Defined Column.
+- `UDFC10` (VARCHAR2) – User Defined Column.
+- `UDFC11` (VARCHAR2) – User Defined Column.
+- `UDFC12` (VARCHAR2) – User Defined Column.
+- `UDFC14` (VARCHAR2) – User Defined Column.
+- `UDFC15` (VARCHAR2) – User Defined Column.
+- `UDFC16` (VARCHAR2) – User Defined Column.
+- `UDFC17` (VARCHAR2) – User Defined Column.
+- `UDFC18` (VARCHAR2) – User Defined Column.
+- `UDFC19` (VARCHAR2) – User Defined Column.
+- `UDFC20` (VARCHAR2) – User Defined Column.
+- `UDFD01` (DATE) – User Defined Column.
+- `UDFD02` (DATE) – User Defined Column.
+- `UDFD03` (DATE) – User Defined Column.
+- `UDFD04` (DATE) – User Defined Column.
+- `UDFD05` (DATE) – User Defined Column.
+- `UDFD06` (DATE) – User Defined Column.
+- `UDFD07` (DATE) – User Defined Column.
+- `UDFD08` (DATE) – User Defined Column.
+- `UDFD09` (DATE) – User Defined Column.
+- `UDFD10` (DATE) – User Defined Column.
+- `UDFN01` (NUMBER) – User Defined Column.
+- `UDFN02` (NUMBER) – User Defined Column.
+- `UDFN03` (NUMBER) – User Defined Column.
+- `UDFN04` (NUMBER) – User Defined Column.
+- `UDFN05` (NUMBER) – User Defined Column.
+- `UDFN06` (NUMBER) – User Defined Column.
+- `UDFN07` (NUMBER) – User Defined Column.
+- `UDFN08` (NUMBER) – User Defined Column.
+- `UDFN09` (NUMBER) – User Defined Column.
+- `UDFN10` (NUMBER) – User Defined Column.
+- `UDFN11` (NUMBER) – User Defined Column.
+- `UDFN12` (NUMBER) – User Defined Column.
+- `UDFN13` (NUMBER) – User Defined Column.
+- `UDFN14` (NUMBER) – User Defined Column.
+- `UDFN15` (NUMBER) – User Defined Column.
+- `UDFN16` (NUMBER) – User Defined Column.
+- `UDFN17` (NUMBER) – User Defined Column.
+- `UDFN18` (NUMBER) – User Defined Column.
+- `UDFN20` (NUMBER) – User Defined Column.
+- `UDFC13` (VARCHAR2) – User Defined Column.
+- `UDFN19` (NUMBER) – User Defined Column.
+- `CHAIN_CODE` (VARCHAR2) – The Chain code of the chain for which this record belongs to.
+
+## Synonyms
+- opera (weight 4.789999999999991)

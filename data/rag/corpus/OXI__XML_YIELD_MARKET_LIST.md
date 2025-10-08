@@ -1,0 +1,9 @@
+# OXI.XML_YIELD_MARKET_LIST
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `YIELD_MARKET_LIST` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_LINKED_BLOCKS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `LINKED_BLOCK` (XML_LINKED_BLOCK)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_RESORT_ARS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RESORT_AR` (XML_RESORT_AR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

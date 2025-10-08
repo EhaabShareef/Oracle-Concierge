@@ -1,0 +1,8 @@
+# DBSFWUSER.IP_ACL
+
+## Columns
+- `SERVICE_NAME` (VARCHAR2) **NOT NULL**
+- `HOST` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

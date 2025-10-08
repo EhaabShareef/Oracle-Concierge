@@ -1,0 +1,8 @@
+# V5INFAP_UMS.CLIENT_QUEUE
+
+## Columns
+- `APPLICATION_NAME` (VARCHAR2)
+- `QUEUE_ID` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

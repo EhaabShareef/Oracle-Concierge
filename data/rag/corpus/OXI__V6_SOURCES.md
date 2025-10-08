@@ -1,0 +1,11 @@
+# OXI.V6_SOURCES
+
+## Columns
+- `SCODE_ORG` (VARCHAR2)
+- `TEXT_ORG` (VARCHAR2)
+- `MAINGROUP_ORG` (VARCHAR2)
+- `FO_SEQ_ORG` (NUMBER)
+- `SC_SEQ_ORG` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

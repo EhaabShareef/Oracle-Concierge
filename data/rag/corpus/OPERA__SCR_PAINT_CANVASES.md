@@ -1,0 +1,16 @@
+# OPERA.SCR_PAINT_CANVASES
+
+## Columns
+- `FORM_ID` (VARCHAR2) **NOT NULL**
+- `CANVAS_NAME` (VARCHAR2)
+- `PARENT_CANVAS` (VARCHAR2)
+- `X_POS` (NUMBER) **NOT NULL**
+- `Y_POS` (NUMBER) **NOT NULL**
+- `HEIGHT` (NUMBER) **NOT NULL**
+- `WIDTH` (NUMBER) **NOT NULL**
+- `TABED` (VARCHAR2)
+- `APPEARANCE` (VARCHAR2) – specifies the visual representation
+- `DISPLAY_MODE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

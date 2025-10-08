@@ -1,0 +1,10 @@
+# WMSYS.WM$NEXTVER_TABLE$
+
+## Columns
+- `VERSION` (NUMBER) **NOT NULL**
+- `WORKSPACE#` (NUMBER) **NOT NULL**
+- `NEXT_VERS` (VARCHAR2) **NOT NULL**
+- `SPLIT` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

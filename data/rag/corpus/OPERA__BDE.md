@@ -1,0 +1,111 @@
+# OPERA.BDE
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `RESV_NAME_ID` (NUMBER) **NOT NULL** – Reservation Name ID.
+- `RECORD_ID` (NUMBER) **NOT NULL**
+- `CHAIN_CODE` (VARCHAR2) – Chain Code of the property.
+- `RESV_STATUS` (VARCHAR2) – Reservation Status
+- `CONFIRMATION_NO` (VARCHAR2) – Confirmation Number.
+- `CONFIRMATION_LEG_NO` (NUMBER) – Confirmation Leg Number.
+- `FREQUENT_FLYER_TYPE` (VARCHAR2) – Membership Type.
+- `FREQUENT_FLYER_LEVEL` (VARCHAR2) – Membership Level.
+- `BOOKING_LEAD_TIME` (NUMBER) – Number of Days before booking was made.
+- `ARRIVAL` (DATE) – Guest Arrival Date.
+- `NIGHTS` (NUMBER) – Guest Total Length of Stay.
+- `DEPARTURE` (DATE) – Guest Departure Date.
+- `ADULTS` (NUMBER) – Total Number of Adults.
+- `CHILDREN` (NUMBER) – Total Number of Children.
+- `NO_OF_ROOMS` (NUMBER) – Total rooms booked for this reservation.
+- `ROOM_CATEGORY_LABEL` (VARCHAR2) – Booking Room Type.
+- `SMOKING_PREFERENCE` (VARCHAR2) – Smoking Preference (SK/NS)
+- `CURRENCY_CODE` (VARCHAR2) – Currency of the Rate Amount.
+- `DECIMAL_POSITIONS` (NUMBER) – Decimal Position currency supported.
+- `TOTAL_ROOM_REVENUE` (NUMBER) – Total Room Amount (Inc Packages) for the Stay.
+- `TOTAL_ROOM_REVENUE_TAX` (NUMBER) – Total Room Amount (Inc Packages and Taxes) for the Stay.
+- `COMMISION_AMOUNT` (VARCHAR2) – Commission paid for the reservation.
+- `COMMISION_PCT_FLT` (VARCHAR2) – Commission paid in Percentage or Flat flag (P/F).
+- `PAYMENT_METHOD` (VARCHAR2) – Reservation Payment Method (AX,CA,CK,VA etc.).
+- `CREDIT_CARD_NUMBER` (VARCHAR2) – Credit Card Number.
+- `GUARANTEE_CODE` (VARCHAR2) – Reservation Type.
+- `PROMOTION_CODE` (VARCHAR2) – Promotion Codes.
+- `PROMOTIONS` (VARCHAR2) – Promotions.
+- `MARKET_CODE` (VARCHAR2) – Market Code used for booking.
+- `RATE_CODE` (VARCHAR2) – Rate Code used for booking.
+- `GROUP_CODE` (VARCHAR2) – Group Code of the Rate.
+- `BLOCK_CODE` (VARCHAR2) – Group Code if this is group booking.
+- `RATE_DESCRIPTION` (VARCHAR2) – Rate Description.
+- `RATE_CLASS` (VARCHAR2) – Rate Class.
+- `RATE_CATEGORY` (VARCHAR2) – Rate Category.
+- `RATE_LEVEL` (NUMBER) – Rate Level this rate code belongs to.
+- `ORIGIN_OF_BOOKING` (VARCHAR2) – Booking source code.
+- `OWNER_AIRLINE` (VARCHAR2) – Booking Channel Code.
+- `OPERATOR_ID` (VARCHAR2) – User who created/modified the booking.
+- `SPECIAL_REQUESTS` (VARCHAR2) – Special Requests attached to reservation.
+- `TRAVEL_AGENT_PHONE` (VARCHAR2) – Travel Agent Phone Number.
+- `GUEST_BUSINESS_PHONE` (VARCHAR2) – Guest Business Phone Number.
+- `GUEST_HOME_PHONE` (VARCHAR2) – Guest Home Phone Number.
+- `GUEST_FAX` (VARCHAR2) – Guest Fax Number.
+- `GUEST_MOBILE` (VARCHAR2) – Guest Mobile Number.
+- `TRAVEL_AGENT_EMAIL` (VARCHAR2) – Travel Agent Email Address.
+- `GUEST_BUSINESS_EMAIL` (VARCHAR2) – Guest Business Email Address.
+- `GUEST_HOME_EMAIL` (VARCHAR2) – Guest Home Email Address.
+- `GUEST_OTHER_EMAIL` (VARCHAR2) – Guest Other Email Address.
+- `TRAVEL_AGENT_ID` (NUMBER) – Travel Agent Internal ID.
+- `TRAVEL_AGENT_CODE` (VARCHAR2) – Travel Agent Code.
+- `TRAVEL_AGENT_NAME` (VARCHAR2) – Travel Agent Name.
+- `TRAVEL_AGENT_ADDRESS1` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_ADDRESS2` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_ADDRESS3` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_ADDRESS4` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_CITY` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_CSP` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_POSTAL_CODE` (VARCHAR2) – Travel Agent Address.
+- `TRAVEL_AGENT_COUNTRY_CODE` (VARCHAR2) – Travel Agent Address.
+- `CORPORATE_ID` (NUMBER) – Corporate Internal ID.
+- `CORPORATE_CODE` (VARCHAR2) – Corporate Code.
+- `CORPORATE_NAME` (VARCHAR2) – Corporate Name.
+- `CORPORATE_ADDRESS1` (VARCHAR2) – Corporate Address.
+- `CORPORATE_ADDRESS2` (VARCHAR2) – Corporate Address.
+- `CORPORATE_ADDRESS3` (VARCHAR2) – Corporate Address.
+- `CORPORATE_ADDRESS4` (VARCHAR2) – Corporate Address.
+- `CORPORATE_CITY` (VARCHAR2) – Corporate Address.
+- `CANCELLATION_NO` (VARCHAR2) – Reservation Cancellation Number.
+- `FREQUENT_FLYER_NUMBER` (VARCHAR2) – Membership Card Number.
+- `GUEST_TITLE` (VARCHAR2) – Guest Title.
+- `GUEST_FIRST_NAME` (VARCHAR2) – Guest First Name.
+- `GUEST_LAST_NAME` (VARCHAR2) – Guest Last Name.
+- `GUEST_ID` (NUMBER) – Guest Internal ID.
+- `GUEST_ADDRESS1` (VARCHAR2) – Guest Address.
+- `GUEST_ADDRESS2` (VARCHAR2) – Guest Address.
+- `GUEST_ADDRESS3` (VARCHAR2) – Guest Address.
+- `GUEST_ADDRESS4` (VARCHAR2) – Guest Address.
+- `GUEST_CITY` (VARCHAR2) – Guest Address.
+- `GUEST_CSP` (VARCHAR2) – Guest Address.
+- `GUEST_POSTAL_CODE` (VARCHAR2) – Guest Address.
+- `GUEST_COUNTRY_CODE` (VARCHAR2) – Guest Address.
+- `BOOKER_CLIENT_ID` (VARCHAR2) – Not used.
+- `BOOKER_ID_TYPE` (VARCHAR2) – Not used.
+- `SUBCHANNEL` (VARCHAR2) – SGA Code (Signature Airline Code).
+- `CANCELLATION_CODE` (VARCHAR2) – Cancellation Reason Code.
+- `SHARE_ID` (NUMBER) – Share ID.
+- `SOURCE_NAME` (VARCHAR2) – Source of Reservation.
+- `FPC` (VARCHAR2)
+- `BUSINESS_DATE_CREATED` (DATE)
+- `GUEST_MIDDLE_NAME` (VARCHAR2)
+- `LOYALTY_NUMBER` (VARCHAR2) – Loyalty Membership Card Number.
+- `LOYALTY_TYPE` (VARCHAR2) – Loyalty Membership Type.
+- `LOYALTY_LEVEL` (VARCHAR2) – Loyalty Membership Level.
+- `LOYALTY_EXPIRY_DATE` (DATE) – Loyalty Membership Expiry Date.
+- `PRODUCTS` (VARCHAR2) – Products Codes
+- `CORPORATE_POSTAL_CODE` (VARCHAR2) – Corporate Address.
+- `CORPORATE_COUNTRY_CODE` (VARCHAR2) – Corporate Address.
+- `FREQUENT_FLYER_EXPIRY_DATE` (DATE) – Membership Expiry Date.
+- `RESV_CENTER_ID` (VARCHAR2) – Reservation Center where reservation was created.
+- `CORPORATE_CSP` (VARCHAR2) – Corporate Address.
+- `UPDATE_DATE` (DATE) **NOT NULL** – Time Stamp when record in this table was last inserted/updated.
+- `GDS_RECORD_LOCATOR` (VARCHAR2) – GDS Reservation ID.
+- `RESV_CENTER_TRX_DATE` (DATE) – Date and Time when record was last updated by CRO.
+
+## Synonyms
+- opera (weight 4.789999999999991)

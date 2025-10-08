@@ -1,0 +1,15 @@
+# OPERA.GDS_RATE_LEVEL
+
+## Columns
+- `GDS_RATE_LEVEL` (VARCHAR2) **NOT NULL**
+- `GDS_HOST` (VARCHAR2) **NOT NULL** – Valid GDS Host
+- `UPDATE_DATE` (DATE) **NOT NULL**
+- `UPDATE_USER` (NUMBER) **NOT NULL**
+- `GDS_RATE_PLAN_TYPE` (VARCHAR2) – Rate Plan Type.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `INSERT_DATE` (DATE) **NOT NULL**
+- `INSERT_USER` (NUMBER) **NOT NULL**
+- `DESCRIPTION` (VARCHAR2) – Description of Rate Level
+
+## Synonyms
+- opera (weight 4.789999999999991)

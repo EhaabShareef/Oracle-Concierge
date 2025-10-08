@@ -1,0 +1,10 @@
+# OXI.XGP_CREATE_PROFIL_RESPON_TABLE
+
+> XML Element: [CreateProfileResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `CREATE_PROFIL_RESPON` (XGP_CREATE_RESPONSE_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

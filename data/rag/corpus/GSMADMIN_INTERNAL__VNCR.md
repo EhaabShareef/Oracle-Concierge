@@ -1,0 +1,10 @@
+# GSMADMIN_INTERNAL.VNCR
+
+## Columns
+- `NAME` (VARCHAR2) **NOT NULL**
+- `GROUP_ID` (VARCHAR2)
+- `HOSTID` (NUMBER) **NOT NULL**
+- `HOSTNAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

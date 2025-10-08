@@ -1,0 +1,81 @@
+# OPERA.GUEST$_ENROLLMENT
+
+## Columns
+- `ENROLLMENT_SEQ_ID` (NUMBER) **NOT NULL** – Internal sequence number
+- `ENROLLMENT_REC_TYPE` (VARCHAR2) **NOT NULL** – Insert or Update
+- `MEMBERSHIP_NO` (VARCHAR2) **NOT NULL** – Membership number for the membership type
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Memberhsip type
+- `PMT_METHOD` (VARCHAR2) – Payment method for the enrollment fee
+- `MPCODE` (VARCHAR2) – Market program code
+- `RATE_CODE` (VARCHAR2) – Rate code
+- `SOURCE_CODE` (VARCHAR2) – Source code
+- `RESORT` (VARCHAR2) – The property that the record belongs to
+- `LAST_NAME` (VARCHAR2) – Last name of the guest
+- `FIRST_NAME` (VARCHAR2) – First name of the guest
+- `MIDDLE_INITIAL` (VARCHAR2) – Middle initial for the guest
+- `PREF_NAME` (VARCHAR2) – Preference
+- `BUSINESS_TITLE` (VARCHAR2) – Job title for the guest
+- `BIRTH_DATE` (DATE) – Birthdate of the guest
+- `HOME_OR_BUSINESS_FLAG` (VARCHAR2) – Address type (home, business)
+- `ADDRESS_1` (VARCHAR2) – First line of the address
+- `ADDRESS_2` (VARCHAR2) – Second line of the guest address
+- `CITY` (VARCHAR2) – City of the guest
+- `STATE` (VARCHAR2) – State of the guest
+- `ZIP_CODE` (VARCHAR2) – Zip code of the guest
+- `COUNTRY` (VARCHAR2) – Country of the guest
+- `HOME_PHONE` (VARCHAR2) – Home phone number for the guest
+- `BUSINESS_PHONE` (VARCHAR2) – Business phone number
+- `BUSINESS_EXT` (VARCHAR2) – Business phone number extension
+- `COMM_NAME` (VARCHAR2) – Company name
+- `EMAIL_ADDRESS` (VARCHAR2) – Email address for the guest
+- `EMAIL_PREF_CODE` (VARCHAR2) – User preference email language code
+- `LANGUAGE_CODE` (VARCHAR2) – Preferred language for the guest
+- `CURRENCY_CODE` (VARCHAR2) – Currency code
+- `PASSPORT_NUMBER` (VARCHAR2) – Guest passport number
+- `COUNTRY_BIRTH` (VARCHAR2) – Country the guest was born in
+- `COUNTRY_CITIZEN` (VARCHAR2) – Citizenship of the guest
+- `CC_TYPE` (VARCHAR2) – Type of credit card (visa, mastercard, etc.)
+- `CC_EXPIRATION_DATE` (DATE) – Credit card expiration date
+- `PMT_AMOUNT` (NUMBER) – Enrollment fee for the guest
+- `PMT_CC_NO` (VARCHAR2) – Credit card number used for payment
+- `PMT_CC_NAME` (VARCHAR2) – Bank name for the credit card used in payment
+- `PMT_CC_TYPE` (VARCHAR2) – Credit card type used for payment
+- `PMT_CC_EXPIRATION_DATE` (DATE) – Expiration date for the credit card used for payment
+- `SET_NUMBER` (VARCHAR2) – Account number
+- `AGENT_MEMBER_NO` (VARCHAR2) – User id who created the record
+- `CRESNUMBER` (VARCHAR2) – Central Reservations id number
+- `INSERT_USER` (NUMBER) – The user that created the record
+- `INSERT_DATE` (DATE) – The date the record was created
+- `CPI_NUMBER` (NUMBER)
+- `CC_EXPIRATION_DATE_STR` (VARCHAR2) – Encrypted credit card expiration date.
+- `PMT_CC_EXPIRATION_DATE_STR` (VARCHAR2) – Encrypted payment credit card expiration date.
+- `TMP_CCN` (VARCHAR2) – Temporary Credit Card number.
+- `TMP_EDS` (VARCHAR2) – Temporary Expiry Date.
+- `TMP_PMT_CCN` (VARCHAR2) – Temporary Credit Card number used for Payment.
+- `TMP_PMT_EDS` (VARCHAR2) – Temporary Expiry Date used for Payment.
+- `CREDIT_CARD_ID` (NUMBER) – Credit Card ID.
+- `PMT_CREDIT_CARD_ID` (NUMBER) – Credit Card ID used for payment.
+- `LOYALTY_SEGMENTS` (VARCHAR2) – Comma separated list of loyalty segment codes.
+- `ALT_LAST_NAME` (VARCHAR2) – Alternate Last name of the guest.
+- `ALT_FIRST_NAME` (VARCHAR2) – Alternate First name of the guest.
+- `ALT_MIDDLE_INITIAL` (VARCHAR2) – Alternate Middle initial of the guest.
+- `ALT_PREF_NAME` (VARCHAR2) – Alternate Guest Title.
+- `ALT_LANGUAGE_CODE` (VARCHAR2) – Alternate Language Code.
+- `ALT_SALUTATION` (VARCHAR2) – Alternate Salutation.
+- `ALT_ENVELOPE_GREETING` (VARCHAR2) – Alternate Envelope Greeting.
+- `CHAIN_CODE` (VARCHAR2) – Chain code.
+- `CC_NO` (VARCHAR2) – Credit card number
+- `CC_NAME` (VARCHAR2) – Credit card bank name
+- `PMT_TYPE` (VARCHAR2) – Type of payment for the enrollment fee
+- `COUNTRY_PASSPORT` (VARCHAR2) – Country issued passport
+- `MEMBERSHIP_LEVEL` (VARCHAR2) **NOT NULL** – Membership level for the guest
+- `EMPLOYEE_DEPARTMENT` (VARCHAR2) – The Department that the employee who is enrolling the guest belongs.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GUEST_ENROLLMENT_COMM_PREF.ENROLLMENT_SEQ_ID **constraint** OPERA.GUEST$_ENROLLMENT.ENROLLMENT_SEQ_ID (confidence 0.9)
+- OPERA.GUEST_ENROLLMENT_PHONE.ENROLLMENT_SEQ_ID **constraint** OPERA.GUEST$_ENROLLMENT.ENROLLMENT_SEQ_ID (confidence 0.9)
+- OPERA.GUEST_ENROLLMENT_PREF.ENROLLMENT_SEQ_ID **constraint** OPERA.GUEST$_ENROLLMENT.ENROLLMENT_SEQ_ID (confidence 0.9)
+- OPERA.GUEST_ENROLLMENT_ADDRESS.ENROLLMENT_SEQ_ID **constraint** OPERA.GUEST$_ENROLLMENT.ENROLLMENT_SEQ_ID (confidence 0.9)

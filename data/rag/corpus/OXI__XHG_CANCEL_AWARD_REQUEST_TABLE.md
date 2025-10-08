@@ -1,0 +1,10 @@
+# OXI.XHG_CANCEL_AWARD_REQUEST_TABLE
+
+> XML Element: [CancelAwardRequest].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `CANCEL_AWARD_REQUEST` (XHG_CANCEL_AWARD_REQUEST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

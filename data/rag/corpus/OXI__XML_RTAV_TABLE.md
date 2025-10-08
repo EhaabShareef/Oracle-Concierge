@@ -1,0 +1,8 @@
+# OXI.XML_RTAV_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `RTAV` (XML_RTAV_MESSAGE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

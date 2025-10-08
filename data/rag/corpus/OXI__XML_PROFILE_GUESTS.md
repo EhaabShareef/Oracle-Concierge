@@ -1,0 +1,9 @@
+# OXI.XML_PROFILE_GUESTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `PROFILE_GUEST` (XML_PROFILE_GUEST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

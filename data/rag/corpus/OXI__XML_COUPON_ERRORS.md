@@ -1,0 +1,9 @@
+# OXI.XML_COUPON_ERRORS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `COUPON_ERROR` (XML_COUPON_ERROR)
+
+## Synonyms
+- opera (weight 4.789999999999991)

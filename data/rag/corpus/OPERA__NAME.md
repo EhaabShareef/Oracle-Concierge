@@ -1,0 +1,332 @@
+# OPERA.NAME
+
+## Columns
+- `UDFN29` (NUMBER) – User defined number field.
+- `UDFN30` (NUMBER) – User defined number field.
+- `UDFN31` (NUMBER) – User defined number field.
+- `UDFN32` (NUMBER) – User defined number field.
+- `UDFN33` (NUMBER) – User defined number field.
+- `UDFN34` (NUMBER) – User defined number field.
+- `UDFN35` (NUMBER) – User defined number field.
+- `UDFN36` (NUMBER) – User defined number field.
+- `UDFN37` (NUMBER) – User defined number field.
+- `UDFN38` (NUMBER) – User defined number field.
+- `UDFN39` (NUMBER) – User defined number field.
+- `UDFN40` (NUMBER) – User defined number field.
+- `UDFD01` (DATE) – User defined date field.
+- `UDFD02` (DATE) – User defined date field.
+- `UDFD03` (DATE) – User defined date field.
+- `UDFD04` (DATE) – User defined date field.
+- `UDFD05` (DATE) – User defined date field.
+- `UDFD06` (DATE) – User defined date field.
+- `UDFD07` (DATE) – User defined date field.
+- `NAME_ID` (NUMBER) **NOT NULL** – The primary key for this table.
+- `NAME_CODE` (VARCHAR2) – The unique key of this name stores IATA#, Company # etc.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `PRIMARY_NAME_ID` (NUMBER) – Not Used.
+- `REPEAT_GUEST_ID` (VARCHAR2) – The primary membership # for this guest.
+- `MAIL_LIST` (VARCHAR2) – This indicates whether the mailing list must be sent to the guest.
+- `MAIL_TYPE` (VARCHAR2) – The type of mail this user should be sent.
+- `FOLLOW_ON` (VARCHAR2) – The follow on for this individual (I.E: III, etc).
+- `BUSINESS_TITLE` (VARCHAR2) – The business title for this individual.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `ARC_UPDATE_DATE` (DATE) – The date this record was last updated by the ARC update program.
+- `UPDATE_FAX_DATE` (DATE) – The last date this record's fax # was updated.
+- `BIRTH_DATE` (DATE) – Date of Birth of the Individual Profiles.
+- `COLLECTION_USER_ID` (NUMBER) – The user that has been assigned to this account for collections.
+- `COMPANY` (VARCHAR2) – This column store the Name of the Company Profiles.
+- `LEGAL_COMPANY` (VARCHAR2) – The legal company name for this company.
+- `FIRST` (VARCHAR2) – The first name of an individual name.
+- `MIDDLE` (VARCHAR2) – The middle name of this individual.
+- `LAST` (VARCHAR2) – The last name of the individual Profile and Search name ofr the other Types of Profiles (Group, Travel Agent & Source) are stored in this column.
+- `NICKNAME` (VARCHAR2) – The nickname of this individual.
+- `TITLE` (VARCHAR2) – The title of the individual.
+- `SOUND_EX_LAST` (VARCHAR2) – The soundex value for this individual record. Used for performance reasons when finding a name based on the sounds.
+- `EXTERNAL_REFERENCE_REQU` (VARCHAR2) – Not Used.
+- `VIP_STATUS` (VARCHAR2) – VIP Status of the Individual.
+- `VIP_AUTHORIZATION` (VARCHAR2) – Not Used.
+- `BILLING_PROFILE_CODE` (VARCHAR2) – For tour operators the type of billing profile for this name.
+- `RATE_STRUCTURE` (VARCHAR2) – The default rate structure for this name.
+- `NAME_COMMENT` (VARCHAR2) – Not Used.
+- `TOUR_OPERATOR_TYPE` (VARCHAR2) – The type of tour operator. Only valid for tour operators/wholesalers.
+- `REGION` (VARCHAR2) – The region for this name.
+- `TYPE_OF_1099` (VARCHAR2) – What type of 1099 is issued to this name.
+- `TAX1_NO` (VARCHAR2) – The tax id of this name.  Usually issued by a government agency.  Used by 1099 printing.
+- `COMPANY_NAME_ID` (NUMBER) – Not used.
+- `EXTERNAL_REFERENCE_REQUIRED` (VARCHAR2) – During the booking process, is the user required to enter the tour operator or TA record locator.
+- `VENDOR_ID` (NUMBER) – The Oracle Financials vendor id for this record.  Used with the Oracle Financials A/P interface.
+- `VENDOR_SITE_ID` (NUMBER) – The Oracle Financial vendor site id for this record.  Used with the Oracle Financials A/P interface.
+- `ARC_OFFICE_TYPE` (VARCHAR2) – The ARC office type (received from ARC Update program)
+- `TAX2_NO` (VARCHAR2) – Tax No
+- `UDFD08` (DATE) – User defined date field.
+- `SALESREP` (VARCHAR2) – Sales Representative Code for this profile.
+- `TRACECODE` (VARCHAR2) – Code to Trace a record for all Triggered actions.
+- `GEOGRAPHIC_REGION` (VARCHAR2) – Not used.
+- `GUEST_CLASSIFICATION` (VARCHAR2) – Not used.
+- `PRIMARY_ADDRESS_ID` (NUMBER) – Not used.
+- `PRIMARY_PHONE_ID` (NUMBER) – Not used.
+- `TAX_EXEMPT_STATUS` (VARCHAR2) – Not used.
+- `GDS_TRANSACTION_NO` (VARCHAR2) – Not used.
+- `NATIONALITY` (VARCHAR2) – Nationality of the individual.
+- `LANGUAGE` (VARCHAR2) – Primary language used for the profile.
+- `SALUTATION` (VARCHAR2) – Salutation Greeting
+- `PASSPORT` (VARCHAR2) – Passport Number
+- `HISTORY_YN` (VARCHAR2) – Keep guest in history Y/N
+- `RESV_CONTACT` (VARCHAR2) – Reservation Contact person.
+- `CONTRACT_NO` (VARCHAR2) – Group Contract number.
+- `CONTRACT_RECV_DATE` (DATE) – The date the group contract was received.
+- `ACCT_CONTACT` (VARCHAR2) – Billing contact person in company.
+- `PRIORITY` (VARCHAR2) – Priority of the account
+- `INDUSTRY_CODE` (VARCHAR2) – The Industry this profile belongs to. Used only for the Non-Individual Profiles.
+- `ROOMS_POTENTIAL` (VARCHAR2) – Potential no of rooms per year for a account
+- `COMPETITION_CODE` (VARCHAR2) – Competaion code .
+- `SCOPE` (VARCHAR2) – Scope of the account
+- `SCOPE_CITY` (VARCHAR2) – Scope City
+- `TERRITORY` (VARCHAR2) – TERRITORY of  a account
+- `ACTIONCODE` (VARCHAR2) – Mailing action Codes
+- `ACTIVE_YN` (VARCHAR2) – Profile is active or not.
+- `MASTER_ACCOUNT_YN` (VARCHAR2) – Is this account a master account (Y/N)?
+- `NAME_TYPE` (VARCHAR2) **NOT NULL** – The type of Profile.
+- `SNAME` (VARCHAR2) **NOT NULL** – The Uppercase value of Last or Company.
+- `NAME_TAX_TYPE` (VARCHAR2) – Not used.
+- `SFIRST` (VARCHAR2) – Uppercase value of First Name.
+- `AR_NO` (VARCHAR2) – Account Receivable No. of this profile.
+- `AVAILABILITY_OVERRIDE` (VARCHAR2) – Does profile have Availability Override Y/N
+- `BILLING_CODE` (VARCHAR2) – The billing code for this name record.
+- `CASH_BL_IND` (VARCHAR2) – Normal, Restricted and Cash Only informations are stored in this column.
+- `BL_MSG` (VARCHAR2) – Any Message for the Restricted profile.
+- `CURRENCY_CODE` (VARCHAR2) – Currency code for the Commission payment.
+- `COMMISSION_CODE` (VARCHAR2) – Commission Code for the Commission Percentage.
+- `HOLD_CODE` (VARCHAR2) – Hold code for the Commission handling purposes.
+- `INTEREST` (VARCHAR2) – Interest Code.
+- `SUMM_REF_CC` (VARCHAR2) – Summary Reference Currency for the Folio Generation.
+- `SREP_CODE` (VARCHAR2) – Used in QMS Module
+- `ACCOUNTSOURCE` (VARCHAR2) – Used in S&C Module.
+- `MARKETS` (VARCHAR2) – Used in S&C Module.
+- `PRODUCT_INTEREST` (VARCHAR2) – Used in S&C Module.
+- `KEYWORD` (VARCHAR2) – Used in S&C Module.
+- `LETTER_GREETING` (VARCHAR2) – Used in S&C Module.
+- `INFLUENCE` (VARCHAR2) – Used in S&C Module.
+- `DEPT_ID` (VARCHAR2) – Used in S&C Module.
+- `DEPARTMENT` (VARCHAR2) – Used in S&C Module.
+- `CONTACT_YN` (VARCHAR2) **NOT NULL** – Used in S&C Module.
+- `ACCOUNT_TYPE` (VARCHAR2) – Account Type of this Profile
+- `DOWNLOAD_RESORT` (VARCHAR2) – REsort name which has downloaded on the laptop.
+- `DOWNLOAD_SREP` (NUMBER) – Owner of the record who downloaded on to laptop.
+- `DOWNLOAD_DATE` (DATE) – Date on which the record is downloaded to laptop.
+- `UPLOAD_DATE` (DATE) – Date on which the record is uploaded to laptop.
+- `LAPTOP_CHANGE` (NUMBER) – Code to synchronize to Laptop values are 0,1,2.
+- `CRS_NAMEID` (NUMBER) – This is a  name_id (Profile number) of profiles that exist in a Central database in a typical CRS environment.
+- `COMM_PAY_CENTRAL` (VARCHAR2) – This flag will be used in case Profiles are being controlled Centrally (CRS).
+- `CC_PROFILE_YN` (VARCHAR2) – This field tells whether this profile is a credit card profile or not.
+- `UDFD09` (DATE) – User defined date field.
+- `NAME2` (VARCHAR2) – Not Used.
+- `NAME3` (VARCHAR2) – Not used.
+- `PROFESSION` (VARCHAR2) – The profession of the Individual
+- `ID_TYPE` (VARCHAR2) – Identification Type. Eg Passport, Driving License etc
+- `ID_NUMBER` (VARCHAR2) – Identification Number
+- `ID_DATE` (DATE) – Issued date of Identification
+- `ID_PLACE` (VARCHAR2) – The place where ID was issued
+- `ID_COUNTRY` (VARCHAR2) – The country where ID was issued
+- `UDFC01` (VARCHAR2) – User defined character field.
+- `UDFC02` (VARCHAR2) – User defined character field.
+- `UDFC03` (VARCHAR2) – User defined character field.
+- `UDFC05` (VARCHAR2) – User defined character field.
+- `UDFC06` (VARCHAR2) – User defined character field.
+- `UDFC07` (VARCHAR2) – User defined character field.
+- `UDFC08` (VARCHAR2) – User defined character field.
+- `UDFC09` (VARCHAR2) – User defined character field.
+- `UDFC10` (VARCHAR2) – User defined character field.
+- `UDFC11` (VARCHAR2) – User defined character field.
+- `UDFC12` (VARCHAR2) – User defined character field.
+- `UDFC13` (VARCHAR2) – User defined character field.
+- `UDFC14` (VARCHAR2) – User defined character field.
+- `UDFC15` (VARCHAR2) – User defined character field.
+- `UDFC16` (VARCHAR2) – User defined character field.
+- `UDFC17` (VARCHAR2) – User defined character field.
+- `UDFC18` (VARCHAR2) – User defined character field.
+- `UDFC19` (VARCHAR2) – User defined character field.
+- `UDFC20` (VARCHAR2) – User defined character field.
+- `UDFC21` (VARCHAR2) – User defined character field.
+- `UDFC22` (VARCHAR2) – User defined character field.
+- `UDFC23` (VARCHAR2) – User defined character field.
+- `UDFC24` (VARCHAR2) – User defined character field.
+- `UDFC25` (VARCHAR2) – User defined character field.
+- `UDFC26` (VARCHAR2) – User defined character field.
+- `UDFC27` (VARCHAR2) – User defined character field.
+- `UDFC28` (VARCHAR2) – User defined character field.
+- `UDFC29` (VARCHAR2) – User defined character field.
+- `UDFC30` (VARCHAR2) – User defined character field.
+- `UDFC32` (VARCHAR2) – User defined character field.
+- `UDFC33` (VARCHAR2) – User defined character field.
+- `UDFC34` (VARCHAR2) – User defined character field.
+- `UDFC35` (VARCHAR2) – User defined character field.
+- `UDFC36` (VARCHAR2) – User defined character field.
+- `UDFC37` (VARCHAR2) – User defined character field.
+- `UDFC38` (VARCHAR2) – User defined character field.
+- `UDFC39` (VARCHAR2) – User defined character field.
+- `UDFC40` (VARCHAR2) – User defined character field.
+- `UDFN01` (NUMBER) – User defined number field.
+- `UDFN02` (NUMBER) – User defined number field.
+- `UDFN03` (NUMBER) – User defined number field.
+- `UDFN04` (NUMBER) – User defined number field.
+- `UDFN05` (NUMBER) – User defined number field.
+- `UDFN06` (NUMBER) – User defined number field.
+- `UDFN07` (NUMBER) – User defined number field.
+- `UDFN08` (NUMBER) – User defined number field.
+- `UDFN09` (NUMBER) – User defined number field.
+- `UDFN10` (NUMBER) – User defined number field.
+- `UDFN11` (NUMBER) – User defined number field.
+- `UDFN12` (NUMBER) – User defined number field.
+- `UDFN13` (NUMBER) – User defined number field.
+- `UDFN14` (NUMBER) – User defined number field.
+- `UDFN15` (NUMBER) – User defined number field.
+- `UDFN16` (NUMBER) – User defined number field.
+- `UDFN17` (NUMBER) – User defined number field.
+- `UDFN18` (NUMBER) – User defined number field.
+- `UDFN19` (NUMBER) – User defined number field.
+- `UDFN21` (NUMBER) – User defined number field.
+- `UDFN22` (NUMBER) – User defined number field.
+- `UDFN23` (NUMBER) – User defined number field.
+- `UDFN24` (NUMBER) – User defined number field.
+- `UDFN25` (NUMBER) – User defined number field.
+- `UDFN26` (NUMBER) – User defined number field.
+- `UDFN27` (NUMBER) – User defined number field.
+- `UDFN28` (NUMBER) – User defined number field.
+- `BIRTH_PLACE` (VARCHAR2) – Place of Birth
+- `BIRTH_COUNTRY` (VARCHAR2) – Country of Birth
+- `UDFD13` (DATE) – User defined date field.
+- `UDFD14` (DATE) – User defined date field.
+- `UDFD15` (DATE) – User defined date field.
+- `UDFD16` (DATE) – User defined date field.
+- `UDFD17` (DATE) – User defined date field.
+- `UDFD18` (DATE) – User defined date field.
+- `UDFD19` (DATE) – User defined date field.
+- `UDFD20` (DATE) – User defined date field.
+- `PAYMENT_DUE_DAYS` (NUMBER)
+- `SUFFIX` (VARCHAR2)
+- `GUEST_PRIV_YN` (VARCHAR2)
+- `EMAIL_YN` (VARCHAR2)
+- `MAIL_YN` (VARCHAR2)
+- `INDEX_NAME` (VARCHAR2)
+- `XLAST_NAME` (VARCHAR2)
+- `XFIRST_NAME` (VARCHAR2)
+- `XCOMPANY_NAME` (VARCHAR2)
+- `XTITLE` (VARCHAR2)
+- `XSALUTATION` (VARCHAR2)
+- `SXNAME` (VARCHAR2)
+- `SXFIRST_NAME` (VARCHAR2)
+- `LAST_UPDATED_RESORT` (VARCHAR2)
+- `ENVELOPE_GREETING` (VARCHAR2) – Field which stores the envelop greeting used in S&C
+- `XENVELOPE_GREETING` (VARCHAR2) – Field which stores the multibyte envelop greeting used in S&C
+- `DIRECT_BILL_BATCH_TYPE` (VARCHAR2)
+- `RESORT_REGISTERED` (VARCHAR2)
+- `TAX_OFFICE` (VARCHAR2) – Tax Office Name
+- `TAX_TYPE` (VARCHAR2) – Tax Type
+- `TAX_CATEGORY` (VARCHAR2) – Tax Category
+- `PREFERRED_ROOM_NO` (VARCHAR2)
+- `PHONE_YN` (VARCHAR2)
+- `SMS_YN` (VARCHAR2)
+- `PROTECTED` (VARCHAR2)
+- `XLANGUAGE` (VARCHAR2)
+- `MARKET_RESEARCH_YN` (VARCHAR2)
+- `THIRD_PARTY_YN` (VARCHAR2)
+- `AUTOENROLL_MEMBER_YN` (VARCHAR2)
+- `CHAIN_CODE` (VARCHAR2)
+- `CREDIT_RATING` (VARCHAR2) – Credit rating.
+- `COMPANY_GROUP_ID` (VARCHAR2) – The company group or company group user ID in hierarchical format
+- `INACTIVE_REASON` (VARCHAR2) – Reason, why record was inactivated.
+- `IATA_CONSORTIA` (VARCHAR2) – Consortia for the IATA number.
+- `INCLUDE_IN_1099_YN` (VARCHAR2) – Include travel agents/sources profile in 1099 reporting ?Y/N
+- `PSUEDO_PROFILE_YN` (VARCHAR2)
+- `PROFILE_PRIVACY_FLG` (VARCHAR2) – Profile privacy flag determine if the profile is marked as private for a property.
+- `REPLACE_ADDRESS` (VARCHAR2) – User option to replace address in ORS with one from PMS.
+- `ALIEN_REGISTRATION_NO` (VARCHAR2) – Country Specific Requirement for Nigeria.
+- `IMMIGRATION_STATUS` (VARCHAR2) – Country Specific Requirement for Nigeria.
+- `VISA_VALIDITY_TYPE` (VARCHAR2) – Country Specific Requirement for Nigeria.
+- `ID_DOCUMENT_ATTACH_ID` (NUMBER) – This will store the value of LINKED_ATTACHMENTS.ATTACH_ID (Which maps to the physical table WORK_ORDERS.WO_NUMBER)
+- `SUPER_SEARCH_INDEX_TEXT` (VARCHAR2) – Used in Oracle Text Index.
+- `BIRTH_DATE_STR` (VARCHAR2) – Stores the encrypted birth date.
+- `ORIG_NAME_ID` (NUMBER) – Stores the original NAME_ID prior to a migration.
+- `D_OPT_IN_MAIL_LIST_FLG` (VARCHAR2) – Double Opt In for  MAIL_LIST
+- `D_OPT_IN_MARKET_RESEARCH_FLG` (VARCHAR2) – Double Opt In for  MARKET_RESEARCH_YN
+- `D_OPT_IN_THIRD_PARTY_FLG` (VARCHAR2) – Double Opt In for  THIRD_PARTY_YN
+- `D_OPT_IN_AUTOENROLL_MEMBER_FLG` (VARCHAR2) – Double Opt In for  AUTOENROLL_MEMBER_YN
+- `D_OPT_IN_EMAIL_FLG` (VARCHAR2) – Double Opt In for  EMAIL_YN
+- `D_OPT_IN_PHONE_FLG` (VARCHAR2) – Double Opt In for  PHONE_YN
+- `D_OPT_IN_SMS_FLG` (VARCHAR2) – Double Opt In for  SMS_YN
+- `D_OPT_IN_GUEST_PRIV_FLG` (VARCHAR2) – Double Opt In for  GUEST_PRIV_YN
+- `AR_CREDIT_LIMIT_YN` (VARCHAR2) – Indicates if a Credit Limit amount on Profile level will be required.
+- `PROFILE_CREDIT_LIMIT` (NUMBER) – Credit Limit amount for all AR accounts created in different properties for this profile.
+- `XMIDDLE_NAME` (VARCHAR2) – Extended Byte middle name.
+- `UDFD11` (DATE) – User defined date field.
+- `UDFD12` (DATE) – User defined date field.
+- `COMP_PRE_APPROVAL_REQUIRED_YN` (VARCHAR2) – Indicates whether the comp pre approval is required or not.
+- `ANONYMIZATION_STATUS` (VARCHAR2) – Anonymization Status, possible values: REQUESTED, ANONYMIZED.
+- `ANONYMIZATION_DATE` (DATE) – System Date when the guest was anonymized in OPERA.
+- `E_INV_LIABLE_LAST_UPDATED` (DATE) – The date when the E-Invoice liable flag was updated for this profile.
+- `INTERNAL_BILL_YN` (VARCHAR2) – Indicates that this profile should be generating an internal bill instead of a regular bill during settlement.
+- `SOUND_EX_COMPANY` (VARCHAR2) – The soundex value for this company record.  Used for performance reasons when finding a name based on the Sounds.
+- `ARC_MAIL_FLAG` (VARCHAR2) – The ARC mailing flag (received from ARC Update program)
+- `GDS_NAME` (VARCHAR2) – The name as communicated from the GDS. system.  Filled on names that are created during the booking.
+- `IATA_COMP_TYPE` (VARCHAR2) – Specified whether Name_Code column has Company # or IATA #. For Company # the value will beCOMP and for IATA # the Value of this column will be IATA.
+- `GENDER` (VARCHAR2) – Indicates gender of Individual profile. Either (M)ale or F(emale)
+- `UDFC04` (VARCHAR2) – User defined character field.
+- `UDFC31` (VARCHAR2) – User defined character field.
+- `UDFN20` (NUMBER) – User defined number field.
+- `UDFD10` (DATE) – User defined date field.
+- `EXTERNAL_ID` (VARCHAR2) – External ID used for V6 Interface, stores the PMS guest number
+- `TITLE_SUFFIX` (NUMBER) – Stores the suffix value of the selected title code.  This will be used for Processing to External System.
+- `E_INVOICE_LIABLE_YN` (VARCHAR2) – Turkey Country requirement: Indicated if this profile e-Invoice liable. Folios generated for this profile will be directly sent to an external system.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.RESERVATION_CONF_LETTER.TO_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_PHONE.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.GEM$MENUITEM_VENDOR.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.TRX_ROUTING_INSTRUCTIONS.BILL_TO_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.BOOKING$ATTENDEES.ATTENDEE_PROFILE_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_OWNER.USER_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.MEMBERSHIPS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_RESORT.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.RESERVATION_NAME.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.APPLICATION$_USER.PERSON_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.BOOK$OWNER.USER_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.FINANCIAL_TRANSACTIONS_JRNL.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.SOURCE_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.MASTER_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.COMPANY_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.AGENT_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.RATE_HEADER_NEGOTIATED.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.EVENT$REGISTERED_ATTENDEES.ATTENDEE_PROFILE_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.STAY_RECORD_HISTORY.GUEST_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_ADDRESS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.YM_NAME_ADJUSTMENTS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.RESERVATION_REGRETS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_DOCUMENTS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.RESORT.NAME_ID_LINK **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.GEM$ITEM_VENDOR.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_SUBSCRIPTIONS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$OWNER.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$XREF.RELATION_TO_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$XREF.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.BM_ACCOUNTS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.AR$_ACCOUNT.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.OVOS_OWNERS_USERS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$PREFERENCES.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.BUSINESS$PROFILE_LINK.LINK_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.CHECK_REGISTER.TRAVEL_AGENT_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME_LOYALTY_SEGMENTS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.COMMISSION_PAYMENTS.TRAVEL_AGENT_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$_CREDIT_CARD.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.TRACKIT_ITEMS.GUEST_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.EVENT$ATTENDEE_PREFERENCES.ATTENDEE_PROFILE_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.COMPUTED_COMMISSIONS.TRAVEL_AGENT_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$GOAL.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$NOTES.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.NAME$_NOTIFICATIONS.NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)

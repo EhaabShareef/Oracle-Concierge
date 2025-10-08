@@ -1,0 +1,9 @@
+# OXI.XML_YIELD_ADJUSTMENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `ADJUSTMENT` (XML_ADJUSTMENT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

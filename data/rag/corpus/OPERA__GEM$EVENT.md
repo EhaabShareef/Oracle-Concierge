@@ -1,0 +1,86 @@
+# OPERA.GEM$EVENT
+
+## Columns
+- `EVENT_ID` (NUMBER) **NOT NULL** – GEM_EVENT_SEQNO
+- `MASTER_EVENT_ID` (NUMBER) – Master Event ID
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `BOOK_ID` (NUMBER) **NOT NULL** – Business Block ID
+- `EV_TYPE` (VARCHAR2) **NOT NULL** – Event Type
+- `EV_NAME` (VARCHAR2) **NOT NULL** – Event Name
+- `EV_STATUS` (VARCHAR2) **NOT NULL** – Event Status
+- `PKG_ID` (NUMBER) – Package ID linked to GEM$EVENT_PACKAGE.
+- `WAITLIST_YN` (VARCHAR2) – Event is waitlisted
+- `TURNTO_STATUS` (VARCHAR2) – Event Status when Room becomes available
+- `GROUP_ID` (NUMBER) – Event Group ID
+- `ATTENDEES` (NUMBER) – Attendees
+- `ACTUAL_ATTENDEES` (NUMBER) – Actual Attendees
+- `ACTUAL_MANUAL` (VARCHAR2) – Allow manual Edit of Actual figures
+- `START_DATE` (DATE) **NOT NULL** – Event Start Date/Time
+- `END_DATE` (DATE) **NOT NULL** – Event End Date/Time
+- `BLOCKSTART` (DATE) – Earliest Startdate/Time
+- `BLOCKEND` (DATE) – Lastest End Date/Time
+- `GUARANTEED` (NUMBER) – Guaranteed Number of Attendees
+- `DOORCARD` (VARCHAR2) – Doorcard Sign
+- `ROOM` (VARCHAR2) – Reserved Function Space
+- `ROOM_SETUP` (VARCHAR2) – Room Setup
+- `SETUP_TIME` (NUMBER) – Setup Time in Minutes
+- `TRACECODE` (VARCHAR2) – Trace Code
+- `DONT_MOVE_YN` (VARCHAR2) – Dont allow Room Move
+- `PROBLEM_YN` (VARCHAR2) – Noisy Event
+- `WL_IGNORE_YN` (VARCHAR2) – Ignore Waitlist Flag
+- `MASTER_YN` (VARCHAR2) – Is This a Master Event
+- `EVENT_LINK_ID` (NUMBER) – Linked Master Event ID
+- `INSPECTED_YN` (VARCHAR2) – Function Space has been inspected
+- `INSPECTED_DATE` (DATE) – Inspection Date
+- `INSPECTED_USER` (NUMBER) – Inspection User
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `EV_RESORT` (VARCHAR2) **NOT NULL**
+- `DOORCARD_YN` (VARCHAR2) – Display Doorcard Y/N
+- `EVENT_LINK_TYPE` (VARCHAR2) – Event link type like ALTERNATE will be stored.
+- `PKG_EXP_ATTENDEES` (NUMBER) – Expected number of attendees booked via package.
+- `PKG_GUA_ATTENDEES` (NUMBER) – Guaranteed number of attendees booked via package.
+- `PKG_ACT_ATTENDEES` (NUMBER) – Actual number of attendees booked via package.
+- `V6_EVENT_ID` (NUMBER) – Stores the migrated V6 Event ID.
+- `PKG_EV_ID` (NUMBER) – Stores the package event configuration ID from SC_PKG_EVENT.
+- `FBA_ID` (NUMBER) – F&B Agenda ID to which the event is linked.
+- `DETAILED_POSTING_YN` (VARCHAR2) – Detailed Posting = 'Y' indicated that non included menu items will be posted individually and the unit price is stored when posting any revenue.
+- `ALLOW_REGISTRY_YN` (VARCHAR2) – Specifies if attendees can register for this event.
+- `ORIG_EVENT_ID` (NUMBER) – Stores the original EVENT_ID prior to a migration.
+- `INACTIVE_DATE` (DATE) – The date this record was inactivated.
+- `PKG_NAME` (VARCHAR2) – Package name if the event is attached to a package.
+- `PKG_LINK` (NUMBER) – Stores the package configuration ID from SC$PACKAGE.
+- `SETDOWN_TIME` (NUMBER) – SetDown Time in Minutes
+- `FORECAST_REVENUE_ONLY_YN` (VARCHAR2) – Even though resources may be booked, only the forecasted values will drive reporting revenue and our production revenues.
+- `EXCLUDE_FROM_FORECAST_YN` (VARCHAR2) – if checked, the event will not be included in any  forecast report calculations.
+- `SET_ATTENDEES` (NUMBER) – Used for the setup staff to know how many people to set the room for (water, pads, etc...) separate from the menu set.
+- `SELECT_RATECODE_IN_CENTRAL_YN` (VARCHAR2) – Identifies if the user can select a rate code in central system for this event, otherwise "CUSTOM" is used.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.GEM$EVENT.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.GEM$EVENT.EV_RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.GEM$EVENT.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.GEM$EVENT.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.GEM$EVENT.GROUP_ID **constraint** OPERA.GEM$EVENTGROUP.GROUP_ID (confidence 0.9)
+- OPERA.EVENT$STATUS_CHANGES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$ITEM.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.CATERING_EXTERNAL_REFERENCES.CATERING_EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.RESOURCE$NOTES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.MEETING_ROOM$WAITLIST.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$NOTES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$REGISTERED_ATTENDEES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$MENU.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$ITEMGROUP.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$LINK.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$CHANGES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.GEM$EVENT.MASTER_EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.GEM$EVENT_PKG_REVENUE.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$ATTENDEE_PREFERENCES.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.EVENT$RESERVATION.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.GEM$EVENT_REVENUE.EVENT_ID **constraint** OPERA.GEM$EVENT.EVENT_ID (confidence 0.9)
+- OPERA.GEM$EVENT.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)

@@ -1,0 +1,9 @@
+# OXI.XML_COMMENTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `COMMENT_` (XML_COMMENT_)
+
+## Synonyms
+- opera (weight 4.789999999999991)

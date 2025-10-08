@@ -1,0 +1,9 @@
+# OXI.XML_RESULT_IDS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `RESULT_ID` (XML_RESULT_ID)
+
+## Synonyms
+- opera (weight 4.789999999999991)

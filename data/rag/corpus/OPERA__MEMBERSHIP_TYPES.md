@@ -1,0 +1,86 @@
+# OPERA.MEMBERSHIP_TYPES
+
+## Columns
+- `MEMBERSHIP_CLASS` (VARCHAR2) – User defined code used to group different membership programs.
+- `CARD_PREFIX` (VARCHAR2) – The prefix of the card number for default card validation.
+- `CARD_LENGTH` (NUMBER) – The length of the card number for default card validation.
+- `CALCULATION_MONTHS` (NUMBER) – This signifies the number of months that points are valid for a membership type
+- `EXPIRATION_MONTH` (NUMBER) – Expiration month for membership types having a ROLLING calculation method.
+- `NUMERIC_VALIDATION` (VARCHAR2) – Indicates the type of card number validation which should be done.
+- `CURRENCY_CODE` (VARCHAR2) – Currency code used to calculate revenue before applying point calculation rules (Revenue Programs).
+- `POINTS_LABEL` (VARCHAR2) – Label for points (i.e. Points or Miles)
+- `FOLIO_MESSAGE` (VARCHAR2) – Free form text that can ve configured to display on the folio of clients earning points under this program.
+- `COST_PER_POINT` (NUMBER) – Indicates the cost per point for this membership program.
+- `CENTRAL_SETUP_YN` (VARCHAR2) – Indicates if program is managed centrally or at Local property. If central then points will be calculated at ECIS else if program is local then points will be calculated and stored locally.
+- `TRANSACTION_MAX_POINTS` (NUMBER) – Indicates the maximum points that can be accrued per membership transaction.
+- `POINTS_ISSUED_CENTRALLY_YN` (VARCHAR2) – Indicates that points are issued by central system
+- `MEMBERSHIP_ACTION` (VARCHAR2) – [A]utopopulate on Reservation, [P]rompt on Reservation; Al[W]ays Prompt, [N]o action.
+- `ALLOW_SHARES_YN` (VARCHAR2) – Flag indicating if points should be calculated for shared rooms.
+- `ALLOW_ADHOC_MULTIPLIER_YN` (VARCHAR2) – Indicates if program allows Ad Hoc multipliers for points calculation.
+- `UDF_CARD_VALIDATION_YN` (VARCHAR2) – Indicates if card number validation is a UDF(User defined function) or Default validation is used.
+- `AWARD_GENERATION_METHOD` (VARCHAR2) – Not used
+- `BATCH_DELAY_PERIOD` (NUMBER) – Not used
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `INSERT_DATE` (DATE) – The date the record was created
+- `INSERT_USER` (NUMBER) – The user that created the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `ORDER_BY` (NUMBER) – The display sequence of Membership Types for the List of Values.
+- `GRACE_EXPIRATION_MONTH` (NUMBER) – Used in EIS Module.
+- `CAN_DELETE_YN` (VARCHAR2)
+- `EXCHANGE_RATE_TYPE` (VARCHAR2)
+- `YEARS_TO_EXPIRE` (NUMBER)
+- `FULFILMENT_YN` (VARCHAR2)
+- `EXPIRATION_DATE_REQUIRED` (VARCHAR2)
+- `LEVEL_REQUIRED` (VARCHAR2)
+- `PRIMARY_MEMBERSHIP_YN` (VARCHAR2)
+- `FOLIO_MESSAGE_NONMEMBERS` (VARCHAR2)
+- `UDF_FORMULA` (VARCHAR2)
+- `CARD_VALID_YEARS` (NUMBER) – Number of years the card will be valid for. When null it will be one year. (OIS)
+- `UPGRADE_PERIOD` (NUMBER) – Number of months to consider for upgrade.
+- `DOWNGRADE_PERIOD` (NUMBER) – Number of months to consider for downgrade.
+- `ALLOW_DUP_CARD_YN` (VARCHAR2)
+- `EXCEPTION_TYPE` (VARCHAR2) – Used to indicate stay exceptions like back to back stays and multiple rooms etc.
+- `MULTIPLE_ROOMS_LIMIT` (NUMBER) – Multiple rooms allowed for points exception.
+- `BOOKER_PROGRAM_YN` (VARCHAR2) – Flag to mark the booker program membership types.
+- `AUTO_CARD_NO_BASED_ON` (VARCHAR2) – This is used when the card no is auto generated and is based on some other value  like enrollment code.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Membership program code.
+- `DESCRIPTION` (VARCHAR2) – Description of membership program type.
+- `TSC_DATE_FLAG` (VARCHAR2) – Tier Management Based on Date.
+- `SEND_CHKOUT_TO_IFC` (VARCHAR2) – Send checkout reservation information to the interface for Courtesy Cards?
+- `PROMPT_AT_CHECKIN` (VARCHAR2) – Indicates if a prompt is required at checkin of a reservation, if a membership number exists on profile and not attached to the reservation.
+- `VALIDATION_BY_IFC` (VARCHAR2) – Indicates if the card is to be validated by an external system.
+- `FOLIO_MESSAGE_NQ` (VARCHAR2) – Folio message for members who have a non-qualifying rate code.
+- `FOLIO_MESSAGE_NONMEMBERS_NQ` (VARCHAR2) – Folio message for non members who have a non-qualifying rate code.
+- `EXTERNAL_PROCESS_DAYS` (NUMBER) – Maximum number of days to process the External Processing Exception.
+- `PROMPT_AT_NEW_RESERVATION` (VARCHAR2) – Indicates if resv_memberships should popup when a reservation is created.
+- `PROMPT_AT_UPDATE_RESERVATION` (VARCHAR2) – Indicates if resv_memberships should popup when a reservation is updated.
+- `PROMPT_AT_CHECK_OUT` (VARCHAR2) – Indicates if resv_memberships should popup when a reservation is checked out.
+- `FOLIO_MESSAGE_CREDITS` (VARCHAR2) – Folio Message for Credits.
+- `EXTERNALLY_CONTROLLED_YN` (VARCHAR2) – Flag that affects how a Membership Type is added, edited or deleted from a profile.
+- `CHIP_AND_PIN_YN` (VARCHAR2) – Indicates if this membership type is Chip and Pin.
+- `RANKING` (NUMBER) – Defines the priority order of Membership Types.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `ENROLLMENT_CODE_REQ_YN` (VARCHAR2) – Enrollment code required flag.
+- `MEMBER_INFO_DISP_SET` (VARCHAR2) – Display set used for member info.
+- `DEFAULT_MEM_STATUS` (VARCHAR2) – Default value for membership status.
+- `CALCULATION_METHOD` (VARCHAR2) – Valid values are ROLLING or CALENDAR.Rolling ? Indicates the membership will run from the same month for a determined amount of time.Calendar ? Indicates the calculation will occur every year at the end of the year.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_CARD_READER_FMT.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_CARD_READER_FMT.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIPS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIPS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_LEVELS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_LEVELS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_POINTS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_POINTS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_AWARDS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_AWARDS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_RESORTS.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_RESORTS.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)
+- OPERA.MEMBERSHIP_NO_AUTO_GENERATE.MEMBERSHIP_TYPE **constraint** OPERA.MEMBERSHIP_TYPES.MEMBERSHIP_TYPE (confidence 0.9)
+- OPERA.MEMBERSHIP_NO_AUTO_GENERATE.CHAIN_CODE **constraint** OPERA.MEMBERSHIP_TYPES.CHAIN_CODE (confidence 0.9)

@@ -1,0 +1,11 @@
+# OXI.XAS_RATE_SEGMENT_PARM_LIST
+
+> XML Element: [RateSegmentParm].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `RATE_SEGMENT_PARM` (XAS_RATE_SEGMENT_PARM_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

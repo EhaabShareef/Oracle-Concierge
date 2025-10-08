@@ -1,0 +1,8 @@
+# OXI.XML_PACKAGES_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PACKAGES` (XML_PACKAGE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

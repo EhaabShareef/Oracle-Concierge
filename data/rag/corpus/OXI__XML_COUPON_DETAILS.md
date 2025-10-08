@@ -1,0 +1,9 @@
+# OXI.XML_COUPON_DETAILS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `COUPON_DETAIL` (XML_COUPON_DETAIL)
+
+## Synonyms
+- opera (weight 4.789999999999991)

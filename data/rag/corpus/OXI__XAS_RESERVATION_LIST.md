@@ -1,0 +1,11 @@
+# OXI.XAS_RESERVATION_LIST
+
+> XML Element: [Reservation].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `RESERVATION` (XAS_RESERVATION_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

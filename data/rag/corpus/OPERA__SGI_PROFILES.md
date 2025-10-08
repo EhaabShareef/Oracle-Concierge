@@ -1,0 +1,157 @@
+# OPERA.SGI_PROFILES
+
+## Columns
+- `NAME_ID` (NUMBER) **NOT NULL** – The primary key for this table.
+- `NAME_TYPE` (VARCHAR2) **NOT NULL** – Profile Name type.
+- `NAME_CODE` (VARCHAR2) – The unique key of this name stores IATA#, Company # etc.
+- `PREFIX` (VARCHAR2) – The prefix of the profile.
+- `TITLE` (VARCHAR2) – The title of the individual.
+- `FIRST` (VARCHAR2) – The first name of an individual.
+- `LAST` (VARCHAR2) – The last name of the individual profile.
+- `MIDDLE` (VARCHAR2) – The middle name of an individual.
+- `SUFFIX` (VARCHAR2) – The suffix of the profile.
+- `PHONETICFIRST` (VARCHAR2) – Phonetic spelling of the first name.
+- `PHONETICLAST` (VARCHAR2) – Phonetic spelling of the last name.
+- `MEMBERSHIP_DATE` (DATE) – Enrollment Date.
+- `MVCIOWNER` (VARCHAR2) – Indicates if the member is an MVCI owner.
+- `BIRTH_DAY` (DATE) – Date of Birth.
+- `GENDER_MF` (VARCHAR2) – Indicates the gender of Individual profile. [M]ale or [F]emale.
+- `EARNING_PREFERENCE` (VARCHAR2) – Indicates earning preference [P]oints or [M]iles.
+- `AIRLINE_CODE` (VARCHAR2) – Indicates Airline code of the guest.
+- `AIRLINE_NAME` (VARCHAR2) – Indicates Airline name.
+- `FF_NUMBER` (VARCHAR2) – Indicates Frequent flyer number of the guest.
+- `ACCESSIBLE` (VARCHAR2) – Indicates if the member requires accessible rooms.
+- `BED_TYPE_REQUEST` (VARCHAR2) – Indicates the bed type preference.
+- `SMOKING_REQUEST` (VARCHAR2) – Indicates the smoking preference.
+- `PRECEDENCE` (VARCHAR2) – Indicates which room preference takes priority, Bed Type or Smoking Type.
+- `FLOOR` (VARCHAR2) – Indicates the floor type preference.
+- `NEWSPAPERS` (VARCHAR2) – Indicates the newspaper preference.
+- `SNACK` (VARCHAR2) – Indicates the snack prerefence.
+- `BEVERAGE` (VARCHAR2) – Indicates the beverage preference.
+- `PILLOW_TYPE` (VARCHAR2) – Indicates the pillow type preference.
+- `ROOM_AMENITIES` (VARCHAR2) – Indicates the room amenities is requested.
+- `INTERESTS` (VARCHAR2) – Indicates guest preferred interests.
+- `LANGUAGE` (VARCHAR2) – The guest language.
+- `E_FOLIO_YN` (VARCHAR2) – Defines if an e-folio is required.
+- `MAR_MAILINGS_ONLY_YN` (VARCHAR2) – Defines Marriott mailings only [Y/N].
+- `MR_VISA_YN` (VARCHAR2) – Indicates if guest owns a Marriott Visa card.
+- `MEETING_PLANNER_YN` (VARCHAR2) – Indicates if a meeting planner is requested.
+- `ASSOCIATION` (VARCHAR2) – Indicates guest association.
+- `HOME_PHONE` (VARCHAR2) – The home phone number.
+- `BUSINESS_PHONE` (VARCHAR2) – The business phone number.
+- `BUSINESS_PHONE_EXT` (VARCHAR2) – The business phone extension.
+- `MOBILE_PHONE` (VARCHAR2) – The mobile phone number.
+- `FAX` (VARCHAR2) – The fax number.
+- `EMAIL_ALTERNATE_FORMAT` (VARCHAR2) – The alternate email format.
+- `EMPLOYER` (VARCHAR2) – The employer of the guest.
+- `BUSINESS_ADDRESS1` (VARCHAR2) – The first line of business address.
+- `BUSINESS_ADDRESS2` (VARCHAR2) – The second line of business address.
+- `BUSINESS_ADDRESS3` (VARCHAR2) – The third line of business address.
+- `BUSINESS_ADDRESS4` (VARCHAR2) – The fourth line of business address.
+- `BUSINESS_CITY` (VARCHAR2) – The city for business address.
+- `BUSINESS_STATE` (VARCHAR2) – The state of business address.
+- `BUSINESS_PROVINCE` (VARCHAR2) – The province of business address.
+- `BUSINESS_ZIP_CODE` (VARCHAR2) – The postal code of business address.
+- `BUSINESS_ZIP_CODE_EXT` (VARCHAR2) – The postal code extention of business address.
+- `BUSINESS_PREFERRED_YN` (VARCHAR2) – Flag to determine if this is a preferred address.
+- `HOME_ADDRESS1` (VARCHAR2) – The first line of home address.
+- `HOME_ADDRESS2` (VARCHAR2) – The second line of home address.
+- `HOME_ADDRESS3` (VARCHAR2) – The third line of home address.
+- `HOME_ADDRESS4` (VARCHAR2) – The fourth line of home address.
+- `HOME_CITY` (VARCHAR2) – The city for home address.
+- `HOME_STATE` (VARCHAR2) – The state of home address.
+- `HOME_PROVINCE` (VARCHAR2) – The province of home address.
+- `HOME_COUNTRY` (VARCHAR2) – The country of homeaddress.
+- `HOME_ZIP_CODE` (VARCHAR2) – The postal code of home address.
+- `HOME_ZIP_CODE_EXT` (VARCHAR2) – The postal code extention of home address.
+- `HOME_PREFERRED_YN` (VARCHAR2) – Flag to determine if this is a preferred address.
+- `HOTEL_NAME1` (VARCHAR2) – Guest last stay hotel name1.
+- `HOTEL_NAME2` (VARCHAR2) – Guest last stay hotel name2.
+- `HOTEL_NAME3` (VARCHAR2) – Guest last stay hotel name3.
+- `ARRIVAL_DATE1` (DATE) – Guest last stay arrival date1.
+- `ARRIVAL_DATE2` (DATE) – Guest last stay arrival date2.
+- `ARRIVAL_DATE3` (DATE) – Guest last stay arrival date3.
+- `POINTS_MILES1` (VARCHAR2) – Guest last stay points/miles indicator1.
+- `POINTS_MILES2` (VARCHAR2) – Guest last stay points/miles indicator2.
+- `POINTS_MILES3` (VARCHAR2) – Guest last stay points/miles indicator3.
+- `PM_EARNED1` (VARCHAR2) – Guest last stay points/miles earned1.
+- `PM_EARNED2` (VARCHAR2) – Guest last stay points/miles earned2.
+- `PM_EARNED3` (VARCHAR2) – Guest last stay points/miles earned3.
+- `INSERT_USER` (VARCHAR2) **NOT NULL** – The user that created the record.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created.
+- `UPDATE_USER` (VARCHAR2) **NOT NULL** – The user that modified the record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified.
+- `UDFC01` (VARCHAR2) – User defined character field.
+- `UDFC02` (VARCHAR2) – User defined character field.
+- `UDFC03` (VARCHAR2) – User defined character field.
+- `UDFC04` (VARCHAR2) – User defined character field.
+- `UDFC05` (VARCHAR2) – User defined character field.
+- `UDFC06` (VARCHAR2) – User defined character field.
+- `UDFC07` (VARCHAR2) – User defined character field.
+- `UDFC08` (VARCHAR2) – User defined character field.
+- `UDFC09` (VARCHAR2) – User defined character field.
+- `UDFC10` (VARCHAR2) – User defined character field.
+- `UDFC11` (VARCHAR2) – User defined character field.
+- `UDFC12` (VARCHAR2) – User defined character field.
+- `UDFC14` (VARCHAR2) – User defined character field.
+- `UDFC15` (VARCHAR2) – User defined character field.
+- `UDFC16` (VARCHAR2) – User defined character field.
+- `EMAIL_PRIMARY_FORMAT` (VARCHAR2) – The primary email format.
+- `EMAIL_ALTERNATE` (VARCHAR2) – The alternate email.
+- `UDFC20` (VARCHAR2) – User defined character field.
+- `UDFN01` (NUMBER) – User defined number field.
+- `UDFN02` (NUMBER) – User defined number field.
+- `UDFN03` (NUMBER) – User defined number field.
+- `UDFN04` (NUMBER) – User defined number field.
+- `UDFN05` (NUMBER) – User defined number field.
+- `UDFN06` (NUMBER) – User defined number field.
+- `UDFN07` (NUMBER) – User defined number field.
+- `UDFN08` (NUMBER) – User defined number field.
+- `UDFN10` (NUMBER) – User defined number field.
+- `UDFD01` (DATE) – User defined date field.
+- `UDFD02` (DATE) – User defined date field.
+- `UDFD03` (DATE) – User defined date field.
+- `UDFD04` (DATE) – User defined date field.
+- `UDFD05` (DATE) – User defined date field.
+- `UDFD06` (DATE) – User defined date field.
+- `UDFD07` (DATE) – User defined date field.
+- `UDFD08` (DATE) – User defined date field.
+- `UDFD09` (DATE) – User defined date field.
+- `UDFD10` (DATE) – User defined date field.
+- `CURRENT_BALANCE` (NUMBER) – Current Membership Points.
+- `ALT_LANGUAGE` (VARCHAR2) – Alternate Language for Enrollment.
+- `ALT_FIRST` (VARCHAR2) – Alternate First Name.
+- `ALT_LAST` (VARCHAR2) – Alternate Last Name.
+- `ALT_MIDDLE` (VARCHAR2) – Alternate Middle Name.
+- `ALT_HOME_ADDRESS1` (VARCHAR2) – Alternate Home Address Line 1.
+- `ALT_HOME_ADDRESS2` (VARCHAR2) – Alternate Home Address Line 2.
+- `ALT_HOME_ADDRESS3` (VARCHAR2) – Alternate Home Address Line 3.
+- `ALT_HOME_CITY` (VARCHAR2) – Alternate Home City.
+- `ALT_BUSINESS_ADDRESS2` (VARCHAR2) – Alternate Business Address Line 2.
+- `ALT_BUSINESS_ADDRESS3` (VARCHAR2) – Alternate Business Address Line 3.
+- `ALT_BUSINESS_CITY` (VARCHAR2) – Alternate Business City.
+- `NAME_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the name field related columns.
+- `ADDRESS_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the address field related columns.
+- `PERSONAL_INFO_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the personal field related columns (birthday and language).
+- `PHONE_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the phone field related columns.
+- `EMAIL_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the email field related columns.
+- `RES_PREF_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the reservation field related columns (accessible,bed type,room type,priority and floor type).
+- `MARKET_QUESTION_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the market field related columns.
+- `CUST_REQUEST_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the customer request field related columns.
+- `REWARDS_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the reward field related columns.
+- `ASSOCIATION_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the association related columns.
+- `ALTERNATE_NAME_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the alternate name field related columns.
+- `ALTERNATE_ADDRESS_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the alternate address field related columns.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – The Chain code of the chain for which this record belongs to.
+- `UDFC18` (VARCHAR2) – User defined character field.
+- `UDFC19` (VARCHAR2) – User defined character field.
+- `EMAIL_PRIMARY` (VARCHAR2) – The primary email address.
+- `BUSINESS_COUNTRY` (VARCHAR2) – The country of business address.
+- `UDFC13` (VARCHAR2) – User defined character field.
+- `UDFC17` (VARCHAR2) – User defined character field.
+- `UDFN09` (NUMBER) – User defined number field.
+- `ALT_BUSINESS_ADDRESS1` (VARCHAR2) – Alternate Business Address Line 1.
+- `COMM_PREF_REVISION` (VARCHAR2) – Representing the SGI Revision Number for the complimentary preference related columns (newspaper, snack, beverages, pillow type and amenities).
+
+## Synonyms
+- opera (weight 4.789999999999991)

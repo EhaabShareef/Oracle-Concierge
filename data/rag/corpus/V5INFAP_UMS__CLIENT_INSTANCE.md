@@ -1,0 +1,9 @@
+# V5INFAP_UMS.CLIENT_INSTANCE
+
+## Columns
+- `ID` (VARCHAR2) **NOT NULL**
+- `CLIENT_ID` (VARCHAR2)
+- `INSTANCE_NAME` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

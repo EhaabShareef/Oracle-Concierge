@@ -1,0 +1,11 @@
+# CTXSYS.DR$INDEX_VALUE
+
+## Columns
+- `IXV_IDX_ID` (NUMBER)
+- `IXV_OAT_ID` (NUMBER)
+- `IXV_VALUE` (VARCHAR2) **NOT NULL**
+- `IXV_SUB_GROUP` (NUMBER)
+- `IXV_SUB_OAT_ID` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

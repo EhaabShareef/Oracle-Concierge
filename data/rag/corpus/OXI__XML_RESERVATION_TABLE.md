@@ -1,0 +1,8 @@
+# OXI.XML_RESERVATION_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `RESERVATION` (XML_RESERVATION)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OXI.XHG_GET_MEMB_DETA_REQU_TABLE
+
+> XML Element: [GetMemberDetailRequest].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `GET_MEMB_DETA_REQU` (XHG_GET_MEMBER_DETAIL_REQUEST)
+
+## Synonyms
+- opera (weight 4.789999999999991)

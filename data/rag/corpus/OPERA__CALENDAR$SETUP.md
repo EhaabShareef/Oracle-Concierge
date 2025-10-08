@@ -1,0 +1,61 @@
+# OPERA.CALENDAR$SETUP
+
+## Columns
+- `DATE_ID` (DATE) **NOT NULL** – Indexed date column.
+- `ALL_DATES` (VARCHAR2) **NOT NULL** – All Calendar Codes.
+- `ALL_DATES_DESC` (VARCHAR2) **NOT NULL** – All Calendar Description.
+- `ALL_END_DATE` (DATE) **NOT NULL** – All End Date.
+- `ALL_TIME_SPAN` (NUMBER) **NOT NULL** – All Time Span.
+- `YEAR_ID` (VARCHAR2) **NOT NULL** – Internal Year ID.
+- `YEAR_DSC` (VARCHAR2) **NOT NULL** – Year description.
+- `YEAR_START_DATE` (DATE) **NOT NULL** – Year Start Date.
+- `YEAR_END_DATE` (DATE) **NOT NULL** – Year End Date.
+- `YEAR_TIMESPAN` (NUMBER) **NOT NULL** – Year Timespan.
+- `QUARTER_ID` (VARCHAR2) **NOT NULL** – Quarter ID.
+- `QUARTER_DSC` (VARCHAR2) **NOT NULL** – Quarter Description.
+- `QUARTER_END_DATE` (DATE) **NOT NULL** – Quarter End Date.
+- `QUARTER_TIMESPAN` (NUMBER) **NOT NULL** – Quarter Timespan.
+- `MONTH_ID` (VARCHAR2) **NOT NULL** – Month ID.
+- `MONTH_DSC` (VARCHAR2) **NOT NULL** – Month Description.
+- `MONTH_START_DATE` (DATE) **NOT NULL** – Month Start Date.
+- `MONTH_END_DATE` (DATE) **NOT NULL** – Month End Date.
+- `MONTH_TIMESPAN` (NUMBER) **NOT NULL** – Month Timespan.
+- `MONTH_NAME` (VARCHAR2) **NOT NULL** – Month Name.
+- `DAY_ID` (VARCHAR2) **NOT NULL** – Day ID.
+- `DAY_DESC` (VARCHAR2) **NOT NULL** – Day Description.
+- `DAY_END_DATE` (DATE) **NOT NULL** – Day End Date.
+- `DAY_TIMESPAN` (NUMBER) **NOT NULL** – Day Timespan.
+- `CALENDAR` (VARCHAR2) **NOT NULL** – Calendar.
+- `CALENDAR_DESC` (VARCHAR2) **NOT NULL** – Calendar Description.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `YEAR_ID_SEQ` (NUMBER) **NOT NULL** – Year ID Sequence.
+- `YEAR_TYPE` (VARCHAR2) **NOT NULL** – Year Type.
+- `DESCRIPTION` (VARCHAR2) – Description.
+- `UPDATE_DATE` (DATE) – Update Date.
+- `UPDATE_USER` (NUMBER) – Update User.
+- `DAY_OF_YEAR` (NUMBER) – Day of the Year.
+- `DAY_NO_OF_QUARTER` (NUMBER) – Day number of the quarter.
+- `DAY_NO_OF_MONTH` (NUMBER) – Day number of the month.
+- `WEEK_OF_YEAR` (VARCHAR2) – Week of the year.
+- `MONTH_OF_YEAR` (NUMBER) – Month of the year.
+- `QUARTER_OF_YEAR` (NUMBER) – Quarter of the year.
+- `MONTH_YR_ID` (VARCHAR2) – Month Year ID.
+- `DAY_NO_OF_WEEK` (VARCHAR2) – Day number of the week.
+- `WEEK_DESC` (VARCHAR2) – Week Description.
+- `WEEK_END_DATE` (DATE) – End date of the week.
+- `WEEK_END_DATE_DESC` (VARCHAR2) – Week End Date Description.
+- `WEEK_END_ID` (VARCHAR2) – Week End Date ID.
+- `WEEK_END_MONTH_DESC` (VARCHAR2) – Week End Date of the Month description.
+- `WEEK_END_MONTH_END_DATE` (DATE) – Week End Date of the Month.
+- `WEEK_ID` (VARCHAR2) – Week ID.
+- `WEEK_OF_MONTH` (VARCHAR2) – Week of the month.
+- `WEEK_TIMESPAN` (NUMBER) – Week Timespan.
+- `WEEK_START_DATE` (DATE) – Start date of the week.
+- `END_DATE` (DATE) **NOT NULL** – End Date.
+- `YEAR` (NUMBER) – Year.
+- `QUARTER_START_DATE` (DATE) **NOT NULL** – Quarter Start Date.
+- `START_DATE` (DATE) **NOT NULL** – Start Date.
+- `MONTH_OF_QUARTER` (NUMBER) – Month of the quarter.
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,11 @@
+# OXI.XS3_CUSTOMER_REQUEST_LIST
+
+> XML Element: [CustomerRequest].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `CUSTOMER_REQUEST` (XS3_CUSTOMER_REQUEST_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

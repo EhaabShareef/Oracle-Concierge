@@ -1,0 +1,8 @@
+# OXI.XML_INVENTORY_TABLE
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `INVENTORY` (XML_INVENTORY_MESSAGE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,10 @@
+# OPERA.AQ$_BE_JMS_QUEUETABLE_T
+
+## Columns
+- `NEXT_DATE` (TIMESTAMP(6)) **NOT NULL**
+- `TXN_ID` (VARCHAR2) **NOT NULL**
+- `MSGID` (RAW) **NOT NULL**
+- `ACTION` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

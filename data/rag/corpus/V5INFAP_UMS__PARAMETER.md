@@ -1,0 +1,9 @@
+# V5INFAP_UMS.PARAMETER
+
+## Columns
+- `ID` (VARCHAR2) **NOT NULL**
+- `PARAM_NAME` (VARCHAR2) **NOT NULL**
+- `PARAM_VALUE` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

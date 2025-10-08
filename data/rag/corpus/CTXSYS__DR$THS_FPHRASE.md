@@ -1,0 +1,9 @@
+# CTXSYS.DR$THS_FPHRASE
+
+## Columns
+- `THF_THP_ID` (NUMBER) **NOT NULL**
+- `THF_PHRASE` (VARCHAR2) **NOT NULL**
+- `THF_TYPE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

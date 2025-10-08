@@ -1,0 +1,114 @@
+# OPERA.OVOS_CONTRACTS
+
+## Columns
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `CONTRACT_ID` (NUMBER) **NOT NULL** – Primary Key, - for template, + for contracts.
+- `STATUS` (VARCHAR2) **NOT NULL** – Contract Status:N=Negotiating, A=Actual, T=Template.
+- `TEMPLATE_CODE` (VARCHAR2) – Contract Template Code.
+- `CONTRACT_NUMBER` (VARCHAR2) – Contract Number.
+- `DESCRIPTION` (VARCHAR2) – Description.
+- `NAME_ID` (NUMBER) – Name ID of an Owner.
+- `ADDRESS_ID` (NUMBER) – Address ID of an Owner.
+- `BEGIN_DATE` (DATE) – Contract Degin Date.
+- `END_DATE` (DATE) – Contract End Date.
+- `UNIT` (VARCHAR2) – Unit/Condo number (OR Unit Type, Feature --Future use )
+- `ADV_BOOKING_DAYS` (NUMBER) – Booking allowed before #of days.
+- `CONTRACT_PASSWORD` (VARCHAR2) – Contract Password to varify the caller.
+- `RENTAL_PROGRAM_YN` (VARCHAR2) – Unit is participating in Rental program or not.
+- `RENTAL_BEGIN_DATE` (DATE) – Rental program begin date.
+- `RENTAL_END_DATE` (DATE) – Rental program end date.
+- `AUTO_RENEWAL_YN` (VARCHAR2) – Auto renew the rental Contract or not.
+- `OPT_OUT_PENALTY_FORMULA` (VARCHAR2) – Opt out penalty type Flat, Days used, Days Left.
+- `OPT_OUT_PENALTY` (NUMBER) – Opt out penaltyAmount .
+- `OWNER_REV_SHARE` (NUMBER) – % Revenue share for Owner.
+- `REV_SHARE_FORMULA` (VARCHAR2) – Revenue calculation formula. G = Gross, N=Net, C = Net-Commission.
+- `COMM_BY_OWNER` (NUMBER) – % Commission Paid by Owner.
+- `SALES_ASSOCIATE` (VARCHAR2) – Sales Associates name.
+- `CONTRACT_PRESENTED_DATE` (DATE) – Date when contract was presented to the owner.
+- `SSN_TAX_ID` (VARCHAR2) – Social Security Number or Tax ID.
+- `ESTIMATED_CLOSING_DATE` (DATE) – Estimated closing date of contract.
+- `PURCHASE_PRICE` (NUMBER) – Purchase price for unit.
+- `REAL_ESTATE_AGENT` (VARCHAR2) – Broker or real estate agent.
+- `SPECIAL_CHANGES_TO_UNIT` (VARCHAR2) – Special changes to unit.
+- `UDFC01` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC02` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC03` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC04` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC05` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC06` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC07` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC08` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC09` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC10` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC11` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC12` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC13` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFC14` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFN03` (NUMBER) – User defined number column used by screen painter.
+- `UDFN04` (NUMBER) – User defined number column used by screen painter.
+- `UDFN05` (NUMBER) – User defined number column used by screen painter.
+- `UDFN06` (NUMBER) – User defined number column used by screen painter.
+- `UDFN07` (NUMBER) – User defined number column used by screen painter.
+- `UDFN08` (NUMBER) – User defined number column used by screen painter.
+- `UDFN09` (NUMBER) – User defined number column used by screen painter.
+- `UDFN10` (NUMBER) – User defined number column used by screen painter.
+- `UDFN12` (NUMBER) – User defined number column used by screen painter.
+- `UDFN13` (NUMBER) – User defined number column used by screen painter.
+- `UDFN14` (NUMBER) – User defined number column used by screen painter.
+- `UDFN15` (NUMBER) – User defined number column used by screen painter.
+- `UDFD01` (DATE) – User defined date column used by screen painter.
+- `UDFD02` (DATE) – User defined date column used by screen painter.
+- `UDFD03` (DATE) – User defined date column used by screen painter.
+- `UDFD04` (DATE) – User defined date column used by screen painter.
+- `UDFD05` (DATE) – User defined date column used by screen painter.
+- `UDFD06` (DATE) – User defined date column used by screen painter.
+- `UDFD07` (DATE) – User defined date column used by screen painter.
+- `UDFD08` (DATE) – User defined date column used by screen painter.
+- `UDFD09` (DATE) – User defined date column used by screen painter.
+- `UDFD10` (DATE) – User defined date column used by screen painter.
+- `UDFD11` (DATE) – User defined date column used by screen painter.
+- `UDFD12` (DATE) – User defined date column used by screen painter.
+- `UDFD13` (DATE) – User defined date column used by screen painter.
+- `UDFD14` (DATE) – User defined date column used by screen painter.
+- `UDFD15` (DATE) – User defined date column used by screen painter.
+- `INSERT_USER` (NUMBER) **NOT NULL** – User who created this record.
+- `INSERT_DATE` (DATE) **NOT NULL** – Date this record was created.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – User who updated this record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – Date this record was updated.
+- `OWNER_ROOM_CATEGORY` (VARCHAR2) – Owner Room type for the unit/room on the contract.
+- `FRACTIONAL_YN` (VARCHAR2) – Indicates whether Fractional Owners can be setup for this contract
+- `REPEAT_CYCLE` (VARCHAR2) – Fractional Ownership repeat cycle - Months(M), Weeks(W), Days(D)
+- `REPEAT_LENGTH` (NUMBER) – Fractional Ownership repeat length. Number component of repeat_cycle column.
+- `REPEAT_START` (DATE) – Fractional Ownership start date for repeat cycle.
+- `UDFN01` (NUMBER) – User defined number column used by screen painter.
+- `UDFN02` (NUMBER) – User defined number column used by screen painter.
+- `CONTRACT_TYPE` (VARCHAR2) – Contract Type:U=Unit(OR T=Type, F=Feature --Future use )
+- `UDFC15` (VARCHAR2) – User defined charater column used by screen painter.
+- `UDFN11` (NUMBER) – User defined number column used by screen painter.
+- `IGNORE_TEMPLATE_UPDATE_YN` (VARCHAR2) – Indicates if Contract Template changes should be updated to the contract.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.OVOS_CONTRACTS_SUBSCRIPTIONS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_RESTRICTION_RANGES.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_RESTRICTION_RANGES.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_FRACTIONAL_OWNERS_USERS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_FRACTIONAL_OWNERS_USERS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACT_FEES.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACT_FEES.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACT_INSURANCE.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACT_INSURANCE.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_RECIPROCAL_OWNERS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_RECIPROCAL_OWNERS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACT_DOC.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACT_DOC.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACT_TASKS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACT_TASKS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_OWNERS_USERS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_OWNERS_USERS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACT_ELEMENTS.RESORT **constraint** OPERA.OVOS_CONTRACTS.RESORT (confidence 0.9)
+- OPERA.OVOS_CONTRACT_ELEMENTS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACTS_SUBSCRIPTIONS.CONTRACT_ID **constraint** OPERA.OVOS_CONTRACTS.CONTRACT_ID (confidence 0.9)
+- OPERA.OVOS_CONTRACTS.RESORT **constraint** OPERA.RESORT.RESORT (confidence 0.9)

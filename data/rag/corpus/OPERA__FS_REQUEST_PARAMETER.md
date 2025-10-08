@@ -1,0 +1,9 @@
+# OPERA.FS_REQUEST_PARAMETER
+
+## Columns
+- `PAR` (VARCHAR2) **NOT NULL**
+- `PAR_VALUE` (VARCHAR2) **NOT NULL**
+- `REQ_ID` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

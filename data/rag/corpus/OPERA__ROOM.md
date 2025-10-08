@@ -1,0 +1,142 @@
+# OPERA.ROOM
+
+## Columns
+- `LENGTH_M` (NUMBER) – Length (meters)
+- `WIDTH_F` (NUMBER) – Width (feet)
+- `WIDTH_M` (NUMBER) – Width (meters)
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – The room category this room belongs to.
+- `ROOM_CLASS` (VARCHAR2) **NOT NULL** – Room class the room belongs to
+- `ROOM_STATUS` (VARCHAR2) **NOT NULL** – The current status for this room (IE: Out of Order, Vacant, etc)
+- `SUITE_TYPE` (VARCHAR2) – Standard or Suite
+- `RM_STATUS_TO_DATE` (DATE) – The date till which the room_status is valid.(Used during OO and OS status of rooms )
+- `RM_STATUS_REASON` (VARCHAR2) – Any specific reason for changing the status of the room.
+- `RM_STATUS_REMARKS` (VARCHAR2) – Room status remarks
+- `RETURN_STATUS` (VARCHAR2) – Room return status
+- `CREDITS` (NUMBER) – Number of housekeeping credits
+- `CREDITS_DEPARTURE` (NUMBER) – Number of houskeeping credits for a departure room
+- `FO_STATUS` (VARCHAR2) – The status according to Front Office.(Changed during checkin or checkout)
+- `FO_PERS` (NUMBER) – The persons staying in room according to Front office.
+- `FRONT_DESK_LOCATION` (VARCHAR2) – The front desk location this room should check in to.
+- `SQUARE_UNITS` (NUMBER) – The square units for this room (IE: if a condo in the US likely the square feet of this room)
+- `SQUARE_UNIT_MEASUREMENT` (VARCHAR2) – The unit of measurement for this square units (IE: Feet, Meters, etc)
+- `FLOOR` (VARCHAR2) – The floor on which this room is located.
+- `UNIT` (VARCHAR2) – The unit # of this room if different than room.
+- `PHONE_NUMBER` (VARCHAR2) – The phone # for this room.
+- `ORDER_BY` (NUMBER) – Display sequence
+- `KEY_CODE` (VARCHAR2) – The current key code for this room.  Used to create keys for a room.
+- `PCODE` (VARCHAR2) – Not used
+- `BUILDING` (VARCHAR2) – The building in which this room is located.
+- `MAX_OCCUPANCY` (NUMBER) – The maximum occupancy for this room.
+- `MIN_OCCUPANCY` (NUMBER) – The minimum occupancy for this room.
+- `ASSIGN_STATUS` (VARCHAR2) – Room assignment status
+- `RM_STATUS_FROM_DATE` (DATE) – The date as of which the room_status is valid.
+- `ASSIGN_TYPE` (VARCHAR2) – The type of assignment of this room.ie for housekeeping or General
+- `ASSIGN_REASON` (VARCHAR2) – The reason code for assigning the room.
+- `OCCUPANCY_CONDITION` (VARCHAR2) – Current room condition updated daily.(ie StayOver,DueOut,Expected etc)
+- `HK_STATUS` (VARCHAR2) **NOT NULL** – The status of this room according to housekeeping
+- `HK_PERS` (NUMBER) – The number of persons staying in the room according to housekeeping
+- `HK_INSP_FLAG` (VARCHAR2) **NOT NULL** – The housekeeping inspection flag for this room
+- `HK_INSP_DATE` (DATE) – Housekeeping Inspected date
+- `HK_INSP_EMP_ID` (VARCHAR2) – Houskeeping inspected employee id
+- `HK_SECTION_CODE` (VARCHAR2) – The Housekeeping group code for this room.
+- `RATE_CODE` (VARCHAR2) – Default rate code for the room
+- `RACK_RATE` (NUMBER) – Default rate for the room
+- `HK_EVENING_SECTION` (VARCHAR2) – Section the room belongs to for evening housekeeping
+- `ROOM_USE_COUNT` (NUMBER) – Total Count of the number of days the room was used.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `ASSIGN_UID` (NUMBER) – User id for the room assignment
+- `ASSIGN_DATE` (DATE) – Room assignment date
+- `DESCRIPTION` (VARCHAR2) – The description of this room
+- `OCCUPANT_DISCREPANCY` (NUMBER) – Discrepancy between front desk and housekeeping
+- `PERSON_DISCREPANCY` (NUMBER) – Person discrepancy between front desk and houskeeping
+- `SMOKING_PREFERENCE` (VARCHAR2) – Smoking Y/N
+- `PSEUDO_YN` (VARCHAR2) – Pseudo room Y/N
+- `MEETINGROOM_YN` (VARCHAR2) – Meeting room Y/N
+- `REMARKS` (VARCHAR2) – Room remarks
+- `SHAREABLE_YN` (VARCHAR2) – Shareable room Y/N
+- `DIARY_DISPLAY_YN` (VARCHAR2) – Show in the diary Y/N
+- `DIARY_NAME` (VARCHAR2) – Diary name to show room in
+- `AREA_F` (NUMBER) – Room area (square feet)
+- `AREA_M` (NUMBER) – Room area (meters)
+- `LENGTH_F` (NUMBER) – Length (feet)
+- `HEIGHTMAX_M` (NUMBER) – Maximum heigth of room (meters)
+- `WEIGHT_F` (NUMBER) – Room weigth (feet)
+- `WEIGHT_M` (NUMBER) – Room weigth (meters)
+- `IMAGE_ID` (NUMBER) – Internal image id
+- `LIGHT` (VARCHAR2) – Number of lights in the room
+- `FACING` (VARCHAR2) – Direction room faces
+- `DOORS` (VARCHAR2) – Number of doors
+- `LOUDSPEAKERS_YN` (VARCHAR2) – Equipped with loudspeakers Y/N
+- `TV_RADIO_SOCKETS` (NUMBER) – Number of TV or radio sockets
+- `TRANSLATIONBOOTH_NUM` (NUMBER) – Number for the booth
+- `MICROPHONE_SOCKETS` (NUMBER) – Number of microphone sockets
+- `MICROPHONE_SOCKET_TYPES` (VARCHAR2) – Type of microphone sockets
+- `HANDICAP_YN` (VARCHAR2) – Room is handicap Y/N
+- `COMBO_YN` (VARCHAR2) – Combination room Y/N
+- `MEETINGROOM_TYPE` (VARCHAR2) – Type of meeting room
+- `TURNDOWN_YN` (VARCHAR2) – Turndown room Y/N
+- `ORDER_BY2` (NUMBER) – Display sequence 2
+- `ORDER_BY3` (NUMBER) – Display sequence 3
+- `ORDER_BY4` (NUMBER) – Display sequence 4
+- `ORDER_BY5` (NUMBER) – Display sequence 5
+- `SETUP_NOTES` (VARCHAR2) – Notes for the setup of the room
+- `CREDITS_PICKUP` (NUMBER) – Houskeeping credits for cleaning room in pickup status
+- `SERVICE_STATUS` (VARCHAR2) – Current guest service status code for this room. Example: Service status can be DND (Do Not Disturb) or MUP (Make Up Room)
+- `FORCE_ALTERNATE_YN` (VARCHAR2) – Defines if the function space needs an alternate space when booked.
+- `CREDITS_TURNDOWN` (NUMBER) – Houskeeping credits for Turndown.
+- `FULL_UTILIZATION_TIME` (NUMBER) – Minutes occupied that define the room as 100% utilized. Maximum is 1440 minutes.
+- `EXCLUDED_EVENT_TYPES` (VARCHAR2) – Stores event types which do not require alternate spaces.
+- `ONLINE_PRINTING_YN` (VARCHAR2) – Used for pseudo rooms. If Y, then this pseudo room will be included in Online Printing for reservation changes.
+- `HOLD_DATE_TIME` (DATE) – Date and time when room will be released from hold.
+- `HOLD_USER` (NUMBER) – User that is holding the room.
+- `HOLD_TYPE` (VARCHAR2) – Hold type from resort_assignment_reasons table.
+- `COMMENTS` (VARCHAR2) – Free text column.
+- `NO_OF_BEDS` (NUMBER) – Specifies the number of beds in this room.
+- `LAST_CHECK_OUT_DATE` (DATE) – The last check out date for this room.
+- `WEB_BOOKING_YN` (VARCHAR2) – Defines if web booking is allowed.
+- `MIN_ADVANCE` (NUMBER) – Minimum number of days before the catering event date, that the space can be booked on the web.
+- `MAX_ADVANCE` (NUMBER) – Maximum number of days before the catering event date , that the space can be booked on the web.
+- `MINIMUM_REVENUE` (NUMBER) – Minimum revenue amount needed to be booked.
+- `OVOS_UNIT_YN` (VARCHAR2) – Room can be OVOS unit.
+- `MAX_CAPACITY` (NUMBER) – Function Space Maximum Capacity.
+- `VISIBLE_ON_WEB_YN` (VARCHAR2) – Flag makes a Function Space visible on the web.
+- `ROOM_ASSIGNMENT_RATING` (NUMBER) – Room Assignment Rating.
+- `HK_ASSIGNMENT_ORDER_BY` (NUMBER) – Sequence for automatically generated task assignment.
+- `EVISITOR_FACILITY_ID` (VARCHAR2) – Facility ID for eVisitor.
+- `HEIGHTMIN_M` (NUMBER) – Minumum heigth of room (meters)
+- `HEIGHTMAX_F` (NUMBER) – Maximum heigth of room (feet)
+- `ROOM` (VARCHAR2) **NOT NULL** – The primary key for this table. (resort, building, room)
+- `LAST_METER_READING` (NUMBER) – The last meter reading for condos that track electrical usage of rented rooms.
+- `HEIGHTMIN_F` (NUMBER) – Minumum heigth of room (feet)
+- `MAX_SHARED_GROUPS` (NUMBER) – Maximum number of groups for a Shared function space allowed.
+- `OVOS_GRADE_CODE` (VARCHAR2) – Stores a Grade associated with a unit to determine the room display order in Room Assignment and Room Plan screens.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.ROOM$COMBO.COMBO_ELEMENT **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.MEETING_ROOM$DETAILS.RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.MEETING_ROOM$DETAILS.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.MEETING_ROOM$WAITLIST.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.MEETING_ROOM$WAITLIST.ROOM_RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM$RATES.RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM$RATES.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.ROOM$SETUP.RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM$SETUP.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.ROOM_VN_POOL.RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM_VN_POOL.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.GEM$EVENT.ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.GEM$EVENT.EV_RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM$COMBO.COMBO_ROOM **constraint** OPERA.ROOM.ROOM (confidence 0.9)
+- OPERA.ROOM$COMBO.RESORT **constraint** OPERA.ROOM.RESORT (confidence 0.9)
+- OPERA.ROOM.RESORT **constraint** OPERA.RESORT_ROOM_CLASSES.RESORT (confidence 0.9)
+- OPERA.ROOM.ROOM_CLASS **constraint** OPERA.RESORT_ROOM_CLASSES.ROOM_CLASS (confidence 0.9)
+- OPERA.ROOM.RESORT **constraint** OPERA.RESORT_HK_SECTIONS.RESORT (confidence 0.9)
+- OPERA.ROOM.HK_SECTION_CODE **constraint** OPERA.RESORT_HK_SECTIONS.SECTION_CODE (confidence 0.9)
+- OPERA.ROOM.RESORT **constraint** OPERA.RESORT_ASSIGNMENT_REASONS.RESORT (confidence 0.9)
+- OPERA.ROOM.ASSIGN_REASON **constraint** OPERA.RESORT_ASSIGNMENT_REASONS.ASSIGN_REASON (confidence 0.9)

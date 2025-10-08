@@ -1,0 +1,61 @@
+# OPERA.PROFILE_YEARLY_STATISTICS
+
+## Columns
+- `NAME_ID` (NUMBER) **NOT NULL** – Profile ID.
+- `RESORT` (VARCHAR2) **NOT NULL** – Property Code.
+- `NAME_TYPE` (VARCHAR2) **NOT NULL** – Profile Type.
+- `LOCAL_CURRENCY` (VARCHAR2) **NOT NULL** – Local Currency Code.
+- `STAY_YEAR` (NUMBER) **NOT NULL** – Year of Summary.
+- `NUMBER_STAYS` (NUMBER) – Number of Stays.
+- `NUMBER_NIGHTS` (NUMBER) – Number of Nights.
+- `NUMBER_CANCELS` (NUMBER) – Number of Cancellations.
+- `NUMBER_NO_SHOWS` (NUMBER) – Number of No Shows.
+- `ROOM_REVENUE` (NUMBER) – Room Revenue.
+- `FB_REVENUE` (NUMBER) – F&B Revenue.
+- `TOTAL_REVENUE` (NUMBER) – Total Revenue.
+- `OTHER_REVENUE` (NUMBER) – Other Revenue.
+- `ROOM_REVENUE_TAX` (NUMBER) – Room Revenue Tax.
+- `FB_REVENUE_TAX` (NUMBER) – F&B Revenue Tax.
+- `TOTAL_REVENUE_TAX` (NUMBER) – Total Revenue Tax.
+- `OTHER_REVENUE_TAX` (NUMBER) – Other Revenue Tax.
+- `GRP_NUMBER_NIGHTS` (NUMBER) – Group Number of Nights.
+- `GRP_NUMBER_CANCELS` (NUMBER) – Group Number of Cancellations.
+- `GRP_NUMBER_NO_SHOWS` (NUMBER) – Group Number of No Shows.
+- `GRP_ROOM_REVENUE` (NUMBER) – Group Room Revenue.
+- `GRP_FB_REVENUE` (NUMBER) – Group F&B Revenue.
+- `GRP_TOTAL_REVENUE` (NUMBER) – Group Total Revenue.
+- `GRP_OTHER_REVENUE` (NUMBER) – Group Other Revenue.
+- `GRP_ROOM_REVENUE_TAX` (NUMBER) – Group Room Revenue Tax.
+- `GRP_FB_REVENUE_TAX` (NUMBER) – Group F&B Revenue Tax.
+- `GRP_TOTAL_REVENUE_TAX` (NUMBER) – Group Total Revenue Tax.
+- `GRP_OTHER_REVENUE_TAX` (NUMBER) – Group Other Revenue Tax.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `CENTRAL_CURRENCY_CODE` (VARCHAR2)
+- `CC_ROOM_REVENUE` (NUMBER) – Central Currency Room Revenue.
+- `CC_FB_REVENUE` (NUMBER) – Central Currency F&B Revenue.
+- `CC_TOTAL_REVENUE` (NUMBER) – Central Currency Total Revenue.
+- `CC_MISC_REVENUE` (NUMBER) – Central Currency Miscelleanous Revenue.
+- `CC_OTHER_REVENUE` (NUMBER) – Central Currency Other Revenue.
+- `CC_FB_REVENUE_TAX` (NUMBER) – Central Currency F&B Revenue Tax.
+- `CC_TOTAL_REVENUE_TAX` (NUMBER) – Central Currency Total Revenue Tax.
+- `CC_MISC_REVENUE_TAX` (NUMBER) – Central Currency Misc. Revenue Tax.
+- `CC_OTHER_REVENUE_TAX` (NUMBER) – Central Currency Other Revenue Tax.
+- `CC_GRP_ROOM_REVENUE` (NUMBER) – Central Currency Group Room Revenue.
+- `CC_GRP_FB_REVENUE` (NUMBER) – Central Currency Group F&B Revenue.
+- `CC_GRP_TOTAL_REVENUE` (NUMBER) – Central Currency Group Total Revenue.
+- `CC_GRP_MISC_REVENUE` (NUMBER) – Central Currency Group Misc. Revenue Tax.
+- `CC_GRP_OTHER_REVENUE` (NUMBER) – Central Currency Group Other Revenue.
+- `CC_GRP_ROOM_REVENUE_TAX` (NUMBER) – Central Currency Group Room Revenue Tax.
+- `CC_GRP_FB_REVENUE_TAX` (NUMBER) – Central Currency Group F&B Revenue Tax.
+- `CC_GRP_MISC_REVENUE_TAX` (NUMBER) – Central Currency Group Misc. Revenue Tax.
+- `CC_GRP_OTHER_REVENUE_TAX` (NUMBER) – Central Currency Group Other Revenue Tax.
+- `CC_GRP_TOTAL_REVENUE_TAX` (NUMBER) – Central Currency Group Total Revenue Tax.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `UPDATE_USER` (NUMBER) – The user ID who modified the record.
+- `GRP_NUMBER_STAYS` (NUMBER) – Group Number of Stays.
+- `INSERT_USER` (NUMBER) – The user ID who created the record.
+- `CC_ROOM_REVENUE_TAX` (NUMBER) – Central Currency Room Revenue Tax.
+- `STAYED_BOOKED` (VARCHAR2) – Used when name_type="CONTACT" to determine if stored information is booked or stayed statistics. Possible values [S]TAYED, [B]OOKED, [A]=ALL (STAYED and BOOKED). NULL will be considered [S]TAYED.
+
+## Synonyms
+- opera (weight 4.789999999999991)

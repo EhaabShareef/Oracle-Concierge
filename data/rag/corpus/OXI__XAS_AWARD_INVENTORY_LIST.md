@@ -1,0 +1,11 @@
+# OXI.XAS_AWARD_INVENTORY_LIST
+
+> XML Element: [AwardInventory].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AWARD_INVENTORY` (XAS_AWARD_INVENTORY_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

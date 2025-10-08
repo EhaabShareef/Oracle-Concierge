@@ -1,0 +1,9 @@
+# OXI.XML_WEB_ACCOUNTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `WEB_ACCOUNT` (XML_WEB_ACCOUNT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

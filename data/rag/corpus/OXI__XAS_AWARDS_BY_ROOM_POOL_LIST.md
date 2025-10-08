@@ -1,0 +1,11 @@
+# OXI.XAS_AWARDS_BY_ROOM_POOL_LIST
+
+> XML Element: [AwardsByRoomPool].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `AWARDS_BY_ROOM_POOL` (XAS_AWARDS_BY_ROOM_POOL_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

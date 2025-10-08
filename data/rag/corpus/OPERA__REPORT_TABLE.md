@@ -1,0 +1,348 @@
+# OPERA.REPORT_TABLE
+
+## Columns
+- `INSERT_DATE` (DATE) – The date the record was created
+- `NUMBER1` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER2` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER3` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR1` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR2` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR6` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR7` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR8` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR9` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR10` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER4` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER5` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER6` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER7` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER8` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER9` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER10` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE1` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE2` (DATE) – One of the  Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE3` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE4` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `BIGCHAR1` (VARCHAR2) – One of the 5 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR2` (VARCHAR2) – One of the 5 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR3` (VARCHAR2) – One of the 5 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR4` (VARCHAR2) – One of the 5 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR5` (VARCHAR2) – One of the 5 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `CHAR11` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR12` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR13` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR14` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR15` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR16` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR17` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR18` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR4` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR5` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER12` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER13` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER14` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER16` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER17` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER18` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER19` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER20` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER21` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER22` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER23` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER24` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER25` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER26` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER27` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER28` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER29` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER30` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER31` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER32` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER33` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER34` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER35` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER36` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER37` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER38` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER39` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER40` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER41` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER42` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER43` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER44` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER45` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR20` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER11` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER50` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR21` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR22` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR23` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR24` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR25` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR26` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR27` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR28` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR29` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR30` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR31` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR32` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR33` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR34` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR35` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR36` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR37` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR38` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR39` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR40` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR41` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR42` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR43` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR44` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR45` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR46` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR47` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR48` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR49` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR50` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR51` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER48` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER49` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR55` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR56` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR57` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR58` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR59` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR60` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR61` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR62` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR63` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR64` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR65` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR66` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR67` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR68` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR69` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR70` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR72` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR73` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR74` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR75` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR76` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR77` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR78` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR79` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR80` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR81` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR82` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR83` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR84` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR85` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR86` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR53` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR54` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR90` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER51` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER52` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER53` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER54` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER55` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER56` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER57` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER58` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER59` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER60` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER61` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER62` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER63` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER64` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER65` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER66` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER67` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER68` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER69` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER70` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER71` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER72` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER74` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER75` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER76` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER77` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER78` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER79` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER80` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER81` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER82` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR88` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR89` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER86` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER87` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER88` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER89` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER90` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE6` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE7` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE8` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE9` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE10` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE11` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE12` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE13` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE15` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE16` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE17` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE18` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE19` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE20` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE21` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE22` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE23` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE24` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE25` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE26` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE27` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE28` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE29` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE30` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE31` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE32` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE33` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE34` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER84` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER85` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE38` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE39` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE40` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE42` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE43` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE44` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE45` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE46` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE47` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE48` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE49` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE50` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER91` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER92` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER93` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER94` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER95` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER96` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER97` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER98` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER99` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER100` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER101` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER102` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER103` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER104` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER105` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER106` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER107` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER108` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER109` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER110` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR91` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE36` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE37` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR95` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR96` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR98` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR99` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR100` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR101` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR102` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR103` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR104` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR105` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR106` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR107` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR108` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR109` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR110` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR111` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR112` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR113` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR114` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR115` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR116` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR117` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR118` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR119` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR120` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR121` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR122` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR123` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR124` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR125` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR93` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR94` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR129` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR130` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR132` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR133` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR134` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR135` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR136` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR137` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR138` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR139` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR140` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR141` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR142` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR143` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR144` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR145` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR146` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR147` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR148` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR149` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR150` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR151` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR152` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR153` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR154` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR155` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR156` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR157` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR158` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR127` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR128` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR162` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR163` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR164` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR165` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR166` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR167` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR168` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR169` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR170` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `BIGCHAR7` (VARCHAR2) – One of the 10 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR8` (VARCHAR2) – One of the 10 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR9` (VARCHAR2) – One of the 10 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `BIGCHAR10` (VARCHAR2) – One of the 10 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+- `CHAR160` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR161` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR3` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE5` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER46` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER47` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR52` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR71` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR87` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER73` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER83` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE35` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE41` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR92` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR97` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR126` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR131` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `CHAR159` (VARCHAR2) – One of the Character-Type Fields of length 200 in this table that can be used for log information temporarily, to be used  for report generation.
+- `NUMBER15` (NUMBER) – One of the Numeric Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `REPORT_ID` (NUMBER) – An internal sequence number generated by the program that inserts record into this table, used by the Report to identify records that are to be considered in this table for printing  in the output.
+- `CHAR19` (VARCHAR2) – One of the Character-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `DATE14` (DATE) – One of the Date-Type Fields in this table that can be used for log information temporarily, to be used  for report generation.
+- `BIGCHAR6` (VARCHAR2) – One of the 10 Character-Type Fields of length 2000 ( for information that cannot be stored in the Char fields in this table that are 100 chars long ) in this table that can be used to log information temporarily, to be used  for report generation.
+
+## Synonyms
+- opera (weight 4.789999999999991)

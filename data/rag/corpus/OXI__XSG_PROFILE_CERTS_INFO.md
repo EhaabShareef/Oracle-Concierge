@@ -1,0 +1,11 @@
+# OXI.XSG_PROFILE_CERTS_INFO
+
+> XML Element: [ProfileCerts].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PROFILE_CERTS` (XSG_PROFILE_CERTS_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,184 @@
+# OPERA.RESERVATION_STAT_DAILY
+
+## Columns
+- `RESORT` (VARCHAR2) – The property that the record belongs to.
+- `BUSINESS_DATE` (DATE) – Business Date.
+- `NAME_ID` (NUMBER) – Internal Guest Name id attached to the reservation.
+- `RATE_CODE` (VARCHAR2) – Rate Code on the reservation.
+- `SOURCE_CODE` (VARCHAR2) – Source code on the reservation.
+- `MARKET_CODE` (VARCHAR2) – Market code on the reservation.
+- `ROOM_CATEGORY` (VARCHAR2) – Room Type.
+- `COMPANY_ID` (NUMBER) – Internal company id.
+- `AGENT_ID` (NUMBER) – Internal travel agent id attached to the reservation.
+- `GROUP_ID` (NUMBER) – Internal group id.
+- `SOURCE_PROF_ID` (NUMBER) – Internal source profile id.
+- `RESV_STATUS` (VARCHAR2) – Internal status of the reservation.
+- `TRUNC_BEGIN_DATE` (DATE) – Begin Date.
+- `TRUNC_END_DATE` (DATE) – End date.
+- `RESV_NAME_ID` (NUMBER) – Internal reservation number.
+- `QUANTITY` (NUMBER) – Number of Rooms.
+- `PHYSICAL_QUANTITY` (NUMBER) – Total number of rooms.
+- `DUE_OUT_YN` (VARCHAR2) – Due out reservation Y/N.
+- `ROOM_RESV_STATUS` (VARCHAR2) – Reservation status for room.
+- `ADULTS` (NUMBER) – Number of Adults.
+- `CHILDREN` (NUMBER) – Number of Children.
+- `ROOM_ADULTS` (NUMBER) – Internal number for Room Type.
+- `ROOM_CHILDREN` (NUMBER) – Number of children in room.
+- `PRIMARY_YN` (NUMBER) – Primary reservation Y/N.
+- `ALLOTMENT_HEADER_ID` (NUMBER) – Internal allotment header id.
+- `ROOM_REVENUE` (NUMBER) – Total room revenue.
+- `FOOD_REVENUE` (NUMBER) – Total food revenue.
+- `PACKAGE_ROOM_REVENUE` (NUMBER) – Total package room revenue.
+- `PACKAGE_FOOD_REVENUE` (NUMBER) – Total package food revenue.
+- `TOTAL_ROOM_TAX` (NUMBER) – Total Tax amount earned through Room Charges for the current record's key value.
+- `TOTAL_FOOD_TAX` (NUMBER) – Total food tax.
+- `TOTAL_PACKAGE_REVENUE` (NUMBER) – Total package revenue.
+- `TOTAL_REVENUE` (NUMBER) – Total Revenue Amount for the current record's key value.
+- `TOTAL_TAX` (NUMBER) – Total Tax amount for the current record's key value.
+- `INSERT_DATE` (DATE) – The date the record was created.
+- `ORIGINAL_END_DATE` (DATE) – Original guest departure date.
+- `WALKIN_YN` (VARCHAR2) – Reservation was a walkin Y/N.
+- `RESERVATION_DATE` (DATE) – Date reservation was made.
+- `ROOM_CLASS` (VARCHAR2) – Room class.
+- `VIP_STATUS` (VARCHAR2) – VIP code on the reservation.
+- `CANCELLATION_DATE` (DATE) – Cancellation date of the reservation.
+- `BIRTH_DATE` (DATE) – Birth date of the guest.
+- `ROOM` (VARCHAR2) – Room number.
+- `MEMBERSHIP_ID` (NUMBER) – Membership id number.
+- `SOURCE_MAIN_GROUP` (VARCHAR2) – Source main group on the reservation.
+- `CHANNEL` (VARCHAR2) – Channel Code.
+- `COUNTRY` (VARCHAR2) – Country Code.
+- `REGION_CODE` (VARCHAR2) – Region Code.
+- `NATIONALITY` (VARCHAR2) – Nationality Code.
+- `PSUEDO_ROOM_YN` (VARCHAR2) – Pseudo room Y/N.
+- `ADULTS_TAX_FREE` (NUMBER) – Number of tax free adults.
+- `CHILDREN_TAX_FREE` (NUMBER) – Number of tax free children.
+- `STAY_PERSONS` (NUMBER) – Number of persons that will be counted in the reports. For example if the reservation is for a pseudo room, this column will show 0.
+- `STAY_ADULTS` (NUMBER) – Number of adults that will be counted in the reports. For example if the reservation is for a pseudo room, this column will show 0.
+- `STAY_CHILDREN` (NUMBER) – Number of children that will be counted in the reports. For example if the reservation is for a pseudo room, this column will show 0.
+- `ARR_ROOMS` (NUMBER) – Number of arrival rooms.
+- `ARR_PERSONS` (NUMBER) – Number of arrival persons.
+- `DEP_ROOMS` (NUMBER) – Number of departure rooms.
+- `DEP_PERSONS` (NUMBER) – Number of departure persons.
+- `DAY_USE_ROOMS` (NUMBER) – Number of day use rooms.
+- `DAY_USE_PERSONS` (NUMBER) – Number of day use persons.
+- `CANCELLED_ROOMS` (NUMBER) – Number of cancelled rooms.
+- `CANCELLED_PERSONS` (NUMBER) – Number of cancelled persons.
+- `NO_SHOW_ROOMS` (NUMBER) – Number of no show rooms.
+- `NO_SHOW_PERSONS` (NUMBER) – Number of of no show persons.
+- `SINGLE_OCCUPANCY` (NUMBER) – Number of rooms occupied by one person.
+- `MULTIPLE_OCCUPANCY` (NUMBER) – Number of rooms occupied by more than one person.
+- `CRIBS` (NUMBER) – Number of cribs.
+- `EXTRA_BEDS` (NUMBER) – Number of extra beds.
+- `OTHER_REVENUE` (NUMBER) – Other revenue.
+- `PACKAGE_OTHER_REVENUE` (NUMBER) – Total package other revenue.
+- `TOTAL_OTHER_TAX` (NUMBER) – Total other tax.
+- `COUNTRY_MAIN_GROUP` (VARCHAR2) – Country Main Group.
+- `STATE` (VARCHAR2) – State Code.
+- `FISCAL_REGION_CODE` (VARCHAR2) – Fiscal region code.
+- `NON_REVENUE` (NUMBER) – Non-revenue.
+- `PACKAGE_NON_REVENUE` (NUMBER) – Package non-revenue.
+- `TOTAL_NON_REVENUE_TAX` (NUMBER) – Total non-revenue tax.
+- `PR_ROOM_REVENUE` (NUMBER) – Room Revenue generated as payee
+- `PR_FOOD_REVENUE` (NUMBER) – Food Revenue generated as Payee
+- `PR_PACKAGE_ROOM_REVENUE` (NUMBER) – Package room revenue generated as Payee
+- `PR_PACKAGE_FOOD_REVENUE` (NUMBER) – Package food reveneu generated as Payee
+- `PR_TOTAL_ROOM_TAX` (NUMBER) – Total Room tax generated as Payee
+- `PR_TOTAL_FOOD_TAX` (NUMBER) – Total Food tax generated as Payee
+- `PR_TOTAL_PACKAGE_REVENUE` (NUMBER) – Total package revenue generated as Payee
+- `PR_TOTAL_REVENUE` (NUMBER) – Total revenue generated as payee
+- `PR_TOTAL_TAX` (NUMBER) – Total tax generated as payee
+- `PR_OTHER_REVENUE` (NUMBER) – Other revenue generated as payee
+- `PR_PACKAGE_OTHER_REVENUE` (NUMBER) – Package other revenue generated as payee
+- `RATE_CATEGORY` (VARCHAR2) – Rate Category on the reservation.
+- `MARKET_MAIN_GROUP` (VARCHAR2) – Market main group on the reservation.
+- `NO_OF_STAYS` (NUMBER) – Total number of Stays considering all primary  reservations with the current record's key value, excluding No-Shows / Cancels.
+- `RESERVATION_NIGHTS` (NUMBER) – Number of Reservation Nights
+- `RESERVATION_ARRIVALS` (NUMBER) – Number of Reservation Arrivals
+- `RESERVATION_NO_OF_STAYS` (NUMBER) – Number of Stays
+- `DAY_USE_RESERVATIONS` (NUMBER) – Number of Day Use Reservations
+- `CANCELLED_RESERVATIONS` (NUMBER) – Number of cancelled Reservations
+- `NO_SHOW_RESERVATIONS` (NUMBER) – Number of No Show Reservations
+- `CITY` (VARCHAR2) – City of the guest address.
+- `ZIP_CODE` (VARCHAR2) – Postal code of the guest address.
+- `DISTRICT` (VARCHAR2) – District the city or postal code belongs to.
+- `CASH_ROOM_NTS` (NUMBER) – Number of room nights on billing windows 1 to 8.
+- `COMP_ROOM_NTS` (NUMBER) – Number of room nights on comp billing windows 101 to 108.
+- `CASH_ROOM_REVENUE` (NUMBER) – Room revenue on windows 1 to 8.
+- `COMP_ROOM_REVENUE` (NUMBER) – Room revenue on comp windows 101 to 108.
+- `CHILDREN1` (NUMBER) – Number of persons in rate bucket 1.
+- `CHILDREN2` (NUMBER) – Number of persons in rate bucket 2.
+- `CHILDREN3` (NUMBER) – Number of persons in rate bucket 3.
+- `CHILDREN4` (NUMBER) – Number of persons in rate bucket 4.
+- `CHILDREN5` (NUMBER) – Number of persons in rate bucket 5.
+- `FF_MEMBERSHIP_TYPE` (VARCHAR2) – Frequent Flyer Membership Type.
+- `FG_MEMBERSHIP_TYPE` (VARCHAR2) – Frequent Guest Membership Type.
+- `PROMOTION_CODE` (VARCHAR2) – Promotion Code attached to the reservation.
+- `RES_INSERT_SOURCE` (VARCHAR2)
+- `RES_INSERT_SOURCE_TYPE` (VARCHAR2)
+- `OWNER_FF_FLAG` (VARCHAR2) – Indicates [O]wner or [F]riends/family reservation.
+- `OWNER_RENTAL_FLAG` (VARCHAR2) – Indicates [R]ental Room reservation.
+- `CENTRAL_CURRENCY_CODE` (VARCHAR2) – Central Currency Code used for currency conversion.
+- `CENTRAL_EXCHANGE_RATE` (NUMBER) – Exchange Rate between Central Currency and Property Currency Code.
+- `BOOKED_ROOM_CATEGORY` (VARCHAR2) – Holds the category of room originally booked.
+- `BUSINESS_DATE_CREATED` (DATE)
+- `RATE_AMOUNT` (NUMBER)
+- `PARENT_COMPANY_ID` (NUMBER) – The name id of the parent company of the company attached to the reservation.
+- `HOUSE_USE_YN` (VARCHAR2) – Flag to indicate House Use Reservation.
+- `COMPLIMENTARY_YN` (VARCHAR2) – Flag to indicate Complimentary Reservation.
+- `BI_RESV_NAME_ID` (NUMBER) – Internal PMS reservation number used for BI.
+- `ADV_FOOD_REVENUE` (NUMBER) – Distributed Food Revenue
+- `ADV_NON_REVENUE` (NUMBER) – Distributed Non Revenue
+- `ADV_OTHER_REVENUE` (NUMBER) – Distributed Other Revenue
+- `ADV_ROOM_REVENUE` (NUMBER) – Distributed Room Revenue
+- `ADV_TOTAL_FOOD_TAX` (NUMBER) – Distributed Total food tax.
+- `ADV_TOTAL_NON_REVENUE_TAX` (NUMBER) – Distributed Total non-revenue tax.
+- `ADV_TOTAL_OTHER_TAX` (NUMBER) – Distributed Total other tax.
+- `PR_NON_REVENUE` (NUMBER) – Non revenue generated as payee
+- `PR_PACKAGE_NON_REVENUE` (NUMBER) – Package non revenue generated as payee
+- `PR_ADV_NON_REVENUE` (NUMBER) – Distributed Non Revenue generated as Payee
+- `PR_ADV_OTHER_REVENUE` (NUMBER) – Distributed Other Revenue generated as Payee
+- `PR_ADV_ROOM_REVENUE` (NUMBER) – Distributed Room Revenue generated as Payee
+- `PR_ADV_TOTAL_FOOD_TAX` (NUMBER) – Distributed Total food tax generated as Payee.
+- `PR_ADV_TOTAL_NON_REVENUE_TAX` (NUMBER) – Distributed Total non-revenue tax generated as Payee.
+- `PR_ADV_TOTAL_OTHER_TAX` (NUMBER) – Distributed Total other tax generated as Payee.
+- `PR_ADV_TOTAL_REVENUE` (NUMBER) – Distributed Total Revenue generated as Payee
+- `PR_ADV_TOTAL_TAX` (NUMBER) – Distributed Total Tax amount generated as Payee for the current record's key value.
+- `UPSOLD_REVENUE` (NUMBER) – Revenue that is generated by up sell.
+- `FLGD_ROOM_REVENUE` (NUMBER) – Flagged Total Room Revenue.
+- `FLGD_FOOD_REVENUE` (NUMBER) – Flagged Total Food Revenue.
+- `FLGD_NON_REVENUE` (NUMBER) – Flagged Total Non Revenue
+- `FLGD_OTHER_REVENUE` (NUMBER) – Flagged Total Other Revenue.
+- `FLGD_TOTAL_ROOM_TAX` (NUMBER) – Flagged Total Room Tax.
+- `FLGD_TOTAL_FOOD_TAX` (NUMBER) – Flagged Total Food Tax.
+- `FLGD_TOTAL_NON_REVENUE_TAX` (NUMBER) – Flagged Total Non Revenue Tax.
+- `FLGD_TOTAL_OTHER_TAX` (NUMBER) – Flagged Total Other Tax.
+- `FLGD_TOTAL_REVENUE` (NUMBER) – Flagged Total Revenue.
+- `FLGD_TOTAL_TAX` (NUMBER) – Flagged Total Tax.
+- `CONTACT_YN` (VARCHAR2) – Denormalized from name.contact_yn for performance.
+- `EXTENDED_STAY_TIER` (NUMBER) – Extended stay tier of the reservation on the business date. Based on the length of stay and the rate tier configuration, if active, or OPERA standard rate tiers.
+- `RS_ADV_TOTAL_REVENUE` (NUMBER) – Distributed total revenue generated as staying guest.
+- `RS_ADV_ROOM_REVENUE` (NUMBER) – Distributed room revenue generated as staying guest.
+- `RS_ADV_FOOD_REVENUE` (NUMBER) – Distributed food revenue generated as staying guest.
+- `RS_ADV_OTHER_REVENUE` (NUMBER) – Distributed other revenue generated as staying guest.
+- `RS_ADV_NON_REVENUE` (NUMBER) – Distributed non revenue generated as staying guest.
+- `RS_ADV_TOTAL_TAX` (NUMBER) – Distributed total tax amount generated as staying guest.
+- `RS_ADV_ROOM_TAX` (NUMBER) – Distributed room tax generated as staying guest.
+- `RS_ADV_FOOD_TAX` (NUMBER) – Distributed food tax generated as staying guest.
+- `RS_ADV_OTHER_TAX` (NUMBER) – Distributed other tax generated as staying guest.
+- `RS_ADV_NON_REVENUE_TAX` (NUMBER) – Distributed non-revenue tax generated as staying guest
+- `UPDATE_DATE` (DATE) – System Date and Time this row was last inserted or updated.
+- `GUID` (RAW) – Unique Row Identifier.
+- `ADV_TOTAL_TAX` (NUMBER) – Distributed Total Tax amount for the current record's key value.
+- `PR_ADV_FOOD_REVENUE` (NUMBER) – Distributed Food Revenue generated as Payee
+- `CONTACT_ID` (NUMBER) – Internal Contact Profile ID.
+- `STAY_ROOMS` (NUMBER) – Number of rooms that will be counted in the reports. For example if the reservation is a sharer but not the primary sharer, this column will show 0.
+- `PR_TOTAL_OTHER_TAX` (NUMBER) – Total other taxes generated as payee
+- `PR_TOTAL_NON_REVENUE_TAX` (NUMBER) – Total non revenue tax generated as payee
+- `ADV_TOTAL_REVENUE` (NUMBER) – Distributed Total Revenue
+- `ADV_TOTAL_ROOM_TAX` (NUMBER) – Distributed Total Tax amount earned through Room Charges for the current record's key value.
+- `NIGHTS` (NUMBER) – Total number of Nights considering all primary reservations with the current record's key value, excluding No-Shows and Cancellations.
+- `PR_ADV_TOTAL_ROOM_TAX` (NUMBER) – Distributed Total Tax amount earned through Room Charges generated as Payee for the current record's key value.
+
+## Synonyms
+- opera (weight 4.789999999999991)

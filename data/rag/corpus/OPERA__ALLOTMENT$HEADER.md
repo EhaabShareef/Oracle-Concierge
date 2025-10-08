@@ -1,0 +1,467 @@
+# OPERA.ALLOTMENT$HEADER
+
+## Columns
+- `UDFC24` (VARCHAR2)
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `ALLOTMENT_HEADER_ID` (NUMBER) **NOT NULL** – Unique Business Block ID
+- `ALLOTMENT_TYPE` (VARCHAR2) **NOT NULL** – Type of Block alloted for the group.
+- `BEGIN_DATE` (DATE) **NOT NULL** – The day this record becomes valid for use by the system.
+- `END_DATE` (DATE) **NOT NULL** – The day this record ceases to be valid for use by the system.
+- `DESCRIPTION` (VARCHAR2) **NOT NULL** – Description for Allotment Code
+- `SHOULDER_BEGIN_DATE` (DATE) – Earliest Arrival Date
+- `SHOULDER_END_DATE` (DATE) – Latest Departure Date
+- `ALLOTMENT_CODE` (VARCHAR2) **NOT NULL** – Group code
+- `MASTER_NAME_ID` (NUMBER) – Profile Id. ( Name_Id ) of the Group Profile attached to this business block.
+- `COMPANY_NAME_ID` (NUMBER) – Profile Id. ( Name_Id ) of the Company  attached to this business block.
+- `AGENT_NAME_ID` (NUMBER) – Profile Id. ( Name_Id ) of the Travel Agent attached to this business block.
+- `SOURCE_NAME_ID` (NUMBER) – Profile Id. ( Name_Id ) of the Source  attached to this business block.
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `CANCEL_RULE` (VARCHAR2) – Not Used
+- `RATE_CODE` (VARCHAR2) – The rate code for which this record applies
+- `BOOKING_STATUS` (VARCHAR2) **NOT NULL** – Business block status of the record
+- `BOOKING_STATUS_ORDER` (NUMBER) **NOT NULL** – Sorting Order for Business Block Status
+- `STATUS` (VARCHAR2) – Single Character that identifies the current status of the business block. ( Values can be I - Initial, F- Offer, O - Open for pickup & C - Cancelled
+- `ELASTIC` (NUMBER) – No of days can be extended from End Date even after expiry.
+- `INV_CUTOFF_DATE` (DATE) – Date on which the available inventory for the block will be cut-off by the system.
+- `TENTATIVE_LEVEL` (NUMBER) – Not used
+- `INFO` (VARCHAR2) – Not Used
+- `MARKET_CODE` (VARCHAR2) – Market code attached to this business block.
+- `SOURCE` (VARCHAR2) – Origib of booking that is attached to this business block.,
+- `CHANNEL` (VARCHAR2) – Channel code attached to this business block
+- `AVG_PEOPLE_PER_ROOM` (NUMBER) – Not used
+- `ORIGINAL_RATE_CODE` (VARCHAR2) – Not used
+- `BOOKING_ID` (VARCHAR2) – External S&C vendor booking ID and used in HYATT-mode.
+- `CANCELLATION_NO` (NUMBER) – Used to store the cancellation number.
+- `CANCELLATION_CODE` (VARCHAR2) – User defined code that idenfies the reason for cancellation. ( Applicable only for cancelled business blocks ).
+- `CANCELLATION_DATE` (DATE) – Cancellation Date. ( Applicable only for cancelled business blocks ).
+- `CANCELLATION_DESC` (VARCHAR2) – User defined description that explains the reason for cancellation. ( Applicable only for cancelled business blocks ).
+- `GUARANTEE_CODE` (VARCHAR2) – Guarantee Code attached to this Business Block.
+- `ROOMS_PER_DAY` (NUMBER) – Approximate number of rooms per day to be booked.
+- `AVERAGE_RATE` (NUMBER) – Approximate / average rate.
+- `RESERVE_INVENTORY_YN` (VARCHAR2) – Rooms Inventory is deducted from Property Inventory
+- `ALLOTMENT_ORIGION` (VARCHAR2) – PMS or SC, determines which application create the Business block
+- `SUPER_BLOCK_ID` (NUMBER) – Parent Block ID
+- `SUPER_BLOCK_RESORT` (VARCHAR2) – Parent Resort
+- `ACTION_ID` (NUMBER) – System generated number that identifies that last transaction that affected this record.
+- `SERVICE_CHARGE` (NUMBER) – Service Charge
+- `SALES_ID` (VARCHAR2) – Not used
+- `PAYMENT_METHOD` (VARCHAR2) – Mode of payment
+- `RIV_MARKET_SEGMENT` (VARCHAR2) – Not used
+- `CURRENCY_CODE` (VARCHAR2) – Currency Code attached to this business block.
+- `EXCHANGE_RATE` (NUMBER) – Exchange Rate of the block's currency with respect to the hotel's base currency.
+- `DATE_OPENED_FOR_PICKUP` (DATE) – Business Date when the business block was opened for pickup.
+- `MAINMARKET` (VARCHAR2) – Main Market Code
+- `TRACECODE` (VARCHAR2) – Trace Code
+- `OWNER_RESORT` (VARCHAR2) – Property of Business Block Owner
+- `OWNER` (NUMBER) – Business Block Owner ID
+- `OWNER_CODE` (VARCHAR2) **NOT NULL** – Business Block Owner SREPCODE
+- `RMS_OWNER_RESORT` (VARCHAR2) – Property of Rooms Salesmanager
+- `RMS_OWNER` (NUMBER) – Rooms Salesmanager ID
+- `RMS_OWNER_CODE` (VARCHAR2) – Primary Rooms Owner SalesRep Code
+- `CAT_OWNER_RESORT` (VARCHAR2) – Property of Catering Owner
+- `CAT_OWNER` (NUMBER) – Catering SalesManager ID
+- `CAT_OWNER_CODE` (VARCHAR2) – Primary Catering Owner SalesRep Code
+- `BOOKINGTYPE` (VARCHAR2) – Booking Type
+- `BOOKINGMETHOD` (VARCHAR2) – Booking Method
+- `METHOD_DUE` (DATE) – Due Date
+- `RMS_DECISION` (DATE) – Decision Date for Rooms
+- `RMS_FOLLOWUP` (DATE) – Rooms Followup Date
+- `RMS_CURRENCY` (VARCHAR2) – Rooms Currency Code
+- `RMS_QUOTE_CURR` (VARCHAR2) – Rooms quotes currency code
+- `RMS_EXCHANGE` (NUMBER) – Rooms Exchange Rate
+- `CAT_STATUS` (VARCHAR2) – Catering Status
+- `CAT_DECISION` (DATE) – Catering Decision Date
+- `CAT_FOLLOWUP` (DATE) – Catering Followup Date
+- `CAT_CUTOFF` (DATE) – Catering Cutoff Date
+- `CAT_CURRENCY` (VARCHAR2) – Catering Currency
+- `CAT_QUOTE_CURR` (VARCHAR2) – Quoted Catering Currency
+- `CAT_EXCHANGE` (NUMBER) – Catering Currency Exchange rate
+- `CAT_CANX_NO` (NUMBER) – Catering Cancellation ID
+- `CAT_CANX_CODE` (VARCHAR2) – Catering Cancellation code
+- `CAT_CANX_DATE` (DATE) – Catering Cancellation Date
+- `CAT_CANX_DESC` (VARCHAR2) – Cancellation Description
+- `INFOBOARD` (VARCHAR2) – Catering Infoboard Name
+- `BFST_YN` (VARCHAR2) – Breakfast Included ?
+- `BFST_PRICE` (NUMBER) – Breakfast Price
+- `BFST_DESC` (VARCHAR2) – Breakfast Description
+- `PORTERAGE_YN` (VARCHAR2) – Portage Included
+- `PORTERAGE_PRICE` (NUMBER) – Porterage Price
+- `COMMISSION` (VARCHAR2) – Commission
+- `DETAILS_OK_YN` (VARCHAR2) – Contractual Details finalized
+- `DISTRIBUTED_YN` (VARCHAR2) – BEO is distrubuted
+- `CONTRACT_NR` (VARCHAR2) – Contract Number
+- `FUNCTIONTYPE` (VARCHAR2) – Type of Catering Function
+- `REPRESENTATIVE` (VARCHAR2) – Group Representative
+- `DEFAULT_PM_RESV_NAME_ID` (NUMBER) – Defualt Posting Master ID
+- `CATERINGONLY_YN` (VARCHAR2) – This is a Catering Only Booking ?
+- `EVENTS_GUARANTEED_YN` (VARCHAR2) – Customer guaranteed the Events
+- `TAX_AMOUNT` (NUMBER) – Tax Amount
+- `UDFC23` (VARCHAR2)
+- `CONTACT_NAME_ID` (NUMBER) – Contact Person Name
+- `ALIAS` (VARCHAR2) – Alternate block name for webProposal.
+- `UDFC04` (VARCHAR2) – User-defined character field
+- `UDFC05` (VARCHAR2) – User-defined character field
+- `UDFC06` (VARCHAR2) – User-defined character field
+- `UDFC07` (VARCHAR2) – User-defined character field
+- `UDFC08` (VARCHAR2) – User-defined character field
+- `UDFC09` (VARCHAR2) – User-defined character field
+- `UDFC10` (VARCHAR2) – User-defined character field
+- `UDFD01` (DATE) – User-defined date field
+- `UDFD02` (DATE) – User-defined date field
+- `UDFD03` (DATE) – User-defined date field
+- `UDFD04` (DATE) – User-defined date field
+- `UDFD05` (DATE) – User-defined date field
+- `UDFD06` (DATE) – User-defined date field
+- `UDFD07` (DATE) – User-defined date field
+- `UDFD08` (DATE) – User-defined date field
+- `UDFD09` (DATE) – User-defined date field
+- `UDFD10` (DATE) – User-defined date field
+- `UDFN01` (NUMBER) – User-defined number field
+- `UDFN02` (NUMBER) – User-defined number field
+- `UDFN03` (NUMBER) – User-defined number field
+- `UDFN04` (NUMBER) – User-defined number field
+- `UDFN05` (NUMBER) – User-defined number field
+- `UDFN06` (NUMBER) – User-defined number field
+- `UDFN07` (NUMBER) – User-defined number field
+- `UDFN09` (NUMBER) – User-defined number field
+- `UDFN10` (NUMBER) – User-defined number field
+- `DOWNLOAD_RESORT` (VARCHAR2) – Laptop: Property of Salesrep
+- `DOWNLOAD_SREP` (NUMBER) – Download SalesRep ID
+- `DOWNLOAD_DATE` (DATE) – Download Date
+- `UPLOAD_DATE` (DATE) – Expected checkin date
+- `LAPTOP_CHANGE` (NUMBER) – Laptop Change Indicator
+- `EXTERNAL_REFERENCE` (VARCHAR2) – External Reference
+- `EXTERNAL_LOCKED` (VARCHAR2) – Specifies if the block is under OPERA's control or under an external system's control.
+- `PROFILE_ID` (NUMBER) – Business Profile ID
+- `RESORT_BOOKED` (VARCHAR2) – Final resort where Booking is confirmed -via Lead process.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `MANUAL_CUTOFF` (VARCHAR2) – Block was cutoff manullay
+- `SNAPSHOT_SETUP` (VARCHAR2) – Snapshot has been created
+- `TBD_RATES` (VARCHAR2) – To be Determined Rates
+- `DESTINATION` (VARCHAR2) – Destination Code for Cancellation
+- `LEAD_SOURCE` (VARCHAR2) – Lead Source
+- `PROGRAM` (VARCHAR2) – Program
+- `COMPETITION` (VARCHAR2) – Competition
+- `CONTROL_BLOCK_YN` (VARCHAR2) – Control Block Y/N
+- `CRS_GTD_YN` (VARCHAR2) – CRS Guaranteed Y/N
+- `UDFC11` (VARCHAR2)
+- `UDFC12` (VARCHAR2)
+- `UDFC13` (VARCHAR2)
+- `UDFC14` (VARCHAR2)
+- `UDFC15` (VARCHAR2)
+- `UDFC16` (VARCHAR2)
+- `UDFC17` (VARCHAR2)
+- `UDFC18` (VARCHAR2)
+- `UDFC19` (VARCHAR2)
+- `UDFC20` (VARCHAR2)
+- `UDFC21` (VARCHAR2)
+- `UDFC22` (VARCHAR2)
+- `UDFC03` (VARCHAR2) – User-defined character field
+- `UDFC28` (VARCHAR2)
+- `UDFC29` (VARCHAR2)
+- `UDFC30` (VARCHAR2)
+- `UDFC31` (VARCHAR2)
+- `UDFC32` (VARCHAR2)
+- `UDFC33` (VARCHAR2)
+- `UDFC34` (VARCHAR2)
+- `UDFC35` (VARCHAR2)
+- `UDFC36` (VARCHAR2)
+- `UDFC38` (VARCHAR2)
+- `UDFC39` (VARCHAR2)
+- `UDFC40` (VARCHAR2)
+- `UDFD11` (DATE)
+- `UDFD12` (DATE)
+- `UDFD13` (DATE)
+- `UDFD14` (DATE)
+- `UDFD15` (DATE)
+- `UDFD16` (DATE)
+- `UDFD17` (DATE)
+- `UDFD18` (DATE)
+- `UDFD19` (DATE)
+- `UDFD20` (DATE)
+- `UDFN11` (NUMBER)
+- `UDFN12` (NUMBER)
+- `UDFN13` (NUMBER)
+- `UDFN14` (NUMBER)
+- `UDFN15` (NUMBER)
+- `UDFN16` (NUMBER)
+- `UDFN17` (NUMBER)
+- `UDFN18` (NUMBER)
+- `UDFN19` (NUMBER)
+- `UDFN20` (NUMBER)
+- `UDFN21` (NUMBER)
+- `UDFN23` (NUMBER)
+- `UDFN24` (NUMBER)
+- `UDFN25` (NUMBER)
+- `UDFN26` (NUMBER)
+- `UDFN27` (NUMBER)
+- `UDFN28` (NUMBER)
+- `UDFN29` (NUMBER)
+- `UDFN30` (NUMBER)
+- `UDFN31` (NUMBER)
+- `UDFN32` (NUMBER)
+- `UDFN33` (NUMBER)
+- `UDFN34` (NUMBER)
+- `UDFN35` (NUMBER)
+- `UDFN36` (NUMBER)
+- `UDFN37` (NUMBER)
+- `UDFN38` (NUMBER)
+- `UDFN39` (NUMBER)
+- `UDFN40` (NUMBER)
+- `ORIGINAL_BEGIN_DATE` (DATE)
+- `ORIGINAL_END_DATE` (DATE)
+- `MTG_REVENUE` (NUMBER) – Meeting Revenue for SFA
+- `MTG_BUDGET` (NUMBER) – Meeting Budget
+- `ARRIVAL_TIME` (DATE) – Group Arrival Time
+- `DEPARTURE_TIME` (DATE) – Group Departure Time
+- `COMP_ROOMS_FIXED_YN` (VARCHAR2) – Complimentary Rooms: Fixed amount (Y) or calculated (N)
+- `COMP_ROOMS` (NUMBER) – Number of complimentary Rooms
+- `COMP_PER_STAY_YN` (VARCHAR2) – Complimentary Rooms based per Stay (Y) or per Night (N)
+- `COMP_ROOM_VALUE` (NUMBER) – Complimentary Rooms: Value given to Customer
+- `UDESCRIPTION` (VARCHAR2) – This is upper-case description of regular description column for fast search
+- `XDESCRIPTION` (VARCHAR2) – Multi Byte Description Field
+- `XUDESCRIPTION` (VARCHAR2) – Multi Byte Description in uppercase
+- `RM_COMMISSION_1` (NUMBER) – stores Rooms commission for Agent 1
+- `RM_COMMISSION_2` (NUMBER) – stores Rooms commission for Agent 2
+- `FB_COMMISSION_1` (NUMBER) – stores FB commission for Agent 1
+- `UDFC26` (VARCHAR2)
+- `UDFC27` (VARCHAR2)
+- `PRINT_RATE_YN` (VARCHAR2) – Default value used for block reservations.
+- `LEAD_TYPE` (VARCHAR2) – Currently: BOOKING
+- `LEAD_ORIGIN` (VARCHAR2) – Property Code of Lead Origin.
+- `DUE_DATE` (DATE) – Not in use.
+- `LEADSTATUS` (VARCHAR2) – Lead Status [PEL|LSL|CFL]
+- `SENT_YN` (VARCHAR2) – Lead has been send.
+- `SENT_DATE` (DATE) – Lead Sent Date.
+- `SENT_VIA` (VARCHAR2) – Lead Sent Communication Method.
+- `SENT_BY` (NUMBER) – Lead Sent by User ID.
+- `REPLY_STATUS` (VARCHAR2) – Lead Replystatus [ACL|TDL]
+- `REPLY_DATE` (DATE) – Reply Date.
+- `REPLY_VIA` (VARCHAR2) – Reply Communication Method.
+- `REPLY_BY` (NUMBER) – Replied by User ID.
+- `DATE_PEL` (DATE) – Date Lead turned Pending.
+- `DATE_ACL` (DATE) – Date Lead was accepted.
+- `DATE_TDL` (DATE) – Date Lead was turned down.
+- `DATE_CFL` (DATE) – Date Lead was confirmed.
+- `DATE_LSL` (DATE) – Date Lead was lost.
+- `TDL_REASON` (VARCHAR2) – Turn Down Reason from entity_detail (TURNDOWNCODES).
+- `LEAD_NEW_YN` (VARCHAR2) – New Lead (Y/N) ?
+- `LEAD_RECEIVED_YN` (VARCHAR2) – Lead has been received, not used.
+- `LEADSEND1` (VARCHAR2) – Name of Contact 1 (Free text or from RESORT_CONTACTS)
+- `LEADSEND2` (VARCHAR2) – Name of Contact 2 (Free text or from RESORT_CONTACTS)
+- `LEADSEND3` (VARCHAR2) – Name of Contact 3 (Free text or from RESORT_CONTACTS)
+- `COM_METHOD1` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT|DATA]
+- `COM_METHOD2` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT|DATA]
+- `COM_METHOD3` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT|DATA]
+- `COM_ADDRESS1` (VARCHAR2) – Communication Address for Contact 1 (E-mail / Fax #)
+- `COM_ADDRESS2` (VARCHAR2) – Communication Address for Contact 2 (E-mail / Fax #)
+- `COM_ADDRESS3` (VARCHAR2) – Communication Address for Contact 3 (E-mail / Fax #)
+- `LEAD_ERROR` (VARCHAR2) – Error Code during Lead Transmission, not in use.
+- `RESP_TIME` (NUMBER) – Response Time.
+- `RESP_TIME_CODE` (VARCHAR2) – The unit of time (from UNIT_OF_TIME table).
+- `UPDATE_DATE_EXTERNAL` (DATE) – Update Date by LEAD REPLY.
+- `HIDE_ACC_INFO_YN` (VARCHAR2) – Hides Account/Contact Info if Y.
+- `PENDING_SEND_YN` (VARCHAR2) – Indicates if Lead gets send via Lead Server.
+- `CREDIT_CARD_ID` (NUMBER) – Numeric ID of the credit card attached to business block. Links to NAME_CREDIT_CARD.
+- `SYNC_CONTRACT_YN` (VARCHAR2) – Indicates if original grid will be copied to contract grid. Performed in the allotment_detail trigger.
+- `EXCLUSION_MESSAGE` (VARCHAR2) – The message that will pop up if the block is excluded (not allowed) to modify/create reservation/cancel reservation.
+- `POT_ROOM_NIGHTS` (NUMBER) – Projected Room Nights.
+- `POT_ROOM_REVENUE` (NUMBER) – Projected Room Revenue.
+- `POT_FB_REVENUE` (NUMBER) – Projected F&B Revenue.
+- `POT_OTHER_REVENUE` (NUMBER) – Projected Other Revenue.
+- `COMMISSIONABLE_YN` (VARCHAR2) – PCR: is this rate code commissionable ?
+- `COMMISSIONABLE_PERC` (NUMBER) – PCR: Commissionable Percentage.
+- `FIT_DISCOUNT_PERC` (NUMBER) – Published Corporate Rate: Discount Percentage.
+- `FIT_DISCOUNT_LEVEL` (NUMBER) – Fit Discount Level.
+- `BFST_INCL_YN` (VARCHAR2) – PCR: Is breakfast is included in this rate code?
+- `AGENT_CONTACT_NAME_ID` (NUMBER) – Profile ID (Name_ID) of the Agent Contact attached to this business block.
+- `SHOW_RATE_AMOUNT_YN` (VARCHAR2) – Flag used to show or hide rate column in Block Grid and used as default by block reservations.
+- `DBL_RM_SUPPLEMENT_YN` (VARCHAR2) – Stores the double room supplement.
+- `TAX_INCLUDED_YN` (VARCHAR2) – Tax is included in this rate.
+- `TAX_INCLUDED_PERC` (NUMBER) – Percentage of included Tax.
+- `CENTRAL_OWNER` (VARCHAR2) – Stores the name and phone number of the primary central owner.
+- `RATE_OVERRIDE` (VARCHAR2) – Indicates if the rate code can be overridden.
+- `SELL_THRU_YN` (VARCHAR2) – Sell Thru Indicator.
+- `SERVICE_FEE_YN` (VARCHAR2) – Service Fee applies?
+- `SERVICE_FEE` (NUMBER) – Service Fee Amount per room/night
+- `CAT_ITEM_DISCOUNT` (NUMBER) – Default discount percentage applied to catering items.
+- `BEGIN_DATE_ORIGINAL` (DATE) – Stores the original block begin date. Any date ealier will be treated as a Shoulder date.
+- `END_DATE_ORIGINAL` (DATE) – Stores the original block End date.  Any date later will be treated as a Shoulder date.
+- `ROOMING_LIST_RULES` (VARCHAR2) – Stores Rooming List Rules.
+- `FLAT_RATE_YN` (VARCHAR2) – Determines if rate check is done for Occ1 or Occ1 and Additional Rate.
+- `TOURCODE` (VARCHAR2) – Tour Code.
+- `BLOCK_TYPE` (VARCHAR2) – Determines block being [G] - Group or [W] - Wholesale.
+- `GREEK_CONTRACT_NR` (VARCHAR2) – Greek Contract Number.
+- `TA_RECORD_LOCATOR` (VARCHAR2) – Free format field to store information from Wholesaler.
+- `UALIAS` (VARCHAR2) – Not in use.
+- `RATE_OVERRIDE_REASON` (VARCHAR2) – Reason why the rate code was overridden, used for FIT Contracts.
+- `ORIGINAL_BEGIN_DATE_HOLIDEX` (DATE) – Original Block Start Date, used as identifier in the HOLIDEX interface.
+- `PUBLISH_RATES_YN` (VARCHAR2) – Indicates that negotiated rates need to be published.
+- `TAX_TYPE` (VARCHAR2) – NAME_TAX_TYPE to default on the Posting Master.
+- `SUB_ALLOTMENT_YN` (VARCHAR2) – Indicates if Business Block is a Sub-Allocation.
+- `BEO_LAST_PRINT` (DATE) – Date when the BEO report was last printed for this business block.
+- `ATTACHMENT_URL` (VARCHAR2) – URL pointing to Lead Attachments.
+- `KEEP_LEAD_CONTROL_YN` (VARCHAR2) – If set to �Y�, lead will not be converted to booking upon lead sending.
+- `DUE_DATE_ORD` (DATE) – Due Date Sorting Column.
+- `ALLOW_ALTERNATE_DATES_YN` (VARCHAR2) – Indicates if Alternate Dates can be specified by the property.
+- `REGENERATED_LEAD_YN` (VARCHAR2) – Indicates if a lead has been regenerated (copied and lost) by the system and differentiates between leads that have been lost by the user or due to changes to the lead master.
+- `ORMS_BLOCK_CLASS` (VARCHAR2)
+- `LOST_TO_PROPERTY` (VARCHAR2) – Competitor to whom the booking was lost.
+- `CXL_PENALTY` (NUMBER) – Charges received as result of  booking cancellation by the customer - Cancellation Penalty.
+- `ORMS_FINAL_BLOCK` (VARCHAR2)
+- `FIT_DISCOUNT_TYPE` (VARCHAR2) – Identifies whether FIT discount level is based on Room Nights or Total Revenue [ROOM, REVENUE].
+- `ORMS_TRANSIENT_BLOCK` (VARCHAR2)
+- `HLX_DEPOSIT_DAYS` (NUMBER) – SCH Mode: Number of Days Deposit due to guarantee the guest booking.
+- `HLX_CANX_NOTICE_DAYS` (NUMBER) – SCH Mode: Number of days before the arrival date a reservation can be canceled without losing the deposit.
+- `HLX_RETURN_EACH_DAY_YN` (VARCHAR2) – SCH Mode: Return One Day at a time.
+- `HLX_COMMISSIONABLE_YN` (VARCHAR2) – SCH Mode: Determines if Travel Agent commission will be paid on reservations booked through the HOLIDEX Plus TACP program.
+- `HLX_DI_SECURED_YN` (VARCHAR2) – SCH Mode: Secured from DI Display.
+- `HLX_DD_SECURED_YN` (VARCHAR2) – SCH Mode: All Description DD Secured.
+- `HLX_RATES_GNR_SECURED_YN` (VARCHAR2) – SCH Mode: Rates Secured from GNR.
+- `SERVICE_INCL_YN` (VARCHAR2) – PCR: Are Service Charges included in this rate code?
+- `SERVICE_PERC` (NUMBER) – Service Percentage included.
+- `TLP_RESPONSEID` (VARCHAR2) – Stores the TLPe - Response ID
+- `TLP_URL` (VARCHAR2) – Stores the TLPe - Result URL.
+- `DISTRIBUTED_DATE` (DATE) – Timestamp of the last date/time the distributed_yn flag was set to Y.
+- `FB_AGENDA_CURR` (VARCHAR2) – Currency code for the F&B Agendas attached to the business block.
+- `FIT_CONTRACT_MODE` (VARCHAR2) – Operation Mode for FIT Contracts [ SFA=SFA control, RC=Ratecode, RA=RateAmounts ]
+- `PROPOSAL_SHOW_SPACENAME_YN` (VARCHAR2) – Show function space names on webProposal.
+- `PROPOSAL_SHOW_EVENTPRICE_YN` (VARCHAR2) – Show price per event on webProposal.
+- `PROPOSAL_OWNER_SELECTION` (VARCHAR2) – Owner Selection: [O]verall Owner /  [R]ooms Owner /  [C]atering Owner.
+- `PROPOSAL_DECISION_SELECTION` (VARCHAR2) – Decision Date Selection: [R]ooms Decision Date /  [C]atering Decision Date.
+- `PROPOSAL_SENT_DATE` (DATE) – The date/time when the proposal was last send out in webProposal for this booking.
+- `PROPOSAL_VIEW_TOKEN` (VARCHAR2) – The webProposal token to view the proposal.
+- `ALLOTMENT_CLASSIFICATION` (VARCHAR2) – Classifies this allotment record: MASTER_ALLOCATION, SUB_ALLOCATION, SUB_BOOKING, SUB_TOUR, SUB_ITINERARY
+- `SUPER_SEARCH_INDEX_TEXT` (VARCHAR2) – Used in Oracle Text Index.
+- `NON_COMPETE` (VARCHAR2) – Indicate that no other block of the same industry can be booked for the selected dates.Non-Compete indicator : [A]ll, [S]ome, [N]one.
+- `CONVERSION_CODE` (VARCHAR2) – Conversion Code identifies the likelyhood of the booking moving to the next active status.
+- `RANKING_CODE` (VARCHAR2) – Indicates the ranking of a block.
+- `NON_COMPETE_CODE` (VARCHAR2) – Indicates the Non-Compete code of a block.
+- `RATE_GUARANTEED_YN` (VARCHAR2) – Rate Guaranteed Y/N.
+- `PROPOSAL_SHOW_PMS_ROOM_TYPE_YN` (VARCHAR2) – Show PMS roomtypes on webProposal otherwise S&C roomtypes are shown.
+- `OFFSET_TYPE` (VARCHAR2) – Stores a comma delimited string of offset type codes for the purpose of calculating COMP ROOMS.
+- `SC_QUOTE_ID` (VARCHAR2) – Quote ID reference for the last printed catering quote report (S&C Quotation Report).
+- `PROPOSAL_FOLLOWUP_SELECTION` (VARCHAR2) – Stores the user choice for either [R]ooms or [C]atering follow-up date to be passed to webProposal. NULL is treated as Rooms follow-up date.
+- `PROPOSAL_INCL_ALT_NAMES_YN` (VARCHAR2) – If Y then Alternate Names will be used in the webProposal XML tags for <BOOKING_NAME>, <ACC_NAME>, <CON_FIRST_NAME> and <CON_LAST_NAME>.
+- `ORIG_ALLOTMENT_HEADER_ID` (NUMBER) – Stores the original ALLOTMENT_HEADER_ID prior to a migration.
+- `WEB_BOOKABLE_YN` (VARCHAR2) – Indicates if this business block can be booked via the web (OWS).
+- `PROPOSAL_COMBINE_EVENTS_YN` (VARCHAR2) – Indicates if events in webProposal should be combined in the generated XML.
+- `PROPOSAL_SPACE_MEASUREMENT` (VARCHAR2) – Unit of measurement used for function spaces in webProposal XML. Possible values: METRIC, IMPERIAL or NONE.
+- `AUTO_LOAD_FORECAST_YN` (VARCHAR2) – Indicates if forecast figures should be automatically loaded for this business block.
+- `ORMS_FORECAST_REVIEW_REASON` (VARCHAR2) – Reason for which a review of the ORMS forecast is required. If the value is null it means forecast has been reviewed. If the value is Forecast increased (FI), Forecast decreased (FD), Blocked Rooms increased (BRI),  Blocked Rooms decreased (BRD),   New block (NB), User required review (URR) then it means forecast has not been reviewed.
+- `MAR_HOUSE_PROTECT_YN` (VARCHAR2) – MARRIOTT mode: Marsha column for Housing Protected.
+- `MAR_ROLL_END_DATE_YN` (VARCHAR2) – MARRIOTT mode: Specifies if the Marsha block has a rolling end date.
+- `MAR_EVENT_TYPE` (VARCHAR2) – MARRIOTT mode: Marsha Event Type.
+- `FS_OVERBOOKING_YN` (VARCHAR2) – Can the Function space booked under master allocation or master block be overbooked by sub-allocations or sub-blocks ?
+- `BLOCK_TRX_CODE` (VARCHAR2) – Transaction Code for posting room revenue from blocked reservations.
+- `ISAC_OPPTY_ID` (VARCHAR2) – STAR MODE: ISAC opportunity ID.
+- `LINK_DATE` (DATE) – STAR MODE: Date when the OPERA block was linked to an ISAC opportunity.
+- `EXTERNAL_RFP_ID` (VARCHAR2) – External RFP ID.
+- `GIID` (VARCHAR2) – Group IATA Number.
+- `CREATED_AS_OPPORTUNITY_YN` (VARCHAR2) – Indicates if the block was created as an Opportunity
+- `BWI_URL` (VARCHAR2) – URL populated bu CRS.
+- `EXTERNAL_RFP_SYSTEM` (VARCHAR2) – External RFP System Identification Code.
+- `DML_SEQ_NO` (NUMBER) – Unique Identifier used internally by the system to identify the order in which records are affected in different tables within a single transaction.
+- `ATTENDEES` (NUMBER) – Number of Attendees for Catering Events
+- `UDFC01` (VARCHAR2) – User-defined character field
+- `UDFN08` (NUMBER) – User-defined number field
+- `UDFC25` (VARCHAR2)
+- `UDFC37` (VARCHAR2)
+- `UDFN22` (NUMBER)
+- `SYNCHRONIZE_YN` (VARCHAR2) – Synchronize Sub-Blocks with Master Block if  Y
+- `FB_COMMISSION_2` (NUMBER) – stores FB commission for Agent 2
+- `CATERING_PKGS_YN` (VARCHAR2) – Catering packages can be added to the Business Block
+- `SEND_TO_CENTRAL_YN` (VARCHAR2) – Identifies if a business block needs to be send to Central based on KEY_PROFILE_YN in NAME.
+- `BFST_INCL_PRICE` (NUMBER) – PCR: The estimated breakfast price for this ratecode.
+- `DBL_RM_SUPPLEMENT_PRICE` (NUMBER) – Stores the double room supplement price.
+- `LEADCHANGE_BYPROPERTY_YN` (VARCHAR2) – Indication that the Property has updated the Lead Information, will prevent further SFA updates.
+- `HLX_RATE_ALL_SECURED_YN` (VARCHAR2) – SCH Mode: Rates Secured from All Displays
+- `HLX_HOUSINGINFO_SECURED_YN` (VARCHAR2) – SCH Mode: Housing Information Secured.
+- `RATE_PROTECTION` (VARCHAR2) – Indicates that a Rate Protection exists for this booking: [A]ll, [S]ome, [N]one. No other group can be booked using rates lower than the one that is flagged as rate protect.
+- `BWI_LEAD_ID` (VARCHAR2) – BWI eLeadID for tracking purposes.
+- `WEB_OVERBOOK_YN` (VARCHAR2) – Indicates if this business block allows overbooking when rooms are available on the non-deduct block grid even if there are no rooms available on the house level.
+- `EXCHANGE_POSTING_TYPE` (VARCHAR2) – Posting type to be used while converting the rates from the block's currency to the base currency.
+- `UDFC02` (VARCHAR2) – User-defined character field
+- `INV_CUTOFF_DAYS` (NUMBER) – Number of days before when the available rooms for a particular room type and date should be picked-up, failing which the block inventory will be cut-off by the system.  This number is applicable to all room-types and dates that are attached to this busin
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.EVENT$STATUS_CHANGES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.EVENT$STATUS_CHANGES.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BOOKING$ATTENDEES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOKING$ATTENDEES.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BOOK$OWNER.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOK$OWNER.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BOOKING$LINK.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOKING$LINK.BOOKING_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_RESTRICTIONS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_RESTRICTIONS.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_ROOMTYPE_PRIORITIES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$PRODUCTS.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$PRODUCTS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.LEAD_DESTINATION.LEAD_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.LEAD_DESTINATION.LEAD_RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER_NEGOTIATED.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.RATE_HEADER_NEGOTIATED.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.GEM$EVENTGROUP.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.GEM$EVENTGROUP.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.FIT_CONTRACT_RATE_DETAILS.CONTRACT_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.FIT_CONTRACT_RATE_DETAILS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOK$PROFILE_LINK.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOK$PROFILE_LINK.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$OFFSET_TYPE.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$OFFSET_TYPE.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_CHANGES_NET.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_CHANGES_NET.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_TRACES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_TRACES.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_OFFSET_REVENUE_DTL.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_OFFSET_REVENUE_DTL.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$RATES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$RATES.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_CUTOFF_SCHEDULE.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_CUTOFF_SCHEDULE.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.LEAD_CONTACTS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.LEAD_CONTACTS.LEAD_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BLOCK_ACCESS_EXCLUSIONS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BLOCK_ACCESS_EXCLUSIONS.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.EVENT$CHANGES.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.EVENT$CHANGES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.CONTRACT_SEND.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.CONTRACT_SEND.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.FB$AGENDA.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.FB$AGENDA.BOOKID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_TLGO.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_TLGO.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_CHANGES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT_CHANGES.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_DATE_PROTECTION.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.LEAD$.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.LEAD$.BOOKLINK **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.GEM$EVENT.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.GEM$EVENT.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.MEETING_ROOM$INVENTORY.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.MEETING_ROOM$INVENTORY.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.LEAD_HISTORY.LEAD_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.LEAD_HISTORY.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$DETAIL.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.EVENT$RESERVATION.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.EVENT$RESERVATION.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.BOOK$NOTES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.BOOK$NOTES.BOOK_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$ALTERNATE_DATES.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$ALTERNATE_DATES.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$REMOTE_OWNERS.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.ALLOTMENT$REMOTE_OWNERS.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.SOURCE_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.MASTER_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.COMPANY_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT$HEADER.AGENT_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)
+- OPERA.ALLOTMENT_ROOMTYPE_PRIORITIES.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT_DATE_PROTECTION.ALLOTMENT_HEADER_ID **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)
+- OPERA.ALLOTMENT$DETAIL.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)

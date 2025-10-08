@@ -1,0 +1,9 @@
+# OPERA.INTERNAL_SYSTEMS
+
+## Columns
+- `LIC1` (VARCHAR2)
+- `LIC2` (VARCHAR2)
+- `CODE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

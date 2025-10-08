@@ -1,0 +1,73 @@
+# OPERA.PAYMENT_TAX_JRNL
+
+## Columns
+- `TAX17` (NUMBER) – Local Tax Amount 17.
+- `TAX18` (NUMBER) – Local Tax Amount 18.
+- `TAX_INV_NO` (VARCHAR2) **NOT NULL**
+- `TAX_INV_NO_LINK` (VARCHAR2)
+- `TRX_DATE` (DATE)
+- `RESV_NAME_ID` (NUMBER)
+- `NAME_ID` (NUMBER)
+- `TRX_NO` (NUMBER)
+- `TRX_CODE` (VARCHAR2)
+- `PAYMENT_TYPE` (VARCHAR2)
+- `PAYMENT_AMOUNT` (NUMBER)
+- `VATABLE_AMOUNT` (NUMBER)
+- `NON_VATABLE_AMOUNT` (NUMBER)
+- `VAT_PAID` (NUMBER)
+- `CREDIT_APPLIED` (NUMBER)
+- `FOLIO_VIEW` (NUMBER)
+- `CASHIER_ID` (NUMBER)
+- `INVOICE_NO` (NUMBER)
+- `ACCOUNT_CODE` (NUMBER)
+- `JRNL_OPERATION` (VARCHAR2) – Journal Flag: UPDATE,DELETE,INSERT
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record.
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified.
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record.
+- `PAYEE_NAME_ID` (NUMBER) – Name ID of account payee.
+- `PROCESS_TYPE` (VARCHAR2) – Type of process that generated this payment. IE Payment, Check out, AR or Passerby.
+- `PAYMENT_DATE` (DATE) – Manually entered payment date for this transaction.
+- `TAX2` (NUMBER) – Local Tax Amount 2.
+- `TAX3` (NUMBER) – Local Tax Amount 3.
+- `TAX4` (NUMBER) – Local Tax Amount 4.
+- `TAX5` (NUMBER) – Local Tax Amount 5.
+- `TAX6` (NUMBER) – Local Tax Amount 6.
+- `TAX7` (NUMBER) – Local Tax Amount 7.
+- `TAX8` (NUMBER) – Local Tax Amount 8.
+- `TAX9` (NUMBER) – Local Tax Amount 9.
+- `XTAX2` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 2 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX3` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 3 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX4` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 4 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX5` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 5 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX6` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 6 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX7` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 7 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX8` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 8 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX9` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 9 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX10` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 10 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `SYSTEM_DATE` (DATE) – Stores system date and time of transaction.
+- `JRNL_BUSINESS_DATE` (DATE) – Stores current business date.
+- `TAX11` (NUMBER) – Local Tax Amount 11.
+- `TAX12` (NUMBER) – Local Tax Amount 12.
+- `TAX13` (NUMBER) – Local Tax Amount 13.
+- `TAX14` (NUMBER) – Local Tax Amount 14.
+- `TAX15` (NUMBER) – Local Tax Amount 15.
+- `TAX16` (NUMBER) – Local Tax Amount 16.
+- `RESORT` (VARCHAR2) **NOT NULL**
+- `XTAX14` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 14 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX15` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 15 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX16` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 16 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX17` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 17 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX18` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 18 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX19` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 19 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX20` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 20 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `GUID` (RAW) – Unique Row Identifier.
+- `TAX20` (NUMBER) – Local Tax Amount 20.
+- `XTAX13` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 13 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `TAX19` (NUMBER) – Local Tax Amount 19.
+- `XTAX11` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 11 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX1` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 1 in the attribute TAX_CODE_NO in TRX$_CODES table.
+- `XTAX12` (NUMBER) – Total of Interhotel Taxes for this payment, considering all tax transactions that have the value 12 in the attribute TAX_CODE_NO in TRX$_CODES table.
+
+## Synonyms
+- opera (weight 4.789999999999991)

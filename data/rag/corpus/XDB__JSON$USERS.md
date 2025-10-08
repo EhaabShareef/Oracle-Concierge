@@ -1,0 +1,11 @@
+# XDB.JSON$USERS
+
+## Columns
+- `ID` (RAW) **NOT NULL**
+- `OWNER` (VARCHAR2) **NOT NULL**
+- `USER_NAME` (NVARCHAR2) **NOT NULL**
+- `CREATED_ON` (TIMESTAMP(6)) **NOT NULL**
+- `DESCRIPTION` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

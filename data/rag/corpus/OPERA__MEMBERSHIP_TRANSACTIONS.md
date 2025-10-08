@@ -1,0 +1,90 @@
+# OPERA.MEMBERSHIP_TRANSACTIONS
+
+## Columns
+- `MEMBERSHIP_TRX_ID` (NUMBER) **NOT NULL** – Transaction ID.
+- `MEMBERSHIP_TRX_DATE` (DATE) – Transaction date
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `NAME_ID` (NUMBER) **NOT NULL** – Internal profile ID.
+- `MEMBERSHIP_ID` (NUMBER) **NOT NULL** – Internal membership ID.
+- `MEMBERSHIP_TYPE` (VARCHAR2) **NOT NULL** – Membership type
+- `MEMBERSHIP_CARD_NO` (VARCHAR2) **NOT NULL** – Membership card number
+- `MEMBERSHIP_LEVEL` (VARCHAR2) – Membership level
+- `BEGIN_DATE` (DATE) **NOT NULL** – Begin date of this reservation
+- `END_DATE` (DATE) **NOT NULL** – End date of the reservation
+- `PMS_NAME_ID` (VARCHAR2) – Internal name ID.
+- `PMS_RESV_NO` (VARCHAR2) – Confirmation number
+- `PMS_RESV_NAME_ID` (VARCHAR2) – Internal reservation name ID.
+- `STAY_RECORD_ID` (NUMBER) – Not used
+- `POPULATION_METHOD` (VARCHAR2) – Indicates if the record is [A]uto, [P]rompt or [M]anual.
+- `AWARD_REQUEST_ID` (NUMBER) – Internal ID for the award request.
+- `AWARD_ORDER_NO` (NUMBER) – Award order number
+- `STAY` (NUMBER) – Total stay
+- `NIGHTS` (NUMBER) – Total nights on the reservation
+- `CURRENCY_CODE` (VARCHAR2) – Currency code of the property
+- `PROMOTION_CODE1` (VARCHAR2) – Promotion code assigned on reservation
+- `PROMOTION_CODE2` (VARCHAR2) – Promotion code assigned on reservation
+- `PROMOTION_CODE3` (VARCHAR2) – Promotion code assigned on reservation
+- `TOTAL_REVENUE` (NUMBER) – Total revenue
+- `TOTAL_POINTS` (NUMBER) – Total points
+- `TOTAL_BASE_POINTS` (NUMBER) – Total base points
+- `TOTAL_BONUS_POINTS` (NUMBER) – Total bonus points
+- `TOTAL_MISC_POINTS` (NUMBER) – Total misc points
+- `OLD_BALANCE_POINTS` (NUMBER) – Points prior to this transaction
+- `MEMBERSHIP_BASE_NIGHTS` (NUMBER) – Nights eligible for base points
+- `MEMBERSHIP_BASE_REVENUE` (NUMBER) – Revenue eligible for base points
+- `MEMBERSHIP_BONUS_NIGHTS` (NUMBER) – Nights eligible for bonus points
+- `MEMBERSHIP_BONUS_REVENUE` (NUMBER) – Revenue eligible for bonus points
+- `POINTS_COST` (NUMBER) – Total cost of the points
+- `POINTS_CREDIT_DATE` (DATE) – Date when points were created
+- `POINTS_CALCULATED_YN` (VARCHAR2) **NOT NULL** – Indicates if points are calculated.
+- `PROCESSING_MESSAGES` (VARCHAR2) – Any error messages generated during calculation
+- `DATA_EXPORTED_YN` (VARCHAR2) – Indicates if record was exported.
+- `DATA_EXPORTED_DATE` (DATE) – Date when the record was exported
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `AUTOMATIC_YN` (VARCHAR2) – Points calculated automatically
+- `ADJUSTMENT_YN` (VARCHAR2) **NOT NULL** – Manual adjustment.
+- `CRS_BOOK_NO` (VARCHAR2)
+- `TRANSACTION_TYPE` (VARCHAR2)
+- `MEMBERSHIP_BASE_STAY` (NUMBER) – Stay eligible for base points.
+- `MEMBERSHIP_BONUS_STAY` (NUMBER)
+- `POINTS_REJECTED_REASON` (VARCHAR2)
+- `STATEMENT_ID` (NUMBER) – Statement batch ID.
+- `MULTIPLE_MEMBERSHIP_ID` (NUMBER)
+- `POINTS_EXPIRATION_DATE` (DATE)
+- `MEMBERSHIP_TRX_LINK_ID` (NUMBER) **NOT NULL**
+- `USER_NOTES` (VARCHAR2)
+- `MEMBER_STATEMENT_ID` (NUMBER) – Member statement ID.
+- `EXCEPTION_TYPE` (VARCHAR2) – Indicates if exception was award points or rejected points on exception screen.
+- `ROOM_LABEL` (VARCHAR2) – Room label of the stay record.
+- `POS_CODE` (VARCHAR2) – Point of sales code.
+- `EXCH_RATE_ID` (NUMBER) – Exchange rate ID for 'TRF' transactions.
+- `ADJ_RULE_CODE` (VARCHAR2) – Rule code for adjustment transactions.
+- `ORIG_POINTS_EXPIRATION_DATE` (DATE) – Date when points expired before it was extended.
+- `BILLING_GROUP` (VARCHAR2) – Billing group attached to points accrued by points rule while doing points calculation.
+- `CLAIM_ADJ_LIMIT_CODE` (VARCHAR2) – Claim adjustment limit code.
+- `BASE_BILLING_GROUP` (VARCHAR2) – Billing group for base award points.
+- `BONUS_BILLING_GROUP` (VARCHAR2) – Billing group for bonus award points.
+- `TOTAL_ELIGIBLE_CREDIT_EARN` (NUMBER) – Total monetary value of transactions on the guest account eligible to earn membership credits.
+- `TOTAL_ELIGIBLE_AWARD_REDEEM` (NUMBER) – Total monetary value of transactions on the guest account eligible to redeem Instant Award payments.
+- `QUALIFYING_NIGHTS` (NUMBER) – Number of membership qualifying nights on a reservation.
+- `BOOKED_ROOM_LABEL` (VARCHAR2) – Booked Room label of the stay record.
+- `TIER_ACTION` (VARCHAR2) – Type of action performed.
+- `ORIG_MEMBER_LEVEL` (VARCHAR2) – Used in membership tier upgrade rule to indicate original member level was upgraded to.
+- `NEW_MEMBER_LEVEL` (VARCHAR2) – Used in membership tier upgrade rule to indicate new membership level.
+- `GRACE_RENEWAL_FLG` (VARCHAR2) – This flag indicate if grace renewals was done.
+- `CHAIN_CODE` (VARCHAR2) – The Chain code of the chain for which this record belongs to.
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `RECORD_TYPE` (VARCHAR2) **NOT NULL** – Determines whether this Membership generates points based on guest Revenue, Stays, Nights, Enrollment, Tier Upgrade or Renewal.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `PARENT_MEMBERSHIP_TRX_ID` (NUMBER) – Ref to parent transaction in OCIS for reverting the transaction.
+- `POINTS_AC_YN` (VARCHAR2) **NOT NULL** – Iindicate membership exceptions of back to back stay and multiple rooms. Valid values are Y,N and E.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.MEMBERSHIP_REJECT_COMMENTS.MEMBERSHIP_TRX_ID **constraint** OPERA.MEMBERSHIP_TRANSACTIONS.MEMBERSHIP_TRX_ID (confidence 0.9)
+- OPERA.MEMBERSHIP_MULTIPLE_POINTS.MEMBERSHIP_TRX_ID **constraint** OPERA.MEMBERSHIP_TRANSACTIONS.MEMBERSHIP_TRX_ID (confidence 0.9)
+- OPERA.MEMBERSHIP_POINTS_ACCRUED.MEMBERSHIP_TRX_ID **constraint** OPERA.MEMBERSHIP_TRANSACTIONS.MEMBERSHIP_TRX_ID (confidence 0.9)

@@ -1,0 +1,11 @@
+# OXI.XGP_VALIDATION_ERROR_LIST
+
+> XML Element: [ValidationError].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `VALIDATION_ERROR` (XGP_VALIDATION_ERROR_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

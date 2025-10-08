@@ -1,0 +1,10 @@
+# OPERA.MODULE_DATA_ELEMENTS
+
+## Columns
+- `MODULE` (VARCHAR2) **NOT NULL** – Not used
+- `DATA_ELEMENT` (VARCHAR2) **NOT NULL** – Not used
+- `DATA_ELEMENT_DATATYPE` (VARCHAR2) – Not used
+- `LOV_SEQUENCE` (NUMBER) – Not used
+
+## Synonyms
+- opera (weight 4.789999999999991)

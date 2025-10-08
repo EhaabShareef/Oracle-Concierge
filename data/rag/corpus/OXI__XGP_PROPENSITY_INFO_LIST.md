@@ -1,0 +1,11 @@
+# OXI.XGP_PROPENSITY_INFO_LIST
+
+> XML Element: [PropensityItem].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `PARENT` (NUMBER) **NOT NULL**
+- `PROPENSITY_ITEM` (XGP_PROPENSITY_ITEM_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

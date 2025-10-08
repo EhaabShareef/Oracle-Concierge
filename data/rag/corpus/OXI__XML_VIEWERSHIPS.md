@@ -1,0 +1,9 @@
+# OXI.XML_VIEWERSHIPS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `VIEWERSHIP` (XML_VIEWERSHIP)
+
+## Synonyms
+- opera (weight 4.789999999999991)

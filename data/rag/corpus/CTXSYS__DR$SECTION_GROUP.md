@@ -1,0 +1,10 @@
+# CTXSYS.DR$SECTION_GROUP
+
+## Columns
+- `SGP_ID` (NUMBER) **NOT NULL**
+- `SGP_OWNER#` (NUMBER) **NOT NULL**
+- `SGP_NAME` (VARCHAR2) **NOT NULL**
+- `SGP_OBJ_ID` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

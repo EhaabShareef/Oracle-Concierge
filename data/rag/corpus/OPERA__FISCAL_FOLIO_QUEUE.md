@@ -1,0 +1,63 @@
+# OPERA.FISCAL_FOLIO_QUEUE
+
+## Columns
+- `TERMINAL_ID` (VARCHAR2) – Machine terminal id.
+- `FOLIO_SEQ_ID` (NUMBER) **NOT NULL** – Sequence generated no. & part of concatenated primary key
+- `RESORT` (VARCHAR2) **NOT NULL** – Property this record belongs to.
+- `PRINTER_DEVICE` (VARCHAR2) – The output device.
+- `QUEUE_NAME` (VARCHAR2) – Name of the printer queue.
+- `PAYLOAD` (CLOB)
+- `RESV_NAME_ID` (NUMBER) – Reservation id mapping with folio
+- `NAME_ID` (NUMBER) – Payee Id. Gets its value from name.name_id
+- `BILL_NO` (NUMBER) – Stores original bill number.
+- `BUSINESS_DATE` (DATE) – Business date of respective property
+- `BILL_GENERATION_DATE` (DATE) – Date on which the bill number is generated.
+- `STATUS` (VARCHAR2) – Status shows current status of payload.
+- `MESSAGE_TEXT` (VARCHAR2) – Return Message text from Fiscal Printing Program.
+- `MESSAGE_CODE` (VARCHAR2) – Return Message code from Fiscal Printing Program.
+- `FISCAL_BILL_NO` (VARCHAR2) – iscal Bill Number returned from Fiscal Program.
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) – Insert date/time.
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `CHAR1` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `CHAR2` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `CHAR3` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `CHAR4` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `CHAR5` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `BIGCHAR1` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `BIGCHAR2` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `BIGCHAR3` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `BIGCHAR4` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `TAX3_AMT` (VARCHAR2) – Tax Amount 3 returned from Fiscal Printing Program
+- `TAX4_AMT` (VARCHAR2) – Tax Amount 4 returned from Fiscal Printing Program
+- `TAX5_AMT` (VARCHAR2) – Tax Amount 5 returned from Fiscal Printing Program
+- `TAX6_AMT` (VARCHAR2) – Tax Amount 6 returned from Fiscal Printing Program
+- `TAX7_AMT` (VARCHAR2) – Tax Amount 7 returned from Fiscal Printing Program
+- `TAX8_AMT` (VARCHAR2) – Tax Amount 8 returned from Fiscal Printing Program
+- `TAX9_AMT` (VARCHAR2) – Tax Amount 9 returned from Fiscal Printing Program
+- `TAX10_AMT` (VARCHAR2) – Tax Amount 10 returned from Fiscal Printing Program
+- `TAX11_AMT` (VARCHAR2) – Tax Amount 11 returned from Fiscal Printing Program
+- `TAX12_AMT` (VARCHAR2) – Tax Amount 12 returned from Fiscal Printing Program
+- `TAX13_AMT` (VARCHAR2) – Tax Amount 13 returned from Fiscal Printing Program
+- `TAX14_AMT` (VARCHAR2) – Tax Amount 14 returned from Fiscal Printing Program
+- `TAX15_AMT` (VARCHAR2) – Tax Amount 15 returned from Fiscal Printing Program
+- `TAX16_AMT` (VARCHAR2) – Tax Amount 16 returned from Fiscal Printing Program
+- `TAX17_AMT` (VARCHAR2) – Tax Amount 17 returned from Fiscal Printing Program
+- `TAX18_AMT` (VARCHAR2) – Tax Amount 18 returned from Fiscal Printing Program
+- `TAX19_AMT` (VARCHAR2) – Tax Amount 19 returned from Fiscal Printing Program
+- `TAX20_AMT` (VARCHAR2) – Tax Amount 20 returned from Fiscal Printing Program
+- `FOLIO_RETRY_COUNT` (NUMBER) – Number of call to fiscal printer
+- `SESSION_ID` (NUMBER) – This Column holds the SESSION ID per payload
+- `FISCAL_BILL_GENERATION_TIME` (VARCHAR2) – Fiscal Bill Generation Time received from Fiscal device.
+- `OPERATION` (VARCHAR2) – This Column holds the Fiscal Operation which triggers the payload.
+- `FISCAL_RESPONSE_ID` (NUMBER) – Uniquely identifies Fiscal Response data.
+- `SEQ_NO` (NUMBER) – Unique sequence number which links back to folio$_tax.seq_no.
+- `TAX1_AMT` (VARCHAR2) – Tax Amount 1 returned from Fiscal Printing Program
+- `TAX2_AMT` (VARCHAR2) – Tax Amount 2 returned from Fiscal Printing Program
+- `FOLIO_TYPE` (VARCHAR2) – Folio Type This would be valid only for some countries.
+- `BIGCHAR5` (VARCHAR2) – Character fields to store response from Fiscal Program
+- `FISCAL_BILL_GENERATION_DATE` (DATE) – Fiscal Bill Generation Date received from Fiscal device.
+
+## Synonyms
+- opera (weight 4.789999999999991)

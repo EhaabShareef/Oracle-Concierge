@@ -1,0 +1,10 @@
+# OXI.XHG_STANDA_ENROLL_RESPON_TABLE
+
+> XML Element: [StandardEnrollResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `STANDA_ENROLL_RESPON` (XHG_STANDARD_ENROLL_RESPONSE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

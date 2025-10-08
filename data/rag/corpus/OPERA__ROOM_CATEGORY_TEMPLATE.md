@@ -1,0 +1,53 @@
+# OPERA.ROOM_CATEGORY_TEMPLATE
+
+## Columns
+- `ROOM_CATEGORY` (VARCHAR2) **NOT NULL** – The room category which is valid for this property.  This is actually a synthetic key which the room
+- `ROOM_CLASS` (VARCHAR2) **NOT NULL** – The room class to which this room category belongs
+- `NUMBER_ROOMS` (NUMBER) **NOT NULL** – The physical # of rooms in this room category at this property
+- `SHORT_DESCRIPTION` (VARCHAR2) – The short description for this room category. This field is displayed in lieu of a classic "Room type"
+- `LONG_DESCRIPTION` (VARCHAR2) – The long description for this room category.  If automatically compiled, the concatenated description
+- `COMPILED` (VARCHAR2) – Has this room category's long and short description been compiled from the feature list? Y/N
+- `PSUEDO_ROOM_TYPE` (VARCHAR2) – To Identify Psuedo Room Types. Null indicates not a Psuedo room
+- `ACTIVE_DATE` (DATE) – The date this record becomes valid for use by the system.  User enterable
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `REPLACES_CATEGORY` (VARCHAR2) – When room categories are renamed, this flag indicates which room category this category replaces.
+- `ORDER_BY` (NUMBER) – The order that the booking screen should display this room category. (The display is usually ascendi
+- `MAX_ROLLAWAYS` (NUMBER) – Not used
+- `RATE_CATEGORY` (VARCHAR2) – Rate category that room category belongs
+- `GENERIC_FLAG` (VARCHAR2) – Room type generic Y/N
+- `SUITE_YN` (VARCHAR2) – Room type is suite Y/N
+- `LABEL` (VARCHAR2) **NOT NULL** – Room type description (4 letter)
+- `MEETINGROOM_YN` (VARCHAR2) – Room type is meeting room Y/N
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `RATE_CODE` (VARCHAR2) – Defualt rate code for the room type
+- `MAX_OCCUPANCY` (NUMBER) – The maximum occupancy for this room category
+- `RATE_AMOUNT` (NUMBER) – Default rate amount for the room type
+- `DEF_OCCUPANCY` (NUMBER) – Default occupancy for the room type
+- `IMAGE_ID` (NUMBER) – Internal id for the room type image
+- `PSEUDO_YN` (VARCHAR2) – Pseduo room type Y/N
+- `SEND_TO_INTERFACE_YN` (VARCHAR2) – Room type sent to interface Y/N
+- `CAN_DELETE_YN` (VARCHAR2) – Can delete room type Y/M
+- `ROOMINFO_URL` (VARCHAR2)
+- `INITIAL_ROUND_UP` (NUMBER) – Initial round up value for rates by day by LOS.
+- `INCREMENTS` (NUMBER) – Increment value for rates by day by LOS.
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL** – Chain code.
+- `MAX_OCCUPANCY_ADULTS` (NUMBER) – The maximum occupancy of adults for this room category.
+- `MAX_OCCUPANCY_CHILDREN` (NUMBER) – The maximum occupancy of children for this room category
+- `MAINTENANCE_YN` (VARCHAR2) – Indicates if rooms of this room type will be available for Room Maintenance functionality.
+- `SMOKING_PREFERENCE` (VARCHAR2) – Specifies the smoking preference for this room type template. e.g: SM, NS.
+- `S_LABEL` (VARCHAR2) – Starwood room category label. Valid values are A..X
+- `S_BEDTYPE` (VARCHAR2) – Mandatory feature from feature table with feature with type B(Bed_Type)
+- `SELL_THRU_RULE_YN` (VARCHAR2) – Sell through rule
+- `CRS_DESCRIPTION` (VARCHAR2) – CRS description
+- `MIN_OCCUPANCY` (NUMBER) – The minimum occupancy for this room category.
+- `YIELD_CATEGORY` (VARCHAR2) – Yield category the room type belongs
+- `HOUSEKEEPING` (VARCHAR2) – Room type shows in housekeeping Y/N
+- `YIELDABLE_YN` (VARCHAR2) – Room type is yieldable Y/N
+- `OWNER_YN` (VARCHAR2) – Indicates that this room type is for owned units which are not in the rental program.
+- `MAX_FIX_BED_OCCUPANCY` (NUMBER) – Maximum number of persons that can be accommodated in this room type without providing an extra bed.
+
+## Synonyms
+- opera (weight 4.789999999999991)

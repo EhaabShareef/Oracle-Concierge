@@ -1,0 +1,9 @@
+# OXI.XML_GUEST_COUNTS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `GUEST_COUNT` (XML_GUEST_COUNT)
+
+## Synonyms
+- opera (weight 4.789999999999991)

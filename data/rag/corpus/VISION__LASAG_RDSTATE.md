@@ -1,0 +1,10 @@
+# VISION.LASAG_RDSTATE
+
+## Columns
+- `KEYID` (VARCHAR2) **NOT NULL**
+- `DATA_INT` (NUMBER)
+- `DATA_STR` (VARCHAR2)
+- `DATA_IMG` (LONG RAW)
+
+## Synonyms
+- opera (weight 4.789999999999991)

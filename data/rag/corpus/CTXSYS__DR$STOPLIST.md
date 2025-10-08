@@ -1,0 +1,11 @@
+# CTXSYS.DR$STOPLIST
+
+## Columns
+- `SPL_ID` (NUMBER) **NOT NULL**
+- `SPL_OWNER#` (NUMBER) **NOT NULL**
+- `SPL_NAME` (VARCHAR2) **NOT NULL**
+- `SPL_COUNT` (NUMBER) **NOT NULL**
+- `SPL_TYPE` (NUMBER) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)

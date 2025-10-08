@@ -1,0 +1,9 @@
+# V5INFAP_MDS.MDS_NAMESPACES
+
+## Columns
+- `NS_PARTITION_ID` (NUMBER) **NOT NULL**
+- `NS_ID` (NUMBER)
+- `NS_URI` (VARCHAR2)
+
+## Synonyms
+- opera (weight 4.789999999999991)

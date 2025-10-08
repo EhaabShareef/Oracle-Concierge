@@ -1,0 +1,10 @@
+# OXI.XAS_SERVIC_UNAVAI_FAULT_TABLE
+
+> XML Element: [ServiceUnavailableFault].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `SERVIC_UNAVAI_FAULT` (XAS_SERVI_UNAVA_FAULT_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

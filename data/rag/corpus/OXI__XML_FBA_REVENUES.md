@@ -1,0 +1,9 @@
+# OXI.XML_FBA_REVENUES
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `FBA_REVENUE` (XML_FBA_REVENUE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

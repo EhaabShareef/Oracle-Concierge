@@ -1,0 +1,9 @@
+# OXI.XML_MERGED_IDS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `MERGED_ID` (XML_MERGED_ID)
+
+## Synonyms
+- opera (weight 4.789999999999991)

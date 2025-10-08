@@ -1,0 +1,9 @@
+# OXI.XML_BLOCK_OFFSETS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `BLOCK_OFFSET` (XML_BLOCK_OFFSET)
+
+## Synonyms
+- opera (weight 4.789999999999991)

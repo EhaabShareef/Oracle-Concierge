@@ -1,0 +1,9 @@
+# WMSYS.WM$RIC_LOCKING_TABLE$
+
+## Columns
+- `PT_VTID#` (NUMBER)
+- `SLOCKNO` (NUMBER)
+- `ELOCKNO` (NUMBER)
+
+## Synonyms
+- opera (weight 4.789999999999991)

@@ -1,0 +1,9 @@
+# OXI.XML_PKG_INV_ITEMS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `PKG_INV_ITEM` (XML_PKG_INV_ITEM)
+
+## Synonyms
+- opera (weight 4.789999999999991)

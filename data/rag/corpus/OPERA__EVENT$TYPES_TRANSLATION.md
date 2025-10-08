@@ -1,0 +1,14 @@
+# OPERA.EVENT$TYPES_TRANSLATION
+
+## Columns
+- `EVENT_TYPE` (VARCHAR2) **NOT NULL** – Event Type Code
+- `LANGUAGE` (VARCHAR2) **NOT NULL** – Language Code
+- `DESCRIPTION` (VARCHAR2) – Translated Event Type Description
+- `CHAIN_CODE` (VARCHAR2) **NOT NULL**
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.EVENT$TYPES_TRANSLATION.EVENT_TYPE **constraint** OPERA.EVENT$TYPES.EVENT_TYPE (confidence 0.9)
+- OPERA.EVENT$TYPES_TRANSLATION.CHAIN_CODE **constraint** OPERA.EVENT$TYPES.CHAIN_CODE (confidence 0.9)

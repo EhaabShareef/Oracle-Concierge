@@ -1,0 +1,138 @@
+# OPERA.APPLICATION$_USER
+
+## Columns
+- `APP_USER` (VARCHAR2) **NOT NULL** – The unique name of application user
+- `APP_PASSWORD` (VARCHAR2) **NOT NULL** – The encrypted application password of this user
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_DATE` (DATE) **NOT NULL** – The date the record was modified
+- `UPDATE_USER` (NUMBER) **NOT NULL** – The user that modified the record
+- `ORACLE_UID` (NUMBER) – Not used
+- `ORACLE_USER` (VARCHAR2) – not used
+- `ORACLE_PASSWORD` (VARCHAR2) – not used
+- `INACTIVE_DATE` (DATE) – The date the record was marked as inactive
+- `TITLE` (VARCHAR2) – Employee Title
+- `DEFAULT_FORM` (VARCHAR2) – Not Used
+- `NAME` (VARCHAR2) – Employee Full Name
+- `APP_USER_TYPE` (VARCHAR2) **NOT NULL** – Defines the type of user.Valid values: U and G, U-->User :: G-->Group
+- `LAST_LOGGED_RESORT` (VARCHAR2) – Last property the user was logged in.
+- `DEF_CASHIER_ID` (NUMBER) – Cashier ID for the User
+- `APP_USER_DESCRIPTION` (VARCHAR2) – Description about the User
+- `PERSON_NAME_ID` (NUMBER) – Foreign key to NAME table that links this USER to an Employee
+- `DISABLED_UNTIL` (DATE) – When account is disabled this date is set to date when account should be enabled again
+- `EXPIRES_ON` (DATE) – Date on which user ID will be disabled.
+- `LAST_LOGGED_TIMESTAMP` (DATE) – Date and Time the User was logged in last time
+- `IS_SUPERUSER` (VARCHAR2) – When this is set to Y a user gets all the rights defined in application.
+- `EMPLOYEE_NUMBER` (VARCHAR2) – This column is used by Starwood Hotels for Storing their internal employee number
+- `GENERAL_FILEPATH` (VARCHAR2) – Stores General File path for Mailmerge
+- `USER_FILEPATH` (VARCHAR2) – Store User File path. for Mailmerge
+- `DEFAULT_RESORT` (VARCHAR2) – Stores resort name to which user will log in every time
+- `MAX_USER_SESSIONS` (NUMBER) – Maximum number of Opera Sessions allowed at single point of time.
+- `INTERNAL_YN` (VARCHAR2) – If the user is internal. For each external systems, we create an internal user.
+- `MAX_CHECKOUT_DAYS` (NUMBER) – Maximum number of days allowed for checkout in Laptop Module
+- `DEFAULT_TERMINAL` (VARCHAR2) – Default terminal of the user.
+- `DEFAULT_LANGUAGE` (VARCHAR2) – Default language of the user.
+- `DEPT_ID` (VARCHAR2) – Department ID from Department table, to which employee belongs to
+- `WORK_PERMIT_NO` (VARCHAR2) – Working Permit Number
+- `WORK_PERMIT_EXPDATE` (DATE) – Workpermit Expiration date
+- `RATE_TYPE` (VARCHAR2) – S-Standard Rate Type
+- `SALARY_INTERVAL` (VARCHAR2) – Salary Interval: M-Monthly, W-Weekly
+- `HOURLY_RATE` (NUMBER) – If RATE_TYPE=H: hourly employee rate
+- `WEEKLY_SALARY` (NUMBER) – Weekly Salary
+- `OT_MULTIPLIER` (NUMBER) – Overtime Multiplier
+- `HIRE_TYPE` (VARCHAR2) – Type of hire: F-Full Time, P-Part Time
+- `EMP_EXTENSION` (VARCHAR2) – Employee Extension Number
+- `EMP_PAGER` (VARCHAR2) – Pager Number
+- `TERM_REASON` (VARCHAR2) – Termination Reason
+- `TERMINATED_DATE` (DATE) – Termination Date
+- `INACTIVE_REASON_CODE` (VARCHAR2) – Reason Code for inactive status from REASON table
+- `INACTIVE_FROM` (DATE) – Inactive Start Date
+- `INACTIVE_TO` (DATE) – Inactive End Date
+- `WEEK_MIN` (NUMBER) – Minimum total hours this employee can work per week
+- `WEEK_MAX` (NUMBER) – Maximum total hours this employee can work per week
+- `MONDAY_MIN` (NUMBER) – Min hours for Monday
+- `MONDAY_MAX` (NUMBER) – Max hours for Monday
+- `TUESDAY_MIN` (NUMBER) – Min hours for Tuesday
+- `TUESDAY_MAX` (NUMBER) – Max hours for Tuesday
+- `WEDNESDAY_MIN` (NUMBER) – Min hours for Wednesday
+- `WEDNESDAY_MAX` (NUMBER) – Max hours for Wednesday
+- `THURSDAY_MIN` (NUMBER) – Min hours for Thursday
+- `THURSDAY_MAX` (NUMBER) – Max hours for Thursday
+- `FRIDAY_MIN` (NUMBER) – Min hours for Friday
+- `FRIDAY_MAX` (NUMBER) – Max hours for Friday
+- `SATURDAY_MIN` (NUMBER) – Min hours for Saturday
+- `SATURDAY_MAX` (NUMBER) – Max hours for Saturday
+- `SUNDAY_MIN` (NUMBER) – Min hours for Sunday
+- `SUNDAY_MAX` (NUMBER) – Max hours for Sunday
+- `COMMENTS` (VARCHAR2) – Comments
+- `LEAD_ADDRESS` (VARCHAR2) – Lead Address Code, determines primary receipient
+- `LEAD_COMM` (VARCHAR2) – Lead Communication Type
+- `LEAD_ADDRESS_DET` (VARCHAR2) – Lead Address (email/fax no)
+- `LAPTOP_ID` (NUMBER) – Laptop ID
+- `HOURS_PER_WEEK` (NUMBER)
+- `EMP_STATUS` (VARCHAR2)
+- `PASSWORD_LAST_CHANGE` (DATE) – TimeStamp of last Password Change
+- `PASSWORD_CHANGE_DAYS` (NUMBER) – Period of Days the Password expires
+- `GRACE_LOGIN` (NUMBER) – Number of Logins allowed after password has expired
+- `SREP_GROUP` (VARCHAR2) – Assigned Sales Manager Group(s)
+- `DEFAULT_REPORTGROUP` (VARCHAR2) – Defaults the Report Module to this Report Group
+- `AUTHORIZER_INACTIVE_DATE` (DATE) – Date the authorizer became inactive
+- `SFA_NAME` (VARCHAR2)
+- `LOGIN_CRO` (VARCHAR2)
+- `AUTHORIZER_RATE_CODE` (VARCHAR2) – Default rate code for this authorizer.
+- `LOGIN_DOMAIN` (VARCHAR2)
+- `RECEIVE_BROADCAST_MSG` (VARCHAR2)
+- `DEFAULT_MFN_RESORT` (VARCHAR2) – Not used.
+- `MFN_USER_TYPE` (VARCHAR2) – User type for OCM mode: [C]orporate User
+- `FORCE_PASSWORD_CHANGE_YN` (VARCHAR2) – Requires the user to change the password at login.
+- `USER_PBX_ID` (NUMBER) – PBX ID - referred as password to access PBX system
+- `DATE_HIRED` (DATE) – Date employee was hired
+- `ACCESS_SC` (VARCHAR2) – Allow user access to SC.
+- `ACCESS_CONFIG` (VARCHAR2) – Allow user access to Configuration.
+- `ACCESS_EOD` (VARCHAR2) – Allow user access to End of Day.
+- `ACCESS_UTIL` (VARCHAR2) – Allow user access to Utilities.
+- `ACCESS_ORS` (VARCHAR2) – Allow user access to ORS.
+- `ACCESS_SFA` (VARCHAR2) – Allow user access to SFA.
+- `ACCESS_OCIS` (VARCHAR2) – Allow user access to OCIS.
+- `ACCESS_OCM` (VARCHAR2) – Allow user access to Channel Mangement.
+- `ACCESS_OXI` (VARCHAR2) – Allow user access to OXI.
+- `ACCESS_OXIHUB` (VARCHAR2) – Allow user access to OXIHUB.
+- `CHAIN_CODE` (VARCHAR2) – Chain code.
+- `APP_USER_UNIQ` (VARCHAR2) **NOT NULL**
+- `MAX_DAYS_AFTER_CO` (NUMBER) – Maximum number of days after checkout that a folio can be reopened.
+- `USER_GROUP_ADMIN` (VARCHAR2) – User group can be granted by the user group administrator if value is 'Y'.
+- `ACCESS_ORMS` (VARCHAR2) – Allow user access to Opera Revenue Management System.
+- `ACCESS_OBI` (VARCHAR2) – Allow user access to Opera BI.
+- `SREP_CODE` (VARCHAR2)
+- `LOGIN_ATTEMPTS` (NUMBER) – Invalid password login attempts counter.
+- `PROPERTY_ACCESS_YN` (VARCHAR2) – Indicates that a User Group has the purpose of defining property access only (no permissions allowed).
+- `ACCESS_SCBI` (VARCHAR2) – Allow user access to OPERA S&C Analytics.
+- `TIMEZONE_REGION` (VARCHAR2) – Time zone region selected by the employee.
+- `ACCESS_OCRM` (VARCHAR2) – Allow user access to OCRM.
+- `EMPLOYEE_INCENTIVE_NUMBER` (VARCHAR2) – Identifies a hotel employee for incentive programs.
+- `SERVICE_REQUEST_ALERTS_YN` (VARCHAR2) – Indicates if this Application User can receive Alerts related to Service Requests.
+- `MOBILE_ALERTS_YN` (VARCHAR2) – Indiciates if alerts are send to mobile registered guests for required action and manual checkout..
+- `CACHE_UPDATE_DATE_TIME` (DATE) – Time when the user access cache was last cleared.
+- `LOCKOUT_DATE` (DATE) – Timestamp with the useraccount was locked out.
+- `ACCESS_PMS` (VARCHAR2) – Allow user access to PMS.
+- `APP_USER_ID` (NUMBER) **NOT NULL** – Primary key for this table, next value generated internally by max (app_user_id) + 1.
+- `MALE_FEMALE` (VARCHAR2) – Employee Gender
+- `REHIRE_YN` (VARCHAR2) – Indicates if a terminated employee shall be rehired
+- `AUTHORIZER_YN` (VARCHAR2) – Denotes if this user is an authorizer. Allowable values are 'Y' and 'N'
+- `ACCOUNT_LOCKED_OUT_YN` (VARCHAR2) – Indicates if user is allowed to login in the application.
+- `PREVENT_ACCOUNT_LOCKOUT` (VARCHAR2) – Indicates if this user can be excluded from user account lock.
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.APPLICATION_USER_PW.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.USER_SCREEN_SETUP.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.APP_GRANTED_PERMISSIONS.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.EXT_SYSTEMS_USERS.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.APP$_TRUSTEE.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.APPLICATION_USER_GROUPINGS.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.APPLICATION_USER_GROUPINGS.APP_USER_ID_MEMBER **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.EMAIL_ACCOUNTS.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.EXT_SYSTEMS.APP_USER_ID **constraint** OPERA.APPLICATION$_USER.APP_USER_ID (confidence 0.9)
+- OPERA.APPLICATION$_USER.PERSON_NAME_ID **constraint** OPERA.NAME.NAME_ID (confidence 0.9)

@@ -1,0 +1,9 @@
+# OXI.XML_PROD_DTLS
+
+## Columns
+- `KEYNUMBER` (NUMBER)
+- `PARENT` (NUMBER)
+- `PROD_DTL` (XML_PROD_DTL)
+
+## Synonyms
+- opera (weight 4.789999999999991)

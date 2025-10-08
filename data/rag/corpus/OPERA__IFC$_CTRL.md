@@ -1,0 +1,85 @@
+# OPERA.IFC$_CTRL
+
+## Columns
+- `ROW_ID` (NUMBER) **NOT NULL** – Unique internal number for each row
+- `IFC_MENU` (VARCHAR2) – Internal representation for ifc type
+- `ACTIVE` (VARCHAR2) – Tells us if the particular interface  is active or not
+- `NAME` (VARCHAR2) – Name(description of each interface) that are installed
+- `VERSION` (VARCHAR2) – Version no. of each external interface that is installed
+- `FKT_LOGO` (VARCHAR2) – Three letter code that uniquely identifies the external interface.
+- `SHELL_NUM` (NUMBER) – A number given to each interface.
+- `CH1` (VARCHAR2) – Logical Port assignment
+- `CH2` (VARCHAR2) – Logical Port assignment
+- `CH3` (VARCHAR2) – Logical Port assignment
+- `CH4` (VARCHAR2) – Logical Port assignment
+- `IN_XLAT_ID` (VARCHAR2) – Translation table for incoming messages.
+- `OU_XLAT_ID` (VARCHAR2) – Translation table foroutgoing messages.
+- `FEATURES` (VARCHAR2) – Flags for interface operation
+- `COMMAND` (VARCHAR2) – Command flags for the front office.
+- `PATH_ID_1` (NUMBER) – Used if interface has to support more than one front office system.
+- `PATH_ID_2` (NUMBER) – Used if interface has to support more than one front office system.
+- `PATH_ID_3` (NUMBER) – Used if interface has to support more than one front office system.
+- `PATH_ID_4` (NUMBER) – Used if interface has to support more than one front office system.
+- `SERIAL_NUM` (VARCHAR2) – Interface LIcense code
+- `IFCNUMBER` (NUMBER) – Internal number for Interface
+- `ARTICLE_NO_PREFIX` (VARCHAR2) – Not Used
+- `ACCT` (VARCHAR2) – Default acct
+- `CHARGE` (NUMBER) – Default charge
+- `DC_1` (VARCHAR2) – Default Department code ( Trx Code)
+- `DC_2` (VARCHAR2) – Default Department code ( Trx Code) for minibar Postings
+- `CALL_ACCT` (VARCHAR2) – Call accounting is active
+- `WAKE_TYPE` (VARCHAR2) – Internal Use
+- `WAKE_KEEP` (NUMBER) – Internal Use
+- `WAKE_MAX` (NUMBER) – Internal Use
+- `RECVBUFSIZ` (NUMBER) – Internal Use
+- `REFNUMS` (NUMBER) – Internal Use
+- `WAKE_COUNT` (NUMBER) – Internal Use
+- `WAKE_RETRY` (NUMBER) – Internal Use
+- `WAKE_DELAY` (NUMBER) – Internal Use
+- `WAKE_START` (NUMBER) – Internal Use
+- `WAKE_STOP` (NUMBER) – Internal Use
+- `WAKE_RES` (NUMBER) – Internal Use
+- `WAKE_PARAM` (VARCHAR2) – Internal Use
+- `CMD_VALID` (VARCHAR2) – Internal Use
+- `INIT_DATE` (DATE) – Date when interface was started
+- `CASHIER_NR` (NUMBER) – Cashier Number
+- `MENU_NAME` (VARCHAR2) – Name of the submenu
+- `XPOS` (NUMBER) – Coordinates of interface submenu
+- `YPOS` (NUMBER) – Coordinates of interface submenu
+- `COMM_ALARM` (VARCHAR2) – Tells us if external system has any communications error.
+- `COMM_TEXT` (VARCHAR2) – Gives us the text for any communications error the external system has.
+- `FO_SERVER_JOB_ID` (NUMBER) – Not used
+- `TAX_GENERATE_YN` (VARCHAR2) – To tell the cashiering if the postings are tax inclusive ar not.
+- `FO_SERVER_JOB_PROCESSES` (NUMBER) – Not used
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `RESORT_NAME` (VARCHAR2) **NOT NULL** – Full name of the resort
+- `DBF_SWAP` (VARCHAR2) – Intenral number
+- `IP` (VARCHAR2) – IP address of the interface server
+- `CONVERSION` (NUMBER) – Used by the Interface module. ( IFC7.exe )
+- `SCREEN_Y` (NUMBER) – Used by the Interface module. ( IFC7.exe )
+- `PREVWAKE` (NUMBER) – Used by the Interface module. ( IFC7.exe )
+- `RESV_AUTH_REQUIRED_YN` (VARCHAR2) – Authorization is required during check in, user will not be allowed to work on other areas of application.
+- `PING_TIME` (NUMBER) – The time interval between pings
+- `PING_RETRY` (NUMBER) – Maximum number of unsuccessful consecutive ping attempts before the IFC socket is closed
+- `IFC_STATUS` (VARCHAR2) – The current status of the IFC. (RUNNING, STOPPED, ...)
+- `MACHINE_ID` (NUMBER) – The ID stored in ifc_machines table.
+- `DISPLAY_MODE` (VARCHAR2) – The mode in which the IFC will run (MAX, MIN, HIDE).
+- `AUTO_START_YN` (VARCHAR2) – Decides if the interface will be started automatically when the controller is restarted.
+- `INSERT_DATE` (DATE) – The date the record was created
+- `INSERT_USER` (NUMBER) – The user that created the record.
+- `UPDATE_DATE` (DATE) – The date the record was modified.
+- `UPDATE_USER` (NUMBER) – The user that modified the record.
+- `IFC_FKT_LOGO` (VARCHAR2) – FKT Logo required for the external interface.
+- `DEVICE_ID` (NUMBER) – Identifies the linked device to this interface.
+- `SEND_VALID_START_DATETIME_YN` (VARCHAR2) – Indicates if the DLS Interface allows to send valid start date and time.
+- `ADDITIONAL_ROOMS_LIMIT` (NUMBER) – Number of additional rooms allowed.
+- `TIMEOUT` (VARCHAR2) – Used by the Interface module. ( IFC7.exe )
+- `SCREEN_X` (NUMBER) – Used by the Interface module. ( IFC7.exe )
+- `IFC_TYPE` (VARCHAR2) – Three letter code for each interface that identifies the interface
+- `ALIVE_DATE` (DATE) – Date and time when interface is running(updated each minute)
+- `VN_POOLS` (VARCHAR2) – Used by the Interface module. ( IFC7.exe )
+- `FORCE_AUTHORIZATION_YN` (VARCHAR2) – Local authorization allowed
+- `DBF_LOGO` (VARCHAR2) – Three letter code followed by an underscore(_). This tells us which DBF files and log files  with the prefix that IFC7 is going to create.
+
+## Synonyms
+- opera (weight 4.789999999999991)

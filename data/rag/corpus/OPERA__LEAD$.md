@@ -1,0 +1,163 @@
+# OPERA.LEAD$
+
+## Columns
+- `LEADID` (NUMBER) **NOT NULL** – Lead ID
+- `BOOKLINK` (NUMBER) **NOT NULL** – Business Block ID
+- `LEAD_TYPE` (VARCHAR2) – Currently: BOOKING
+- `LEAD_ORIGIN` (VARCHAR2) – Hotel Code of Lead Origin
+- `LEAD_DESTINATION` (VARCHAR2) – Property Code of Lead Destination
+- `START_DATE` (DATE) – Group Arrival Date
+- `END_DATE` (DATE) – Group Departure Date
+- `DUE_DATE` (DATE) – Not in use
+- `LEADSTATUS` (VARCHAR2) – Lead Status [PEL|LSL|CFL]
+- `SENT_YN` (VARCHAR2)
+- `SENT_DATE` (DATE) – Lead Sent Date
+- `SENT_VIA` (VARCHAR2) – Lead Communication Method
+- `SENT_BY` (NUMBER) – Lead Sent User
+- `REPLSTATUS` (VARCHAR2) – Lead Replystatus [ACL|TDL]
+- `REPL_DATE` (DATE) – Reply Date
+- `REPL_VIA` (VARCHAR2) – Reply Communication Method
+- `REPL_BY` (NUMBER) – Reply User ID
+- `DATE_PEL` (DATE) – Date Lead turned Pending
+- `DATE_ACL` (DATE) – Date Lead was accepted
+- `DATE_TDL` (DATE) – Date Lead was turned down
+- `DATE_CFL` (DATE) – Date Lead was confirmed
+- `DATE_LSL` (DATE) – Date Lead was lost
+- `NOTES` (VARCHAR2) – Not used
+- `LEAD_NEW_YN` (VARCHAR2) – New Lead ?
+- `LEAD_RECEIVED_YN` (VARCHAR2) – Lead has been received, not used
+- `LEADSEND2` (VARCHAR2) – Name of Contact 2 (Free text or from RESORT_CONTACTS)
+- `LEADSEND3` (VARCHAR2) – Name of Contact 3 (Free text or from RESORT_CONTACTS)
+- `COM_METHOD` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT]
+- `COM_METHOD2` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT]
+- `COM_METHOD3` (VARCHAR2) – How this lead is to be sent. [EMAIL|FAX|PRINT]
+- `COM_ADDRESS` (VARCHAR2) – Communication Address for Contact 1 (E-mail / Fax #)
+- `COM_ADDRESS2` (VARCHAR2) – Communication Address for Contact 2 (E-mail / Fax #)
+- `COM_ADDRESS3` (VARCHAR2) – Communication Address for Contact 3 (E-mail / Fax #)
+- `LEAD_ERROR` (VARCHAR2) – Error Code during LeadTransmission, not in use
+- `RESP_TIME` (NUMBER) – Response Time
+- `RESP_TIME_CODE` (VARCHAR2) – The unit of time (from UNIT_OF_TIME table)
+- `TRACECODE` (VARCHAR2) – Trace Code, not used
+- `DOWNLOAD_RESORT` (VARCHAR2) – SalesRep Property
+- `DOWNLOAD_SREP` (NUMBER) – Sales Manager/Employee ID
+- `DOWNLOAD_DATE` (DATE) – Download Date
+- `UPLOAD_DATE` (DATE) – Upload Date
+- `LAPTOP_CHANGE` (NUMBER) – Laptop Change Indicator
+- `INSERT_DATE` (DATE) **NOT NULL** – The date the record was created
+- `INSERT_USER` (NUMBER) **NOT NULL** – The user that created the record
+- `UPDATE_DATE` (DATE) – The date the record was modified
+- `UPDATE_USER` (NUMBER) – The user that modified the record
+- `UDFC01` (VARCHAR2)
+- `UDFC02` (VARCHAR2)
+- `UDFC03` (VARCHAR2)
+- `UDFC04` (VARCHAR2)
+- `UDFC05` (VARCHAR2)
+- `UDFC06` (VARCHAR2)
+- `UDFC07` (VARCHAR2)
+- `UDFC08` (VARCHAR2)
+- `UDFC09` (VARCHAR2)
+- `UDFC10` (VARCHAR2)
+- `UDFC11` (VARCHAR2)
+- `UDFC12` (VARCHAR2)
+- `UDFC13` (VARCHAR2)
+- `UDFC14` (VARCHAR2)
+- `UDFC15` (VARCHAR2)
+- `UDFC16` (VARCHAR2)
+- `UDFC17` (VARCHAR2)
+- `UDFC18` (VARCHAR2)
+- `UDFC19` (VARCHAR2)
+- `UDFC20` (VARCHAR2)
+- `UDFC21` (VARCHAR2)
+- `UDFC22` (VARCHAR2)
+- `UDFC23` (VARCHAR2)
+- `UDFC24` (VARCHAR2)
+- `UDFC26` (VARCHAR2)
+- `UDFC27` (VARCHAR2)
+- `UDFC31` (VARCHAR2)
+- `UDFC32` (VARCHAR2)
+- `UDFC33` (VARCHAR2)
+- `UDFC34` (VARCHAR2)
+- `UDFC36` (VARCHAR2)
+- `UDFC37` (VARCHAR2)
+- `UDFC38` (VARCHAR2)
+- `UDFC39` (VARCHAR2)
+- `UDFC40` (VARCHAR2)
+- `UDFD01` (DATE)
+- `UDFD02` (DATE)
+- `UDFD03` (DATE)
+- `UDFD04` (DATE)
+- `UDFD05` (DATE)
+- `UDFD06` (DATE)
+- `UDFD07` (DATE)
+- `UDFD08` (DATE)
+- `UDFD09` (DATE)
+- `UDFD10` (DATE)
+- `UDFD11` (DATE)
+- `UDFD12` (DATE)
+- `UDFD13` (DATE)
+- `UDFD15` (DATE)
+- `UDFD16` (DATE)
+- `UDFD17` (DATE)
+- `UDFD18` (DATE)
+- `UDFD19` (DATE)
+- `UDFD20` (DATE)
+- `UDFN01` (NUMBER)
+- `UDFN02` (NUMBER)
+- `UDFN03` (NUMBER)
+- `UDFN04` (NUMBER)
+- `UDFN05` (NUMBER)
+- `UDFN06` (NUMBER)
+- `UDFN07` (NUMBER)
+- `UDFN08` (NUMBER)
+- `UDFN09` (NUMBER)
+- `UDFN10` (NUMBER)
+- `UDFN11` (NUMBER)
+- `UDFN12` (NUMBER)
+- `UDFN14` (NUMBER)
+- `UDFN15` (NUMBER)
+- `UDFN16` (NUMBER)
+- `UDFN17` (NUMBER)
+- `UDFN18` (NUMBER)
+- `UDFN19` (NUMBER)
+- `UDFN20` (NUMBER)
+- `UDFN21` (NUMBER)
+- `UDFN22` (NUMBER)
+- `UDFN23` (NUMBER)
+- `UDFN24` (NUMBER)
+- `UDFN25` (NUMBER)
+- `UDFN26` (NUMBER)
+- `UDFN27` (NUMBER)
+- `UDFN28` (NUMBER)
+- `UDFN29` (NUMBER)
+- `UDFN30` (NUMBER)
+- `UDFN31` (NUMBER)
+- `UDFN33` (NUMBER)
+- `UDFN34` (NUMBER)
+- `UDFN35` (NUMBER)
+- `UDFN36` (NUMBER)
+- `UDFN37` (NUMBER)
+- `UDFN38` (NUMBER)
+- `UDFN39` (NUMBER)
+- `UDFN40` (NUMBER)
+- `UPDATE_DATE_EXTERNAL` (DATE)
+- `PENDING_SEND_YN` (VARCHAR2) – Indicates if Lead gets send via Lead Server
+- `INACTIVE_DATE` (DATE) – Date this record was inactivated
+- `UDFC29` (VARCHAR2)
+- `UDFC30` (VARCHAR2)
+- `RESORT` (VARCHAR2) **NOT NULL** – The property that the record belongs to
+- `TDL_REASON` (VARCHAR2) – TurnDown Reason From Entity_Detail (TURNDOWNCODES)
+- `UDFC25` (VARCHAR2)
+- `UDFC28` (VARCHAR2)
+- `UDFC35` (VARCHAR2)
+- `UDFD14` (DATE)
+- `UDFN13` (NUMBER)
+- `UDFN32` (NUMBER)
+- `HIDE_ACCINFO_YN` (VARCHAR2) – Hides Account/Contact Info if Y
+- `LEADSEND` (VARCHAR2) – Name of Contact 1 (Free text or from RESORT_CONTACTS)
+
+## Synonyms
+- opera (weight 4.789999999999991)
+
+## Relationships
+- OPERA.LEAD$.RESORT **constraint** OPERA.ALLOTMENT$HEADER.RESORT (confidence 0.9)
+- OPERA.LEAD$.BOOKLINK **constraint** OPERA.ALLOTMENT$HEADER.ALLOTMENT_HEADER_ID (confidence 0.9)

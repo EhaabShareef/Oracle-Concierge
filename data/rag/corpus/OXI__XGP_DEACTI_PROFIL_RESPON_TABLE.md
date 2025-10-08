@@ -1,0 +1,10 @@
+# OXI.XGP_DEACTI_PROFIL_RESPON_TABLE
+
+> XML Element: [DeactivateProfileResponse].
+
+## Columns
+- `KEYNUMBER` (NUMBER) **NOT NULL**
+- `DEACTI_PROFIL_RESPON` (XGP_DEACT_PROFI_RESPO_TYPE)
+
+## Synonyms
+- opera (weight 4.789999999999991)

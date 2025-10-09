@@ -1,6 +1,7 @@
 import express from 'express';
 import { cfg } from '../../config/index.js';
 import { callLLM, checkLLMAvailability } from '../../rag/llmClient.js';
+import { processAgenticQuery } from '../../rag/agenticLLM.js';
 import { getContextChunks, getOperationalContext } from '../../rag/retrieval.js';
 import { 
   schemaSearch, 
@@ -13,6 +14,10 @@ import {
   validateQueryResult 
 } from '../tools/index.js';
 import { logChat } from '../../learn/learningRepo.js';
+import { assessResponseQuality } from '../../learn/responseQuality.js';
+import { learnFromSuccessfulQuery } from '../../learn/businessTerms.js';
+import { chatSessions } from '../../orm/chatSessions.js';
+import { checkAndSummarizeIfNeeded, getSessionContextWithSummary, buildContextForPrompt } from '../../learn/contextSummarization.js';
 import { logger } from '../app.js';
 
 const router = express.Router();
@@ -23,14 +28,35 @@ const router = express.Router();
  */
 router.post('/chat-llm', async (req, res) => {
   const text = String(req.body.text || '').trim();
-  const sessionId = req.body.sessionId || null;
+  let sessionId = req.body.sessionId || null;
   
   if (!text) {
     return res.status(400).json({ error: 'text is required' });
   }
 
   try {
+    // Create new session if none provided
+    if (!sessionId) {
+      const newSession = await chatSessions.createSession();
+      sessionId = newSession.id;
+      logger.info('LLM Chat: Created new session:', sessionId);
+    }
+
     logger.info('LLM Chat: Processing request:', { text: text.substring(0, 100), sessionId });
+    
+    // Check if summarization is needed for this session
+    const summarizationResult = await checkAndSummarizeIfNeeded(sessionId);
+    if (summarizationResult) {
+      logger.info('LLM Chat: Context summarized:', {
+        sessionId,
+        summarizedCount: summarizationResult.summarizedCount,
+        keptCount: summarizationResult.keptCount
+      });
+    }
+
+    // Get session context (includes summary if available)
+    const sessionContext = await getSessionContextWithSummary(sessionId);
+    const conversationContext = sessionContext ? buildContextForPrompt(sessionContext) : '';
     
     // Check LLM availability
     const llmAvailable = await checkLLMAvailability();
@@ -44,6 +70,18 @@ router.post('/chat-llm', async (req, res) => {
 
     // Get context chunks if RAG is enabled with operational prioritization
     const contextDocs = cfg.rag.enabled ? await getOperationalContext(text) : [];
+    
+    // Add conversation context to context docs
+    if (conversationContext) {
+      contextDocs.unshift({
+        title: 'Conversation History',
+        body: conversationContext,
+        score: 1.0,
+        source: 'session',
+        priority: 'high'
+      });
+    }
+    
     logger.debug('LLM Chat: Retrieved context docs:', contextDocs.length);
 
     // Prepare available tools
@@ -58,8 +96,8 @@ router.post('/chat-llm', async (req, res) => {
       validateQueryResult
     };
 
-    // Call LLM with context and tools
-    const llmResponse = await callLLM({
+    // Use agentic approach for better tool usage
+    const llmResponse = await processAgenticQuery({
       text,
       contextDocs,
       tools,
@@ -95,15 +133,67 @@ router.post('/chat-llm', async (req, res) => {
       }
     }
 
-    // Log the interaction
-    const chatLogId = await logChat({
-      userText: text,
+    // Log the interaction with session
+    const chatLogId = await models.ChatLogs.create({
+      session_id: sessionId,
+      ts: new Date(),
+      user_text: text,
+      message_role: 'user',
+      message_content: text,
       intent: intent || 'run_select',
-      ast: sql ? { sql, intent } : null,
-      sqlPreview: sql,
-      oracleMs,
-      rowCount
+      ast_json: sql ? JSON.stringify({ sql, intent }) : null,
+      sql_preview: sql,
+      oracle_ms: oracleMs,
+      row_count: rowCount,
+      tool_calls: llmResponse.toolCalls ? JSON.stringify(llmResponse.toolCalls) : null
     });
+
+    // Log assistant response
+    await models.ChatLogs.create({
+      session_id: sessionId,
+      ts: new Date(),
+      user_text: text, // Keep for compatibility
+      message_role: 'assistant',
+      message_content: llmResponse.message,
+      intent: intent || 'run_select',
+      ast_json: sql ? JSON.stringify({ sql, intent }) : null,
+      sql_preview: sql,
+      oracle_ms: oracleMs,
+      row_count: rowCount,
+      tool_calls: llmResponse.toolCalls ? JSON.stringify(llmResponse.toolCalls) : null
+    });
+
+    // Assess response quality automatically
+    const qualityMetrics = await assessResponseQuality({
+      queryId: chatLogId,
+      userQuery: text,
+      llmResponse: llmResponse.message,
+      toolResults: llmResponse.toolResults || [],
+      executionTime: oracleMs || 0,
+      sessionId
+    });
+
+    // Update session with new message and quality score
+    await chatSessions.updateSession(sessionId, text, {
+      tables: Array.from(new Set(llmResponse.toolResults
+        ?.filter(tr => tr.tool === 'schemaSearch' && tr.success)
+        .flatMap(tr => tr.result.tables?.map(t => t.id) || []) || [])),
+      columns: Array.from(new Set(llmResponse.toolResults
+        ?.filter(tr => tr.tool === 'schemaSearch' && tr.success)
+        .flatMap(tr => tr.result.columns?.map(c => c.id) || []) || [])),
+      qualityScore: qualityMetrics?.overallScore
+    });
+
+    // Learn business terminology from successful responses
+    if (qualityMetrics && qualityMetrics.overallScore >= 0.7) {
+      // Run learning in background (don't wait)
+      learnFromSuccessfulQuery({
+        userQuery: text,
+        llmResponse: llmResponse.message,
+        toolResults: llmResponse.toolResults || [],
+        qualityScore: qualityMetrics.overallScore
+      }).catch(err => logger.error('Error in business term learning:', err));
+    }
 
     // Prepare response
     const response = {
@@ -124,14 +214,16 @@ router.post('/chat-llm', async (req, res) => {
       timestamp: llmResponse.timestamp,
       provider: llmResponse.provider,
       model: llmResponse.model,
-      contextDocs: contextDocs.length
+      contextDocs: contextDocs.length,
+      qualityScore: qualityMetrics?.overallScore
     };
 
     logger.info('LLM Chat: Response prepared:', {
       chatLogId,
       hasSql: !!sql,
       rowCount,
-      toolCalls: llmResponse.toolCalls?.length || 0
+      toolCalls: llmResponse.toolCalls?.length || 0,
+      qualityScore: qualityMetrics?.overallScore?.toFixed(2)
     });
 
     res.json(response);

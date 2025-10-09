@@ -21,6 +21,7 @@
   "keywords": [
     "oracle",
     "mysql",
+    "postgres",
     "sql",
     "natural-language",
     "query-builder",
@@ -29,6 +30,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "cheerio": "^1.1.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",

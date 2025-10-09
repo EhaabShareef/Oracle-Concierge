@@ -1,54 +1,51 @@
 import React from 'react'
-import { MessageCircle, Database, Zap, Settings, BarChart3, Activity, TrendingUp, Wifi } from 'lucide-react'
+import { MessageCircle, Database, Zap, Settings, BarChart3, Activity, TrendingUp, Wifi, Book, Plus, Search, Bell, User, Share2, Send } from 'lucide-react'
 
 const MainLayout = ({ activeTab, setActiveTab, connectionStatus, learningStats, children }) => {
-  const tabs = [
-    { id: 'chat', label: 'Chat', icon: MessageCircle, description: 'AI-powered database assistant' },
-    { id: 'report-builder', label: 'Report Builder', icon: BarChart3, description: 'Create custom reports' },
-    { id: 'opera-analysis', label: 'OPERA Analysis', icon: TrendingUp, description: 'Advanced analytics' },
-    { id: 'cache', label: 'Cache', icon: Database, description: 'Schema cache management' },
-    { id: 'knowledge-base', label: 'Knowledge Base', icon: Activity, description: 'Document corpus browser' },
-    { id: 'learning', label: 'Learning', icon: Activity, description: 'AI learning analytics' },
-    { id: 'connection-status', label: 'Connections', icon: Wifi, description: 'Service status monitor' },
-    { id: 'settings', label: 'Settings', icon: Settings, description: 'System configuration' }
+  const mainTabs = [
+    { id: 'chat', label: 'Dashboard', icon: MessageCircle },
+    { id: 'quality-dashboard', label: 'Statistics', icon: BarChart3 },
+    { id: 'learning', label: 'Documents', icon: Book },
+    { id: 'cache', label: 'My Tasks', icon: Activity }
+  ]
+
+  const integrations = [
+    { id: 'knowledge-base', label: 'Slack', icon: MessageCircle },
+    { id: 'documentation-learning', label: 'Notion', icon: Book }
+  ]
+
+  const teams = [
+    { id: 'opera-analysis', label: 'SEO' },
+    { id: 'connection-status', label: 'Marketing' }
   ]
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4">
+      <header className="header-modern">
+        <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Database className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <div>
-                <h1 className="text-xl font-semibold text-foreground">Query Concierge</h1>
-                <p className="text-sm text-muted-foreground">OPERA Database Intelligence Platform</p>
-              </div>
+            <div className="flex items-center space-x-4">
+              <h1 className="text-2xl font-bold text-black">Hi, User!</h1>
             </div>
             
             <div className="flex items-center space-x-4">
-              {/* Connection Status */}
-              <div className="flex items-center space-x-2">
-                <div className={`w-2 h-2 rounded-full ${
-                  connectionStatus === 'connected' ? 'bg-green-500' : 'bg-red-500'
-                }`} />
-                <span className="text-sm text-muted-foreground capitalize">
-                  {connectionStatus}
-                </span>
+              <button className="btn-primary flex items-center space-x-2">
+                <Plus className="w-4 h-4" />
+                <span>Create</span>
+              </button>
+              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <Search className="w-5 h-5 text-gray-600" />
+              </button>
+              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <Bell className="w-5 h-5 text-gray-600" />
+              </button>
+              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                <User className="w-4 h-4 text-gray-600" />
               </div>
-
-              {/* Learning Indicator */}
-              {learningStats.totalQueries > 0 && (
-                <div className="flex items-center space-x-2 px-3 py-1 bg-blue-50 dark:bg-blue-950 rounded-full">
-                  <Activity className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm text-blue-600 font-medium">
-                    {learningStats.totalQueries} queries learned
-                  </span>
-                </div>
-              )}
+              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <Share2 className="w-5 h-5 text-gray-600" />
+              </button>
             </div>
           </div>
         </div>
@@ -56,33 +53,89 @@ const MainLayout = ({ activeTab, setActiveTab, connectionStatus, learningStats, 
 
       <div className="flex">
         {/* Sidebar Navigation */}
-        <nav className="w-64 bg-card border-r border-border min-h-[calc(100vh-80px)]">
-          <div className="p-4">
-            <div className="space-y-1">
-              {tabs.map((tab) => {
+        <nav className="w-72 bg-white/80 backdrop-blur-md border-r border-gray-200 min-h-[calc(100vh-80px)]">
+          <div className="p-6">
+            {/* Logo */}
+            <div className="flex items-center space-x-3 mb-8">
+              <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                <Send className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xl font-bold text-black">QueryConcierge</span>
+            </div>
+            
+            {/* Main Navigation */}
+            <div className="space-y-1 mb-8">
+              {mainTabs.map((tab) => {
                 const Icon = tab.icon
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-left transition-colors ${
-                      activeTab === tab.id
-                        ? 'bg-primary text-primary-foreground'
-                        : 'hover:bg-accent hover:text-accent-foreground'
-                    }`}
+                    className={`sidebar-item w-full ${activeTab === tab.id ? 'active' : ''}`}
                   >
                     <Icon className="w-5 h-5" />
-                    <div>
-                      <div className="font-medium">{tab.label}</div>
-                      <div className={`text-xs ${
-                        activeTab === tab.id ? 'text-primary-foreground/70' : 'text-muted-foreground'
-                      }`}>
-                        {tab.description}
-                      </div>
-                    </div>
+                    <span className="font-medium">{tab.label}</span>
                   </button>
                 )
               })}
+            </div>
+
+            {/* Integrations Section */}
+            <div className="mb-6">
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">INTEGRATIONS</h3>
+              <div className="space-y-1">
+                {integrations.map((integration) => {
+                  const Icon = integration.icon
+                  return (
+                    <button
+                      key={integration.id}
+                      onClick={() => setActiveTab(integration.id)}
+                      className="sidebar-item w-full"
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{integration.label}</span>
+                    </button>
+                  )
+                })}
+                <button className="sidebar-item w-full text-gray-500">
+                  <Plus className="w-4 h-4" />
+                  <span>Add new plugin</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Teams Section */}
+            <div className="mb-8">
+              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">TEAMS</h3>
+              <div className="space-y-1">
+                {teams.map((team) => (
+                  <button
+                    key={team.id}
+                    onClick={() => setActiveTab(team.id)}
+                    className="sidebar-item w-full"
+                  >
+                    <div className="w-2 h-2 bg-black rounded-full"></div>
+                    <span>{team.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Settings */}
+            <button
+              onClick={() => setActiveTab('settings')}
+              className={`sidebar-item w-full ${activeTab === 'settings' ? 'active' : ''}`}
+            >
+              <Settings className="w-5 h-5" />
+              <span>Settings</span>
+            </button>
+
+            {/* Footer */}
+            <div className="absolute bottom-6 left-6">
+              <button className="flex items-center space-x-2 text-gray-500 hover:text-black transition-colors">
+                <span className="text-sm">Visit site</span>
+                <TrendingUp className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </nav>

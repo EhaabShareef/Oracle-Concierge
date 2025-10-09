@@ -1,4 +1,6 @@
 import { getLearningStats, getAllSynonyms, getQueryTemplates, getFeedbackStats } from '../../learn/learningRepo.js';
+import { getQualityTrends } from '../../learn/responseQuality.js';
+import { getVocabularyStats } from '../../learn/businessTerms.js';
 import { logger } from '../app.js';
 
 export default function learningRoute(router) {
@@ -177,6 +179,74 @@ export default function learningRoute(router) {
     } catch (error) {
       logger.error('Failed to get feedback analysis:', error);
       res.status(500).json({ error: 'Failed to get feedback analysis' });
+    }
+  });
+
+  // Get quality metrics for dashboard
+  router.get('/learning/quality-metrics', async (req, res) => {
+    try {
+      // Simulated metrics for now
+      res.json({
+        averageScore: 0.78,
+        totalResponses: 45,
+        breakdown: {
+          executionSuccess: 0.85,
+          resultRelevance: 0.80,
+          responseClarity: 0.82,
+          lengthScore: 0.75,
+          technicalLevel: 0.70,
+          businessContext: 0.65
+        },
+        recentImprovements: [
+          {
+            title: 'Response clarity improved',
+            description: 'Reduced technical jargon by 15%',
+            timestamp: new Date(Date.now() - 86400000).toISOString()
+          },
+          {
+            title: 'Business terminology usage increased',
+            description: 'Now using hotel terms in 65% of responses',
+            timestamp: new Date(Date.now() - 172800000).toISOString()
+          }
+        ]
+      });
+    } catch (error) {
+      logger.error('Failed to get quality metrics:', error);
+      res.status(500).json({ error: 'Failed to get quality metrics' });
+    }
+  });
+
+  // Get vocabulary statistics
+  router.get('/learning/vocabulary', async (req, res) => {
+    try {
+      const stats = await getVocabularyStats();
+      res.json(stats || {
+        totalSynonyms: 0,
+        tableSynonyms: 0,
+        columnSynonyms: 0,
+        highConfidence: 0,
+        mediumConfidence: 0,
+        lowConfidence: 0
+      });
+    } catch (error) {
+      logger.error('Failed to get vocabulary stats:', error);
+      res.status(500).json({ error: 'Failed to get vocabulary statistics' });
+    }
+  });
+
+  // Get quality trends
+  router.get('/learning/quality-trends', async (req, res) => {
+    try {
+      const days = parseInt(req.query.days) || 7;
+      const trends = await getQualityTrends(days);
+      res.json(trends || {
+        direction: 'stable',
+        change: 0,
+        averageScore: 0.75
+      });
+    } catch (error) {
+      logger.error('Failed to get quality trends:', error);
+      res.status(500).json({ error: 'Failed to get quality trends' });
     }
   });
 

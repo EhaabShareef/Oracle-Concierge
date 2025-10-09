@@ -5,23 +5,27 @@ A modern, AI-powered database intelligence platform that transforms how you inte
 ## 🌟 **Key Features**
 
 ### **🤖 AI-Powered Chat Interface**
+
 - **Natural Language Queries**: Ask questions in plain English
 - **Dual Mode**: Switch between traditional and AI-powered responses
 - **Real-time Learning**: Continuously improves from user interactions
 - **Context-Aware**: Understands your specific database schema and relationships
 
 ### **📊 Comprehensive Analytics**
+
 - **Learning Dashboard**: Track AI improvements and synonym learning
 - **Performance Metrics**: Monitor query times and token usage
 - **Connection Monitoring**: Real-time health checks for all services
 - **Cache Management**: Schema cache statistics and refresh capabilities
 
 ### **📚 Knowledge Base**
+
 - **Document Corpus**: Browse and search your 3,342 database documentation files
 - **Schema Browser**: Visual exploration of tables, columns, and relationships
 - **RAG Integration**: Retrieval-Augmented Generation for enhanced context
 
 ### **🔧 Advanced Tools**
+
 - **Visual Query Builder**: Drag-and-drop SQL construction
 - **Connection Testing**: Monitor Oracle, PostgreSQL, MySQL, and LLM services
 - **Migration Support**: Built-in database schema management
@@ -30,20 +34,24 @@ A modern, AI-powered database intelligence platform that transforms how you inte
 ## 🚀 **Quick Start**
 
 ### **Prerequisites**
+
 - **Node.js 18+** (recommended 20+)
 - **Oracle Instant Client** (needed by `oracledb`)
 - **PostgreSQL 12+** or **MySQL 8+** (for cache storage)
 - **Ollama** (for AI-powered features, optional)
 
 ### **1. Install Dependencies**
+
 ```bash
 npm install
 ```
 
 ### **2. Environment Setup**
+
 Copy `.env.example` to `.env` and configure:
 
 **Oracle Database Connection:**
+
 ```env
 ORACLE_HOST=localhost
 ORACLE_PORT=1521
@@ -53,6 +61,7 @@ ORACLE_PASSWORD=your_oracle_password
 ```
 
 **Cache Database (PostgreSQL recommended):**
+
 ```env
 DATABASE_TYPE=postgres
 POSTGRES_HOST=localhost
@@ -63,6 +72,7 @@ POSTGRES_DATABASE=query_concierge_cache
 ```
 
 **AI Features (Optional):**
+
 ```env
 RAG_ENABLED=true
 LLM_PROVIDER=ollama
@@ -73,12 +83,14 @@ LLM_MODEL=llama3.1:8b
 ### **3. Database Setup**
 
 **Using Migrations (Recommended):**
+
 ```bash
 npm run migrate:setup    # Create database (PostgreSQL only)
 npm run migrate          # Create all tables
 ```
 
 **Manual Setup (Alternative):**
+
 ```bash
 # PostgreSQL
 createdb query_concierge_cache
@@ -89,6 +101,7 @@ mysql -u root -p < sql/mysql_schema.sql
 ```
 
 ### **4. Build and Start**
+
 ```bash
 # Build the React UI
 npm run build:ui
@@ -98,6 +111,7 @@ npm start
 ```
 
 ### **5. Access the Application**
+
 - **Web UI**: Visit `http://localhost:8080`
 - **API**: POST to `/api/ask` or `/api/chat-llm`
 
@@ -106,12 +120,14 @@ npm start
 Try these natural language queries:
 
 **Schema Exploration:**
+
 - "What tables contain customer information?"
 - "Show me columns in the reservations table"
 - "Find all tables related to payments"
 - "Which table has guest_id column?"
 
 **Data Queries:**
+
 - "Show me bookings where status=confirmed order by created_at desc limit 100"
 - "Find reservations with guest name like ali%"
 - "List all active reservations for today"
@@ -120,11 +136,13 @@ Try these natural language queries:
 ## 📡 **API Endpoints**
 
 ### **Core Endpoints**
+
 - `POST /api/ask` - Traditional natural language queries
 - `POST /api/chat-llm` - AI-powered queries with LLM integration
 - `POST /api/feedback` - Provide feedback for learning
 
 ### **Management Endpoints**
+
 - `GET /api/cache/status` - Cache statistics and health
 - `POST /api/cache/reload` - Refresh schema cache
 - `GET /api/knowledge/stats` - Document corpus statistics
@@ -132,6 +150,7 @@ Try these natural language queries:
 - `GET /api/connections/status` - Service connection status
 
 ### **Development Endpoints**
+
 - `GET /health` - Health check
 - `GET /api/tables` - List all cached tables
 - `GET /api/columns` - List columns (optionally filtered by table)
@@ -148,6 +167,7 @@ Try these natural language queries:
 ## 🛠️ **Development**
 
 ### **Development Mode**
+
 ```bash
 # Terminal 1: Start the backend server with hot reload
 npm run dev
@@ -157,6 +177,7 @@ npm run dev:ui
 ```
 
 ### **Available Scripts**
+
 ```bash
 npm start              # Start production server
 npm run dev            # Start development server with hot reload
@@ -166,6 +187,7 @@ npm run reload-cache   # Refresh Oracle schema cache
 ```
 
 ### **Database Migrations**
+
 ```bash
 npm run migrate:setup    # Create database (PostgreSQL only)
 npm run migrate          # Run all pending migrations
@@ -175,6 +197,7 @@ npm run migrate:fresh    # Drop all tables and re-run migrations
 ```
 
 ### **Testing**
+
 ```bash
 # Run chatbot functionality tests
 node scripts/tests/test-chatbot.js
@@ -188,7 +211,7 @@ node scripts/debug/check-schema.js
 
 ## 📁 **Project Structure**
 
-```
+```txt
 query-concierge/
 ├── src/
 │   ├── frontend/          # React UI components and pages
@@ -219,6 +242,7 @@ Query Concierge features an advanced learning system that:
 ## 🎉 **Ready to Use!**
 
 Your Query Concierge system now includes:
+
 - ✅ Modern React UI with comprehensive navigation
 - ✅ AI-powered chat with LLM integration
 - ✅ Real-time learning analytics and insights

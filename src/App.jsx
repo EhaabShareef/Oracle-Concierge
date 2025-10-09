@@ -7,6 +7,8 @@ import CachePage from './frontend/pages/CachePage'
 import KnowledgeBasePage from './frontend/pages/KnowledgeBasePage'
 import LearningPage from './frontend/pages/LearningPage'
 import ConnectionStatusPage from './frontend/pages/ConnectionStatusPage'
+import DocumentationLearningPage from './frontend/pages/DocumentationLearningPage'
+import QualityDashboardPage from './frontend/pages/QualityDashboardPage'
 import QueryBuilder from './frontend/components/QueryBuilder'
 import Connections from './frontend/components/Connections'
 import SettingsPage from './frontend/components/Settings'
@@ -64,6 +66,10 @@ const App = () => {
         return <KnowledgeBasePage />
       case 'learning':
         return <LearningPage stats={learningStats} />
+      case 'documentation-learning':
+        return <DocumentationLearningPage />
+      case 'quality-dashboard':
+        return <QualityDashboardPage />
       case 'connection-status':
         return <ConnectionStatusPage />
       case 'settings':

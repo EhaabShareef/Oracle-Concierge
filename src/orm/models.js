@@ -3,7 +3,7 @@ import { orm } from './index.js';
 /**
  * Base Model class
  */
-class BaseModel {
+export class BaseModel {
   constructor(tableName) {
     this.tableName = tableName;
     this.orm = orm;

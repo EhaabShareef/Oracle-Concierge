@@ -10,6 +10,8 @@ import cacheRoute from './routes/cache.js';
 import settingsRoute from './routes/settings.js';
 import chatLLMRoute from './routes/chatLLM.js';
 import knowledgeRoute from './routes/knowledge.js';
+import operaDocsRoute from './routes/operaDocs.js';
+import chatSessionsRoute from './routes/chatSessions.js';
 
 const logger = pino({ 
   level: cfg.env === 'development' ? 'debug' : 'info',
@@ -66,6 +68,12 @@ app.use('/api', chatLLMRoute);
 
 // Knowledge routes
 app.use('/api/knowledge', knowledgeRoute);
+
+// OPERA documentation routes
+app.use('/api', operaDocsRoute);
+
+// Chat sessions routes
+app.use('/api', chatSessionsRoute);
 
 // Static files (for the React UI)
 app.use(express.static('dist'));

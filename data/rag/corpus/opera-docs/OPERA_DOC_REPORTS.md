@@ -54,4 +54,3 @@ Cashiering → Reports → 1099 Reporting
 ## Notes
 
 Run a preview before final submission to verify payees and amounts.
-

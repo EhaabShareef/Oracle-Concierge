@@ -3,7 +3,7 @@ import { cfg } from '../config/index.js';
 import { models } from '../orm/models.js';
 import { buildCorpus } from '../training/buildCorpus.js';
 import { embedCorpus } from '../training/embedCorpus.js';
-import { refreshCorpusIndex } from '../rag/retrieval.js';
+import { refreshCorpusIndex } from '../rag/retrievalStructured.js';
 import { loadCacheToMemory } from '../cache/cacheService.js';
 
 /**

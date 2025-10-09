@@ -121,9 +121,27 @@ async function getFileBasedContextChunks(queryText, limit) {
       return [];
     }
     
-    // Read all markdown files
-    const files = await fs.readdir(corpusDir);
-    const markdownFiles = files.filter(file => file.endsWith('.md') && file !== 'README.md');
+    // Read all markdown files from main directory and opera-docs subdirectory
+    const allFiles = [];
+    
+    // Main corpus directory
+    const mainFiles = await fs.readdir(corpusDir);
+    const mainMarkdownFiles = mainFiles.filter(file => file.endsWith('.md') && file !== 'README.md');
+    allFiles.push(...mainMarkdownFiles.map(file => ({ file, dir: corpusDir })));
+    
+    // opera-docs subdirectory
+    const operaDocsDir = path.join(corpusDir, 'opera-docs');
+    try {
+      await fs.access(operaDocsDir);
+      const operaFiles = await fs.readdir(operaDocsDir);
+      const operaMarkdownFiles = operaFiles.filter(file => file.endsWith('.md'));
+      allFiles.push(...operaMarkdownFiles.map(file => ({ file, dir: operaDocsDir })));
+      logger.debug(`RAG: Including ${operaMarkdownFiles.length} OPERA documentation files`);
+    } catch {
+      logger.debug('RAG: opera-docs subdirectory not found, skipping');
+    }
+    
+    const markdownFiles = allFiles;
     
     if (markdownFiles.length === 0) {
       logger.warn('RAG: No markdown files found in corpus');
@@ -133,31 +151,39 @@ async function getFileBasedContextChunks(queryText, limit) {
     // Simple text-based matching with priority boosting
     const matches = [];
     
-    for (const file of markdownFiles) {
+    for (const fileInfo of markdownFiles) {
       try {
-        const filePath = path.join(corpusDir, file);
+        const filePath = path.join(fileInfo.dir, fileInfo.file);
         const content = await fs.readFile(filePath, 'utf8');
         
         const baseScore = calculateTextSimilarity(queryText, content);
         
         if (baseScore > 0.1) { // Basic threshold
           // Extract table name from filename for priority check
-          const tableName = file.replace('.md', '').split('__')[1]; // Remove schema prefix
-          const priorityBoost = isOperationalTable(tableName) ? 0.3 : 0; // Boost operational tables
+          const tableName = fileInfo.file.replace('.md', '').split('__')[1]; // Remove schema prefix
+          const isOperaDoc = fileInfo.dir.includes('opera-docs');
+          
+          // Boost OPERA documentation files significantly
+          let priorityBoost = 0;
+          if (isOperaDoc) {
+            priorityBoost = 0.5; // High boost for OPERA docs
+          } else if (isOperationalTable(tableName)) {
+            priorityBoost = 0.3; // Medium boost for operational tables
+          }
           
           const finalScore = Math.min(baseScore + priorityBoost, 1.0); // Cap at 1.0
           
           matches.push({
-            docId: file.replace('.md', ''),
+            docId: fileInfo.file.replace('.md', ''),
             title: extractTitle(content),
             body: content,
             score: finalScore,
-            source: 'file',
-            priority: isOperationalTable(tableName) ? 'operational' : 'normal'
+            source: isOperaDoc ? 'opera-docs' : 'file',
+            priority: isOperaDoc ? 'opera-docs' : (isOperationalTable(tableName) ? 'operational' : 'normal')
           });
         }
       } catch (error) {
-        logger.warn(`RAG: Error reading file ${file}:`, error.message);
+        logger.warn(`RAG: Error reading file ${fileInfo.file}:`, error.message);
       }
     }
     
@@ -241,26 +267,31 @@ export async function getOperationalContext(queryText, limit = 5) {
   try {
     const chunks = await getContextChunks(queryText, limit * 2); // Get more to filter
     
-    // Prioritize operational tables
+    // Prioritize OPERA documentation first, then operational tables
+    const operaDocChunks = chunks.filter(chunk => 
+      chunk.priority === 'opera-docs' || chunk.source === 'opera-docs'
+    );
+    
     const operationalChunks = chunks.filter(chunk => 
-      chunk.priority === 'operational' || 
-      chunk.title.includes('🔴') || 
-      chunk.title.includes('🟡')
+      chunk.priority === 'operational' && 
+      chunk.priority !== 'opera-docs' &&
+      chunk.source !== 'opera-docs'
     );
     
     const normalChunks = chunks.filter(chunk => 
       chunk.priority !== 'operational' && 
-      !chunk.title.includes('🔴') && 
-      !chunk.title.includes('🟡')
+      chunk.priority !== 'opera-docs' &&
+      chunk.source !== 'opera-docs'
     );
     
-    // Return operational chunks first, then normal chunks
+    // Return OPERA docs first, then operational chunks, then normal chunks
     const prioritizedChunks = [
-      ...operationalChunks.slice(0, Math.ceil(limit * 0.7)), // 70% operational
-      ...normalChunks.slice(0, Math.floor(limit * 0.3))      // 30% normal
+      ...operaDocChunks.slice(0, Math.ceil(limit * 0.5)),      // 50% OPERA docs
+      ...operationalChunks.slice(0, Math.ceil(limit * 0.3)),   // 30% operational
+      ...normalChunks.slice(0, Math.floor(limit * 0.2))        // 20% normal
     ];
     
-    logger.debug(`RAG: Returning ${prioritizedChunks.length} prioritized chunks (${operationalChunks.length} operational)`);
+    logger.debug(`RAG: Returning ${prioritizedChunks.length} prioritized chunks (${operaDocChunks.length} OPERA docs, ${operationalChunks.length} operational)`);
     
     return prioritizedChunks.slice(0, limit);
     

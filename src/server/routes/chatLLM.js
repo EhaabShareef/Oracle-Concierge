@@ -2,7 +2,7 @@ import express from 'express';
 import { cfg } from '../../config/index.js';
 import { callLLM, checkLLMAvailability } from '../../rag/llmClient.js';
 import { processAgenticQuery } from '../../rag/agenticLLM.js';
-import { getContextChunks, getOperationalContext } from '../../rag/retrieval.js';
+import { getContextChunks, getOperationalContext } from '../../rag/retrievalStructured.js';
 import { 
   schemaSearch, 
   planSQL, 
@@ -18,6 +18,7 @@ import { assessResponseQuality } from '../../learn/responseQuality.js';
 import { learnFromSuccessfulQuery } from '../../learn/businessTerms.js';
 import { chatSessions } from '../../orm/chatSessions.js';
 import { checkAndSummarizeIfNeeded, getSessionContextWithSummary, buildContextForPrompt } from '../../learn/contextSummarization.js';
+import { models } from '../../orm/models.js';
 import { logger } from '../app.js';
 
 const router = express.Router();

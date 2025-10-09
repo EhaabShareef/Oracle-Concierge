@@ -1,6 +1,6 @@
 import fetch from 'node-fetch';
 import { cfg } from '../config/index.js';
-import { getOperationalContext } from './retrieval.js';
+import { getOperationalContext } from './retrievalStructured.js';
 import { logger } from '../server/app.js';
 
 /**
@@ -434,7 +434,7 @@ export async function embedText(text) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             model: cfg.llm.embedModel,
-            input: text
+            prompt: text  // Ollama uses 'prompt' not 'input'
           })
         });
         break;

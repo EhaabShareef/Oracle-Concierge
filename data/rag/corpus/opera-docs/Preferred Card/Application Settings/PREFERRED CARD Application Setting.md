@@ -1,0 +1,102 @@
+# PREFERRED CARD Application Setting
+
+**Topic**: Preferred Card
+**Category**: Application Settings
+**Source**: Preferred Card\Application Settings\PREFERRED CARD Application Setting.md
+**Generated**: 2025-10-09T10:55:24.210Z
+
+---
+
+## RAG Configuration
+
+- **Priority**: Highest (1.0) - OPERA Documentation
+- **Search Methods**: File-based + Vector search
+- **Category**: OPERA User Guide
+- **Topic**: Preferred Card
+
+---
+
+## Documentation Content
+
+# PREFERRED CARD Application Setting
+
+**Source URL:** https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/mem_pref_card_param_25730.htm
+
+---
+
+## Summary
+Provide a concise 2–5 sentence summary of the topic here.
+
+## Behavior
+List the key behaviors, constraints, or side effects.
+
+## Navigation
+Document the in-app path.
+
+## Dependencies
+List feature flags, modes, licenses, or permissions.
+
+## Keywords
+Add short, comma-separated terms.
+
+## Notes
+Add caveats, rollout tips, and warnings.
+
+---
+
+## Extracted Text (for reference)
+PREFERRED CARD Application Setting
+
+Group.  MEMBERSHIP
+
+Type.  Parameter
+
+Application.
+
+PMS
+
+ORS/OCIS
+
+Description.  Allow member to choose one preferred card.
+
+Internal Name.  MEM_PREF_CARD
+
+Property Determination.
+
+Activation / Inactivation Rules. 
+
+<none>
+
+Available Values.
+
+Y (Yes)
+
+N (No)
+
+Add On Licenses/Country Specifics.
+
+<none>
+
+Other Application Settings.
+
+When this parameter is active, Front Desk>Preferred membership Selection becomes available.
+
+Affected Areas
+
+Menus / Screens / Fields.
+
+Reservation screen
+
+Memberships screen
+
+Reports & Report Forms.
+
+<none>
+
+Permissions.
+
+<none>
+
+Notes.
+
+<none>

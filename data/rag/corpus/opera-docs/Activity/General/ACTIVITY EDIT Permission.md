@@ -1,0 +1,58 @@
+# ACTIVITY EDIT Permission
+
+**Topic**: Activity
+**Category**: General
+**Source**: Activity\General\ACTIVITY EDIT Permission.md
+**Generated**: 2025-10-09T10:55:13.704Z
+
+---
+
+## RAG Configuration
+
+- **Priority**: Highest (1.0) - OPERA Documentation
+- **Search Methods**: File-based + Vector search
+- **Category**: OPERA User Guide
+- **Topic**: Activity
+
+---
+
+## Documentation Content
+
+# ACTIVITY EDIT Permission
+
+**Source URL:** https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/activity_edit_perm.htm
+
+---
+
+## Summary
+Provide a concise 2–5 sentence summary of the topic here.
+
+## Behavior
+List the key behaviors, constraints, or side effects.
+
+## Navigation
+Document the in-app path.
+
+## Dependencies
+List feature flags, modes, licenses, or permissions.
+
+## Keywords
+Add short, comma-separated terms.
+
+## Notes
+Add caveats, rollout tips, and warnings.
+
+---
+
+## Extracted Text (for reference)
+ACTIVITY EDIT Permission
+
+Permission Group. Activity.
+
+Description. Edit the activity and information pertaining to it.
+
+Display Name. ACTIVITY EDIT
+
+Application Used In. Sales & Catering
+
+Path. Customer Management>Activities>Edit

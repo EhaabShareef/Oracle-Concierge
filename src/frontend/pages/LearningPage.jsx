@@ -49,36 +49,38 @@ const LearningPage = () => {
     const strokeDashoffset = circumference - (progress / total) * circumference;
 
     return (
-      <div className="progress-circle" style={{ width: size, height: size }}>
-        <svg width={size} height={size}>
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={size / 2 - 5}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="text-gray-200"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={size / 2 - 5}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeDasharray={strokeDasharray}
-            strokeDashoffset={strokeDashoffset}
-            className={`text-${color}`}
-            strokeLinecap="round"
-          />
-        </svg>
-        <div className="progress-text">
-          <div className="text-center">
-            <div className="text-lg font-bold">{progress}</div>
-            <div className="text-xs text-gray-500">{label}</div>
+      <div className="flex flex-col items-center">
+        <div className="progress-circle" style={{ width: size, height: size }}>
+          <svg width={size} height={size}>
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={size / 2 - 5}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="text-gray-200"
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={size / 2 - 5}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeDasharray={strokeDasharray}
+              strokeDashoffset={strokeDashoffset}
+              className={`text-${color}`}
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="progress-text">
+            <div className="text-center">
+              <div className="text-lg font-bold text-white">{progress}</div>
+            </div>
           </div>
         </div>
+        <div className="text-xs text-gray-500 mt-2">{label}</div>
       </div>
     )
   }
@@ -134,8 +136,8 @@ const LearningPage = () => {
 
       {/* Bento Grid */}
       <div className="bento-grid">
-        {/* Learning Overview - Large Dark Card */}
-        <div className="glass-card-dark p-6 col-span-2 row-span-2 min-h-[400px]">
+        {/* Learning Overview - Compact Dark Card */}
+        <div className="bg-neutral-800 p-6 col-span-2 row-span-1 rounded-lg">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-xl font-semibold text-white">Learning Overview</h2>
             <div className="flex items-center space-x-2">
@@ -148,21 +150,21 @@ const LearningPage = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 gap-12 mb-12">
+          <div className="grid grid-cols-2 gap-8 mb-6">
             <div className="flex flex-col justify-center">
-              <div className="text-5xl font-bold text-white mb-2">{mockData.totalQueries}</div>
+              <div className="text-3xl font-bold text-white mb-1">{mockData.totalQueries}</div>
               <div className="text-sm text-white/70">Total queries processed</div>
             </div>
             <div className="flex flex-col justify-center">
-              <div className="text-5xl font-bold text-white mb-2">{mockData.successfulQueries}</div>
+              <div className="text-3xl font-bold text-white mb-1">{mockData.successfulQueries}</div>
               <div className="text-sm text-white/70">Successful responses</div>
             </div>
           </div>
 
-          <div className="flex items-center justify-center space-x-12">
-            <ProgressCircle progress={mockData.learningRate} total={100} label="Learning" size={100} color="white" />
-            <ProgressCircle progress={mockData.patternRecognition} total={100} label="Patterns" size={100} color="white" />
-            <ProgressCircle progress={mockData.contextAccuracy} total={100} label="Context" size={100} color="white" />
+          <div className="flex items-center justify-between w-full">
+            <ProgressCircle progress={mockData.learningRate} total={100} label="Learning" size={80} color="white" />
+            <ProgressCircle progress={mockData.patternRecognition} total={100} label="Patterns" size={80} color="white" />
+            <ProgressCircle progress={mockData.contextAccuracy} total={100} label="Context" size={80} color="white" />
           </div>
         </div>
 

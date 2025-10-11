@@ -1,6 +1,6 @@
 {
-  "name": "query-concierge",
-  "version": "1.0.0",
+  "name": "oracle-concierge",
+  "version": "12.1.0",
   "description": "A lightweight \"chat with your schema & data\" bot that understands table/column names and relationships, builds safe SQL queries, and learns over time.",
   "main": "index.js",
   "type": "module",

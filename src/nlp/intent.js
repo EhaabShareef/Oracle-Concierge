@@ -1,6 +1,28 @@
 export function detectIntent(text) {
   const s = text.toLowerCase().trim();
 
+  // OPERA-specific business terms
+  const operaTerms = {
+    reservations: ['reservation', 'booking', 'bookings', 'resv', 'res', 'guest reservation'],
+    guests: ['guest', 'guests', 'profile', 'profiles', 'customer', 'customers'],
+    rooms: ['room', 'rooms', 'room type', 'roomtype', 'accommodation'],
+    checkin: ['check in', 'checkin', 'arrival', 'arrivals', 'check-in'],
+    checkout: ['check out', 'checkout', 'departure', 'departures', 'check-out'],
+    folio: ['folio', 'bill', 'billing', 'invoice', 'payment'],
+    rates: ['rate', 'rates', 'pricing', 'price', 'tariff'],
+    blocks: ['block', 'blocks', 'group', 'groups', 'corporate'],
+    activities: ['activity', 'activities', 'event', 'events', 'meeting']
+  };
+
+  // OPERA business intent detection
+  for (const [category, terms] of Object.entries(operaTerms)) {
+    for (const term of terms) {
+      if (s.includes(term)) {
+        return { kind: 'run_select', businessCategory: category, businessTerm: term };
+      }
+    }
+  }
+
   // "columns in/of/for table" and variants like "show columns for", "what columns are in"
   const colMatch = s.match(/^(?:columns?|show\s+columns?|what\s+columns(?:\s+are)?)\s+(?:in|of|for)\s+(.+)/i);
   if (colMatch) {
@@ -22,6 +44,26 @@ export function detectIntent(text) {
   // "list tables" or "show tables" (+ variants: show me all tables, what tables are available)
   if (/^(?:list|show)(?:\s+me)?(?:\s+all)?\s+tables?/.test(s) || /what\s+tables\s+are\s+(available|there)/.test(s)) {
     return { kind: 'find_table' };
+  }
+  
+  // How-to questions (OPERA operations)
+  if (/^(how\s+do\s+i|how\s+to|how\s+can\s+i|how\s+should\s+i)/.test(s)) {
+    return { kind: 'operational_help', query: s };
+  }
+  
+  // Configuration/setup questions
+  if (/(configure|setup|setting|config|application setting)/.test(s)) {
+    return { kind: 'configuration_help', query: s };
+  }
+  
+  // Report-related queries
+  if (/(report|reports|reporting|generate|export)/.test(s)) {
+    return { kind: 'reporting_help', query: s };
+  }
+  
+  // Permission-related queries
+  if (/(permission|permissions|access|security|user|role)/.test(s)) {
+    return { kind: 'permission_help', query: s };
   }
   
   // Queries mentioning joins, relations, or "with"

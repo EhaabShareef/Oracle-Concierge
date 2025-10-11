@@ -71,8 +71,7 @@ CREATE TABLE IF NOT EXISTS rag.query_logs (
     ip_address INET,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     
-    -- Index for query analysis
-    INDEX query_logs_created_at_idx ON rag.query_logs (created_at)
+    -- Index for query analysis will be created separately
 );
 
 -- Feedback table for improving search quality
@@ -89,6 +88,9 @@ CREATE TABLE IF NOT EXISTS rag.feedback (
 -- Index for feedback analysis
 CREATE INDEX IF NOT EXISTS feedback_query_log_idx ON rag.feedback (query_log_id);
 CREATE INDEX IF NOT EXISTS feedback_document_idx ON rag.feedback (document_id);
+
+-- Index for query analysis
+CREATE INDEX IF NOT EXISTS query_logs_created_at_idx ON rag.query_logs (created_at);
 
 -- Statistics view for monitoring
 CREATE OR REPLACE VIEW rag.stats AS

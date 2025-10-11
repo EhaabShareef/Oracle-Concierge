@@ -1,6 +1,7 @@
 import express from 'express';
 import { ingestOperaDocumentation, getIngestionStatus } from '../../training/operaDocIngestion.js';
 import { ingestFromTextFiles, getManualIngestionStatus } from '../../training/manualDocIngestion.js';
+import { startEnhancedIngestion, getIngestionStatus as getEnhancedStatus, resetIngestionState } from '../../training/enhancedOperaDocsIngestion.js';
 import { logger } from '../app.js';
 
 const router = express.Router();
@@ -76,45 +77,68 @@ router.get('/opera-docs/stats', async (req, res) => {
 });
 
 /**
- * Get manual ingestion status
+ * Get enhanced manual ingestion status
  */
 router.get('/opera-docs/manual/status', async (req, res) => {
   try {
-    const status = await getManualIngestionStatus();
+    const status = await getEnhancedStatus();
     res.json(status);
   } catch (error) {
-    logger.error('Error getting manual ingestion status:', error);
-    res.status(500).json({ error: 'Failed to get manual ingestion status', details: error.message });
+    logger.error('Error getting enhanced ingestion status:', error);
+    res.status(500).json({ error: 'Failed to get enhanced ingestion status', details: error.message });
   }
 });
 
 /**
- * Start manual documentation ingestion from text files
+ * Start enhanced manual documentation ingestion from OPERA docs
  */
 router.post('/opera-docs/manual/ingest', async (req, res) => {
   try {
-    logger.info('Starting manual documentation ingestion from text files...');
+    logger.info('Starting enhanced OPERA documentation ingestion...');
 
-    // Start ingestion in background
-    ingestFromTextFiles()
+    // Start enhanced ingestion in background
+    startEnhancedIngestion()
       .then(result => {
-        logger.info('Manual documentation ingestion completed:', result);
+        logger.info('Enhanced OPERA documentation ingestion completed:', result);
       })
       .catch(error => {
-        logger.error('Manual documentation ingestion failed:', error);
+        logger.error('Enhanced OPERA documentation ingestion failed:', error);
       });
 
     // Return immediately
     res.json({
       success: true,
-      message: 'Manual ingestion started in background',
-      inputDir: 'data/opera-docs-input/',
-      outputDir: 'data/rag/corpus/opera-docs/'
+      message: 'Enhanced OPERA docs ingestion started in background',
+      inputDir: 'data/opera-docs-input/_Grouped/',
+      outputDir: 'data/rag/corpus/opera-docs/',
+      features: [
+        'Real-time progress tracking',
+        'File-by-file processing',
+        'Embedding generation',
+        'Hierarchical organization',
+        'Progress persistence'
+      ]
     });
 
   } catch (error) {
-    logger.error('Error starting manual ingestion:', error);
-    res.status(500).json({ error: 'Failed to start manual ingestion', details: error.message });
+    logger.error('Error starting enhanced ingestion:', error);
+    res.status(500).json({ error: 'Failed to start enhanced ingestion', details: error.message });
+  }
+});
+
+/**
+ * Reset ingestion state
+ */
+router.post('/opera-docs/manual/reset', async (req, res) => {
+  try {
+    await resetIngestionState();
+    res.json({
+      success: true,
+      message: 'Ingestion state reset successfully'
+    });
+  } catch (error) {
+    logger.error('Error resetting ingestion state:', error);
+    res.status(500).json({ error: 'Failed to reset ingestion state', details: error.message });
   }
 });
 

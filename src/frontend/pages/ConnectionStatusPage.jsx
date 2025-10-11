@@ -69,13 +69,13 @@ const ConnectionStatusPage = () => {
   const checkOracleConnection = async () => {
     const start = Date.now()
     try {
-      const response = await fetch('/api/connections/oracle')
+      const response = await fetch('/api/connections/oracle/test', { method: 'POST' })
       const data = await response.json()
       return {
-        status: data.connected ? 'connected' : 'error',
-        latency: Date.now() - start,
+        status: data.status === 'connected' ? 'connected' : 'error',
+        latency: data.latency || (Date.now() - start),
         lastCheck: new Date().toISOString(),
-        error: data.connected ? null : data.error
+        error: data.status === 'connected' ? null : data.error
       }
     } catch (error) {
       return {
@@ -90,13 +90,13 @@ const ConnectionStatusPage = () => {
   const checkPostgresConnection = async () => {
     const start = Date.now()
     try {
-      const response = await fetch('/api/connections/postgres')
+      const response = await fetch('/api/connections/postgres/test', { method: 'POST' })
       const data = await response.json()
       return {
-        status: data.connected ? 'connected' : 'error',
-        latency: Date.now() - start,
+        status: data.status === 'connected' ? 'connected' : 'error',
+        latency: data.latency || (Date.now() - start),
         lastCheck: new Date().toISOString(),
-        error: data.connected ? null : data.error
+        error: data.status === 'connected' ? null : data.error
       }
     } catch (error) {
       return {
@@ -111,13 +111,13 @@ const ConnectionStatusPage = () => {
   const checkMysqlConnection = async () => {
     const start = Date.now()
     try {
-      const response = await fetch('/api/connections/mysql')
+      const response = await fetch('/api/connections/mysql/test', { method: 'POST' })
       const data = await response.json()
       return {
-        status: data.connected ? 'connected' : 'error',
-        latency: Date.now() - start,
+        status: data.status === 'connected' ? 'connected' : 'error',
+        latency: data.latency || (Date.now() - start),
         lastCheck: new Date().toISOString(),
-        error: data.connected ? null : data.error
+        error: data.status === 'connected' ? null : data.error
       }
     } catch (error) {
       return {
@@ -132,13 +132,13 @@ const ConnectionStatusPage = () => {
   const checkLLMConnection = async () => {
     const start = Date.now()
     try {
-      const response = await fetch('/api/connections/llm')
+      const response = await fetch('/api/connections/llm/test', { method: 'POST' })
       const data = await response.json()
       return {
-        status: data.connected ? 'connected' : 'error',
-        latency: Date.now() - start,
+        status: data.status === 'connected' ? 'connected' : 'error',
+        latency: data.latency || (Date.now() - start),
         lastCheck: new Date().toISOString(),
-        error: data.connected ? null : data.error
+        error: data.status === 'connected' ? null : data.error
       }
     } catch (error) {
       return {
@@ -182,54 +182,74 @@ const ConnectionStatusPage = () => {
     const strokeDashoffset = circumference - (progress / total) * circumference;
 
     return (
-      <div className="progress-circle" style={{ width: size, height: size }}>
-        <svg width={size} height={size}>
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={size / 2 - 5}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="text-gray-200"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={size / 2 - 5}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeDasharray={strokeDasharray}
-            strokeDashoffset={strokeDashoffset}
-            className={`text-${color}`}
-            strokeLinecap="round"
-          />
-        </svg>
-        <div className="progress-text">
-          <div className="text-center">
-            <div className="text-lg font-bold">{progress}%</div>
-            <div className="text-xs text-gray-500">{label}</div>
+      <div className="flex flex-col items-center">
+        <div className="progress-circle" style={{ width: size, height: size }}>
+          <svg width={size} height={size}>
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={size / 2 - 5}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="text-gray-200"
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={size / 2 - 5}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeDasharray={strokeDasharray}
+              strokeDashoffset={strokeDashoffset}
+              className={`text-${color}`}
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="progress-text">
+            <div className="text-center">
+              <div className="text-lg font-bold text-white">{progress}%</div>
+            </div>
           </div>
         </div>
+        <div className="text-xs text-gray-500 mt-2">{label}</div>
       </div>
     )
   }
 
-  const mockData = {
-    totalConnections: 4,
-    activeConnections: 3,
-    averageLatency: 45,
-    uptime: 99.8,
-    lastCheck: "2 minutes ago",
-    connectionHealth: 87,
-    services: [
-      { name: "Oracle Database", status: "connected", latency: 32, uptime: "99.9%" },
-      { name: "PostgreSQL", status: "connected", latency: 28, uptime: "99.8%" },
-      { name: "MySQL", status: "error", latency: null, uptime: "95.2%" },
-      { name: "LLM Service", status: "connected", latency: 125, uptime: "98.7%" }
-    ]
+  // Calculate real metrics from connection data
+  const getRealMetrics = () => {
+    const connectionList = [
+      { name: "Oracle Database", ...connections.oracle },
+      { name: "PostgreSQL", ...connections.postgres },
+      { name: "MySQL", ...connections.mysql },
+      { name: "LLM Service", ...connections.llm }
+    ];
+    
+    const totalConnections = connectionList.length;
+    const activeConnections = connectionList.filter(conn => conn.status === 'connected').length;
+    const connectedLatencies = connectionList
+      .filter(conn => conn.status === 'connected' && conn.latency)
+      .map(conn => conn.latency);
+    const averageLatency = connectedLatencies.length > 0 
+      ? Math.round(connectedLatencies.reduce((a, b) => a + b, 0) / connectedLatencies.length)
+      : 0;
+    const connectionHealth = Math.round((activeConnections / totalConnections) * 100);
+    const uptime = connectionHealth; // Simplified uptime calculation
+    
+    return {
+      totalConnections,
+      activeConnections,
+      averageLatency,
+      uptime,
+      lastCheck: "Just now",
+      connectionHealth,
+      services: connectionList
+    };
   };
+
+  const realData = getRealMetrics();
 
   return (
     <div className="space-y-6">
@@ -259,8 +279,8 @@ const ConnectionStatusPage = () => {
 
       {/* Bento Grid */}
       <div className="bento-grid">
-        {/* Connection Overview - Large Dark Card */}
-        <div className="glass-card-dark p-6 col-span-2 row-span-2 min-h-[400px]">
+        {/* Connection Overview - Compact Dark Card */}
+        <div className="bg-neutral-800 p-6 col-span-2 row-span-1 rounded-lg">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-xl font-semibold text-white">Connection Overview</h2>
             <div className="flex items-center space-x-2">
@@ -273,21 +293,21 @@ const ConnectionStatusPage = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 gap-12 mb-12">
+          <div className="grid grid-cols-2 gap-8 mb-6">
             <div className="flex flex-col justify-center">
-              <div className="text-5xl font-bold text-white mb-2">{mockData.totalConnections}</div>
+              <div className="text-3xl font-bold text-white mb-1">{realData.totalConnections}</div>
               <div className="text-sm text-white/70">Total services monitored</div>
             </div>
             <div className="flex flex-col justify-center">
-              <div className="text-5xl font-bold text-white mb-2">{mockData.activeConnections}</div>
+              <div className="text-3xl font-bold text-white mb-1">{realData.activeConnections}</div>
               <div className="text-sm text-white/70">Services online</div>
             </div>
           </div>
 
-          <div className="flex items-center justify-center space-x-12">
-            <ProgressCircle progress={mockData.uptime * 10} total={1000} label="Uptime" size={100} color="white" />
-            <ProgressCircle progress={mockData.connectionHealth} total={100} label="Health" size={100} color="white" />
-            <ProgressCircle progress={Math.round((mockData.activeConnections / mockData.totalConnections) * 100)} total={100} label="Online" size={100} color="white" />
+          <div className="flex items-center justify-between w-full">
+            <ProgressCircle progress={realData.uptime * 10} total={1000} label="Uptime" size={80} color="white" />
+            <ProgressCircle progress={realData.connectionHealth} total={100} label="Health" size={80} color="white" />
+            <ProgressCircle progress={Math.round((realData.activeConnections / realData.totalConnections) * 100)} total={100} label="Online" size={80} color="white" />
           </div>
         </div>
 
@@ -316,29 +336,30 @@ const ConnectionStatusPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-4">
-            {mockData.services.map((service, index) => (
-              <div key={index} className="glass-card p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-2">
-                    {getStatusIcon(service.status)}
-                    <span className="font-medium text-sm">{service.name}</span>
-                  </div>
-                  <span className={`status-indicator ${getStatusColor(service.status)}`}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {realData.services.map((service, index) => (
+              <div key={index} className="glass-card p-4 flex flex-col min-h-[140px] max-w-full">
+                <div className="flex items-center space-x-2 mb-3">
+                  {getStatusIcon(service.status)}
+                  <span className="font-medium text-sm truncate">{service.name}</span>
+                </div>
+                
+                <div className="mb-4">
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(service.status)}`}>
                     {service.status}
                   </span>
                 </div>
                 
-                <div className="space-y-2">
+                <div className="space-y-2 flex-1">
                   {service.latency && (
-                    <div className="flex justify-between text-xs">
+                    <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Latency:</span>
                       <span className="font-medium">{service.latency}ms</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Uptime:</span>
-                    <span className="font-medium">{service.uptime}</span>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Last Check:</span>
+                    <span className="font-medium text-xs">{service.lastCheck ? new Date(service.lastCheck).toLocaleTimeString() : 'Never'}</span>
                   </div>
                 </div>
               </div>
@@ -366,28 +387,32 @@ const ConnectionStatusPage = () => {
             </div>
           </div>
 
-          <div className="h-32 relative">
-            <div className="absolute bottom-0 left-0 w-full h-full flex items-end justify-between">
-              {[65, 72, 68, 75, 82, 87, 89].map((value, index) => (
-                <div key={index} className="flex flex-col items-center space-y-2">
-                  <div className="flex flex-col space-y-1">
-                    <div 
-                      className="w-2 bg-green-500 rounded-t"
-                      style={{ height: `${(value / 100) * 80}px` }}
-                    ></div>
-                    <div 
-                      className="w-2 bg-blue-500 rounded-t"
-                      style={{ height: `${(Math.random() * 40 + 20)}px` }}
-                    ></div>
+          <div className="space-y-4">
+            <div className="h-32 relative">
+              <div className="absolute bottom-0 left-0 w-full h-full flex items-end justify-between">
+                {realData.services.filter(service => service.latency).map((service, index) => (
+                  <div key={index} className="flex flex-col items-center space-y-2">
+                    <div className="flex flex-col space-y-1">
+                      <div 
+                        className="w-2 bg-green-500 rounded-t"
+                        style={{ height: `${Math.min((service.latency / 200) * 80, 80)}px` }}
+                      ></div>
+                      <div 
+                        className="w-2 bg-blue-500 rounded-t"
+                        style={{ height: `${Math.min((service.latency / 200) * 60, 60)}px` }}
+                      ></div>
+                    </div>
+                    <div className="text-xs font-medium text-gray-600">
+                      {service.name.split(' ')[0]}
+                    </div>
                   </div>
-                  <div className="text-xs font-medium text-gray-600">
-                    {['M', 'T', 'W', 'T', 'F', 'S', 'S'][index]}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-            <div className="absolute top-4 right-4 text-sm font-medium text-green-600">
-              {mockData.averageLatency}ms avg
+            <div className="text-center">
+              <div className="text-sm font-medium text-green-600">
+                {realData.averageLatency}ms avg
+              </div>
             </div>
           </div>
         </div>
@@ -457,7 +482,7 @@ const ConnectionStatusPage = () => {
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Last Check:</span>
-              <span className="font-medium">{mockData.lastCheck}</span>
+              <span className="font-medium">{realData.lastCheck}</span>
             </div>
           </div>
         </div>

@@ -14,17 +14,17 @@ const Chat = ({ onLearningUpdate }) => {
   const messagesEndRef = useRef(null)
   const typewriterTimeoutRef = useRef(null)
 
-  // Mock data for dashboard cards
+  // OPERA Database Dashboard Stats
   const dashboardStats = {
-    totalQueries: 43,
-    activeProjects: 2,
-    projectsTotal: 28,
-    projectsInProgress: 14,
-    projectsCompleted: 11,
-    weeklyProgress: 24,
-    monthlyProgress: 20,
-    monthlyGoals: 4,
-    completedGoals: 1
+    totalQueries: 127,
+    activeConnections: 3,
+    tablesTotal: 156,
+    tablesAnalyzed: 89,
+    tablesCached: 67,
+    weeklyQueries: 45,
+    monthlyQueries: 127,
+    monthlyGoals: 5,
+    completedGoals: 3
   }
 
   useEffect(() => {
@@ -34,8 +34,8 @@ const Chat = ({ onLearningUpdate }) => {
         id: 'welcome-' + Date.now(),
         type: 'bot',
         content: useLLM 
-          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
-          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+          ? 'Hello! I\'m your AI-powered Oracle Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
+          : 'Hello! I\'m your Oracle Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
         timestamp: new Date()
       }
       setMessages([welcomeMessage])
@@ -211,8 +211,8 @@ const Chat = ({ onLearningUpdate }) => {
         id: 'welcome-' + Date.now(),
         type: 'bot',
         content: useLLM 
-          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
-          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
+          ? 'Hello! I\'m your AI-powered Oracle Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
+          : 'Hello! I\'m your Oracle Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
         timestamp: new Date()
       }
       setMessages([welcomeMessage])
@@ -315,7 +315,7 @@ const Chat = ({ onLearningUpdate }) => {
         <div className="glass-card p-6 mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-black">Overall Information</h1>
+              <h1 className="text-2xl font-bold text-black">OPERA Database Overview</h1>
             </div>
             <div className="flex items-center space-x-2">
               <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -333,7 +333,7 @@ const Chat = ({ onLearningUpdate }) => {
           {/* Overall Stats Card - Large */}
           <div className="glass-card-dark p-6 col-span-2 row-span-2 min-h-[400px]">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-xl font-semibold text-white">Overall Information</h2>
+              <h2 className="text-xl font-semibold text-white">Database Performance</h2>
               <div className="flex items-center space-x-2">
                 <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
                   <Share2 className="w-4 h-4 text-white" />
@@ -347,25 +347,25 @@ const Chat = ({ onLearningUpdate }) => {
             <div className="grid grid-cols-2 gap-12 mb-12">
               <div className="flex flex-col justify-center">
                 <div className="text-5xl font-bold text-white mb-2">{dashboardStats.totalQueries}</div>
-                <div className="text-sm text-white/70">Tasks done for all time</div>
+                <div className="text-sm text-white/70">Database queries executed</div>
               </div>
               <div className="flex flex-col justify-center">
-                <div className="text-5xl font-bold text-white mb-2">{dashboardStats.activeProjects}</div>
-                <div className="text-sm text-white/70">projects are stopped</div>
+                <div className="text-5xl font-bold text-white mb-2">{dashboardStats.activeConnections}</div>
+                <div className="text-sm text-white/70">Active database connections</div>
               </div>
             </div>
 
             <div className="flex items-center justify-center space-x-12">
-              <ProgressCircle progress={dashboardStats.projectsTotal} total={dashboardStats.projectsTotal} label="Projects" size={80} color="white" />
-              <ProgressCircle progress={dashboardStats.projectsInProgress} total={dashboardStats.projectsTotal} label="In Progress" size={80} color="white" />
-              <ProgressCircle progress={dashboardStats.projectsCompleted} total={dashboardStats.projectsTotal} label="Completed" size={80} color="white" />
+              <ProgressCircle progress={dashboardStats.tablesTotal} total={dashboardStats.tablesTotal} label="Total Tables" size={80} color="white" />
+              <ProgressCircle progress={dashboardStats.tablesAnalyzed} total={dashboardStats.tablesTotal} label="Analyzed" size={80} color="white" />
+              <ProgressCircle progress={dashboardStats.tablesCached} total={dashboardStats.tablesTotal} label="Cached" size={80} color="white" />
             </div>
           </div>
 
           {/* Weekly Progress Card */}
           <div className="glass-card p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Weekly progress</h3>
+              <h3 className="text-lg font-semibold">Weekly Query Activity</h3>
               <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <RefreshCw className="w-4 h-4 text-gray-600" />
               </button>
@@ -374,11 +374,11 @@ const Chat = ({ onLearningUpdate }) => {
             <div className="flex items-center space-x-4 mb-4">
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-black rounded-full"></div>
-                <span className="text-sm text-gray-600">Sport</span>
+                <span className="text-sm text-gray-600">Database Queries</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-                <span className="text-sm text-gray-600">Study</span>
+                <span className="text-sm text-gray-600">Schema Analysis</span>
               </div>
             </div>
 
@@ -404,7 +404,7 @@ const Chat = ({ onLearningUpdate }) => {
                 ))}
               </div>
               <div className="absolute top-4 right-4 text-sm font-medium text-green-600">
-                +{dashboardStats.weeklyProgress}%
+                +{dashboardStats.weeklyQueries} queries
               </div>
             </div>
           </div>
@@ -412,33 +412,33 @@ const Chat = ({ onLearningUpdate }) => {
           {/* Month Progress Card */}
           <div className="glass-card p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Month progress</h3>
+              <h3 className="text-lg font-semibold">Monthly Performance</h3>
               <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <Database className="w-4 h-4 text-gray-600" />
               </button>
             </div>
             
             <div className="text-sm text-gray-600 mb-4">
-              +{dashboardStats.monthlyProgress}% compared to last month
+              {dashboardStats.monthlyQueries} total queries this month
             </div>
 
             <div className="flex items-center space-x-4 mb-6">
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-black rounded-full"></div>
-                <span className="text-sm text-gray-600">Sport</span>
+                <span className="text-sm text-gray-600">Database Queries</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-                <span className="text-sm text-gray-600">Study</span>
+                <span className="text-sm text-gray-600">Schema Analysis</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-gray-600 rounded-full"></div>
-                <span className="text-sm text-gray-600">Project</span>
+                <span className="text-sm text-gray-600">Cache Hits</span>
               </div>
             </div>
 
             <div className="flex items-center justify-center mb-4">
-              <ProgressCircle progress={120} total={100} label="everyone" size={80} />
+              <ProgressCircle progress={dashboardStats.tablesAnalyzed} total={dashboardStats.tablesTotal} label="Tables Analyzed" size={80} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -452,10 +452,10 @@ const Chat = ({ onLearningUpdate }) => {
             </div>
           </div>
 
-          {/* Month Goals Card */}
+          {/* Database Goals Card */}
           <div className="glass-card p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Month goals:</h3>
+              <h3 className="text-lg font-semibold">Database Goals:</h3>
               <div className="flex items-center space-x-2">
                 <div className="text-sm font-medium">{dashboardStats.completedGoals}/{dashboardStats.monthlyGoals}</div>
                 <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -466,10 +466,11 @@ const Chat = ({ onLearningUpdate }) => {
 
             <div className="space-y-3">
               {[
-                { text: "Read 2 books", completed: true },
-                { text: "Sports every day", completed: false },
-                { text: "Complete the course", completed: false },
-                { text: "Bend down with a parachute", completed: false }
+                { text: "Complete schema analysis", completed: true },
+                { text: "Optimize query performance", completed: false },
+                { text: "Update documentation", completed: false },
+                { text: "Implement new caching strategy", completed: false },
+                { text: "Train AI models on new data", completed: false }
               ].map((goal, index) => (
                 <div key={index} className="flex items-center space-x-3">
                   <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
@@ -485,22 +486,22 @@ const Chat = ({ onLearningUpdate }) => {
             </div>
           </div>
 
-          {/* Tasks in Process Card */}
+          {/* Active Database Tasks Card */}
           <div className="glass-card p-6 bento-card-wide">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Task In process (2)</h3>
+              <h3 className="text-lg font-semibold">Active Database Tasks (2)</h3>
               <button className="text-sm text-gray-600 hover:text-black transition-colors">
-                Open archive >
+                View all tasks >
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-4">
               <div className="glass-card p-4">
                 <div className="flex items-center space-x-3 mb-2">
-                  <MessageSquare className="w-5 h-5 text-gray-600" />
-                  <span className="text-sm font-medium">Buy Susan a gift for Bitherday</span>
+                  <Database className="w-5 h-5 text-gray-600" />
+                  <span className="text-sm font-medium">Schema optimization in progress</span>
                 </div>
-                <div className="text-xs text-gray-500 mb-2">Today</div>
+                <div className="text-xs text-gray-500 mb-2">In Progress</div>
                 <div className="flex items-center justify-between">
                   <button className="p-1 hover:bg-gray-100 rounded transition-colors">
                     <Bell className="w-4 h-4 text-gray-600" />
@@ -510,10 +511,10 @@ const Chat = ({ onLearningUpdate }) => {
 
               <div className="glass-card p-4">
                 <div className="flex items-center space-x-3 mb-2">
-                  <Plus className="w-5 h-5 text-gray-600" />
-                  <span className="text-sm font-medium">Doctor's appointment on Tuesday</span>
+                  <Activity className="w-5 h-5 text-gray-600" />
+                  <span className="text-sm font-medium">Cache refresh scheduled</span>
                 </div>
-                <div className="text-xs text-gray-500 mb-2">02.09.2023</div>
+                <div className="text-xs text-gray-500 mb-2">Scheduled</div>
                 <div className="flex items-center justify-between">
                   <button className="p-1 hover:bg-gray-100 rounded transition-colors">
                     <Bell className="w-4 h-4 text-gray-600" />
@@ -530,10 +531,10 @@ const Chat = ({ onLearningUpdate }) => {
             </div>
           </div>
 
-          {/* Last Projects Card */}
+          {/* Recent Database Projects Card */}
           <div className="glass-card-dark p-6 bento-card-wide">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-white">Last Projects</h3>
+              <h3 className="text-lg font-semibold text-white">Recent Database Projects</h3>
               <div className="flex items-center space-x-2">
                 <select className="bg-black/50 text-white text-sm rounded px-2 py-1 border border-white/20">
                   <option>Sort by</option>
@@ -551,9 +552,9 @@ const Chat = ({ onLearningUpdate }) => {
 
             <div className="grid grid-cols-3 gap-4">
               {[
-                { title: "New Schedule", status: "In progress", progress: "3/5", description: "Done: Develop a new plan for Alina's education; Print a new timetable; Buy ..." },
-                { title: "Prototype animation", status: "Completed", progress: "1/1", description: "" },
-                { title: "Ai Project 2 part", status: "In progress", progress: "2/8", description: "" }
+                { title: "OPERA Schema Analysis", status: "In progress", progress: "3/5", description: "Analyzing table relationships and optimizing query performance" },
+                { title: "RAG System Implementation", status: "Completed", progress: "1/1", description: "Successfully implemented retrieval-augmented generation" },
+                { title: "Vector Database Setup", status: "In progress", progress: "2/8", description: "Setting up embeddings and vector search capabilities" }
               ].map((project, index) => (
                 <div key={index} className="bg-black/50 rounded-lg p-4">
                   <div className="flex items-center space-x-2 mb-2">

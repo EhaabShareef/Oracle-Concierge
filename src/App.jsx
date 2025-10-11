@@ -9,6 +9,7 @@ import LearningPage from './frontend/pages/LearningPage'
 import ConnectionStatusPage from './frontend/pages/ConnectionStatusPage'
 import DocumentationLearningPage from './frontend/pages/DocumentationLearningPage'
 import QualityDashboardPage from './frontend/pages/QualityDashboardPage'
+import OperaDocsIngestionPage from './frontend/pages/OperaDocsIngestionPage'
 import QueryBuilder from './frontend/components/QueryBuilder'
 import Connections from './frontend/components/Connections'
 import SettingsPage from './frontend/components/Settings'
@@ -68,6 +69,8 @@ const App = () => {
         return <LearningPage stats={learningStats} />
       case 'documentation-learning':
         return <DocumentationLearningPage />
+      case 'opera-docs-ingestion':
+        return <OperaDocsIngestionPage />
       case 'quality-dashboard':
         return <QualityDashboardPage />
       case 'connection-status':

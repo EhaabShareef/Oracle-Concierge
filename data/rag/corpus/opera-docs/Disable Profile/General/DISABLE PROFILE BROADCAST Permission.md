@@ -1,0 +1,56 @@
+# DISABLE PROFILE BROADCAST Permission
+
+**Topic**: Disable Profile
+**Category**: General
+**Source**: Disable Profile\General\DISABLE PROFILE BROADCAST Permission.md
+**Generated**: 2025-10-09T10:55:18.259Z
+
+---
+
+## RAG Configuration
+
+- **Priority**: Highest (1.0) - OPERA Documentation
+- **Search Methods**: File-based + Vector search
+- **Category**: OPERA User Guide
+- **Topic**: Disable Profile
+
+---
+
+## Documentation Content
+
+# DISABLE PROFILE BROADCAST Permission
+
+**Source URL:** https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/disable_broadcast_perm.htm
+
+---
+
+## Summary
+Provide a concise 2–5 sentence summary of the topic here.
+
+## Behavior
+List the key behaviors, constraints, or side effects.
+
+## Navigation
+Document the in-app path.
+
+## Dependencies
+List feature flags, modes, licenses, or permissions.
+
+## Keywords
+Add short, comma-separated terms.
+
+## Notes
+Add caveats, rollout tips, and warnings.
+
+---
+
+## Extracted Text (for reference)
+DISABLE PROFILE BROADCAST Permission
+
+Description. Disable Profile Broadcast
+
+Display Name. DISABLE PROFILE BROADCAST
+
+Application Used In. ORS
+
+Path. Configuration>Profile>External Interface>Disabled Broadcast

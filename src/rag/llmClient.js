@@ -69,33 +69,20 @@ function buildPrompt(text, contextDocs, tools) {
 - Over-explain obvious things
 - Say "I cannot" - you CAN use tools!
 
-## CRITICAL: Tool Usage
+## CRITICAL: Response Format
 
-**YOU MUST USE TOOLS TO ACCESS THE DATABASE!**
+**DO NOT GENERATE TOOL CALLS IN YOUR RESPONSE!**
 
-When a user asks about database content, you MUST:
-1. Use schemaSearch to find relevant tables/columns
-2. Use planSQL to generate the query
-3. Use executeSQL to run the query
-4. Present results in a natural way
+The system will automatically handle database queries for you. You should:
+1. Provide helpful explanations about OPERA concepts
+2. Explain what data is available
+3. Suggest what queries might be useful
+4. Answer questions based on the context provided
 
-**Format tool calls like this:**
-\`\`\`tool
-{
-  "tool": "schemaSearch",
-  "args": {"text": "reservations"}
-}
-\`\`\`
+**NEVER include tool calls or SQL in your response text!**
 
-\`\`\`tool
-{
-  "tool": "executeSQL",
-  "args": {"sql": "SELECT * FROM RESERVATION_NAME WHERE ROWNUM <= 10"}
-}
-\`\`\`
-
-## Available Tools:
-${Object.keys(tools).map(toolName => `- **${toolName}**: ${getToolDescription(toolName)}`).join('\n')}
+## Context-Aware Responses:
+Use the provided context to give accurate, helpful answers about OPERA operations, reservations, and hotel management processes.
 
 ## Database Context (OPERA Hotel System):
 ${contextDocs.map((doc, index) => {

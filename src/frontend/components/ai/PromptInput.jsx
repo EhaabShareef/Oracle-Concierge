@@ -34,7 +34,7 @@ export const PromptInput = ({
   
   return (
     <div className={`border-t border-border bg-card/50 dark:bg-neutral-900/50 backdrop-blur-sm ${className}`}>
-      <div className="max-w-4xl mx-auto px-6 py-4">
+      <div className="w-full mx-auto px-6 py-4">
         <div className="relative flex items-end gap-3">
           {/* Input */}
           <div className="flex-1 relative">

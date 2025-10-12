@@ -1,5 +1,9 @@
 export function detectIntent(text) {
-  const s = text.toLowerCase().trim();
+  console.log('detectIntent called with text:', text, 'type:', typeof text);
+  
+  // Ensure text is a string
+  const textString = String(text);
+  const s = textString.toLowerCase().trim();
 
   // OPERA-specific business terms
   const operaTerms = {

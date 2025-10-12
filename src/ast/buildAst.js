@@ -5,7 +5,12 @@ import { resolveTable, resolveColumn } from '../search/resolver.js';
 import { AST_TYPES } from './astTypes.js';
 
 export async function buildAst(userText, intent) {
-  const tokens = userText.toLowerCase();
+  console.log('buildAst called with userText:', userText, 'type:', typeof userText);
+  console.log('buildAst called with intent:', intent);
+  
+  // Ensure userText is a string
+  const textString = String(userText);
+  const tokens = textString.toLowerCase();
 
   // Handle different intent types
   switch (intent.kind) {

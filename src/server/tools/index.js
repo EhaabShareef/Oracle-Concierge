@@ -15,12 +15,13 @@ import { logger } from '../app.js';
  * Tool: Schema Search
  * Allows LLM to search for tables and columns based on natural language queries
  */
-export async function schemaSearch(query) {
+export async function schemaSearch(args) {
   try {
-    logger.debug('LLM Tool: schemaSearch called with:', query);
+    logger.debug('LLM Tool: schemaSearch called with:', args);
     
-    const searchText = query.table || query.column || query.text || '';
-    const tableId = query.tableId || null;
+    // Handle both string and object inputs
+    const searchText = typeof args === 'string' ? args : (args.table || args.column || args.text || '');
+    const tableId = typeof args === 'object' ? (args.tableId || null) : null;
     
     // Search for tables
     const tables = resolveBestTable(searchText);
@@ -54,16 +55,27 @@ export async function schemaSearch(query) {
  * Tool: Plan SQL
  * Allows LLM to convert natural language to SQL using existing AST builder
  */
-export async function planSQL(text) {
+export async function planSQL(args) {
   try {
-    logger.debug('LLM Tool: planSQL called with:', text);
+    logger.debug('LLM Tool: planSQL called with:', args);
+    logger.debug('LLM Tool: planSQL args type:', typeof args);
+    logger.debug('LLM Tool: planSQL args constructor:', args?.constructor?.name);
     
-    // Detect intent using existing NLP
-    const intent = detectIntent(text);
+    // Extract text from args (could be string or object)
+    const text = typeof args === 'string' ? args : (args.text || args.query || '');
+    if (!text) {
+      throw new Error('No text provided for SQL planning');
+    }
+    
+    logger.debug('LLM Tool: planSQL extracted text:', text);
+    logger.debug('LLM Tool: planSQL text type:', typeof text);
+    
+    // Detect intent using existing NLP (ensure text is a string)
+    const intent = detectIntent(String(text));
     logger.debug('LLM Tool: detected intent:', intent);
     
-    // Build AST using existing builder
-    const ast = await buildAst(text, intent);
+    // Build AST using existing builder (ensure text is a string)
+    const ast = await buildAst(String(text), intent);
     logger.debug('LLM Tool: built AST:', ast);
     
     // Convert AST to SQL using existing generator

@@ -2,15 +2,6 @@ import React, { useState, useEffect, Suspense, lazy } from 'react'
 import MainLayout from './frontend/layouts/MainLayout'
 
 const ChatPage = lazy(() => import('./frontend/pages/ChatPage'))
-const ReportBuilderPage = lazy(() => import('./frontend/pages/ReportBuilderPage'))
-const OperaAnalysisPage = lazy(() => import('./frontend/pages/OperaAnalysisPage'))
-const CachePage = lazy(() => import('./frontend/pages/CachePage'))
-const KnowledgeBasePage = lazy(() => import('./frontend/pages/KnowledgeBasePage'))
-const LearningPage = lazy(() => import('./frontend/pages/LearningPage'))
-const ConnectionStatusPage = lazy(() => import('./frontend/pages/ConnectionStatusPage'))
-const QualityDashboardPage = lazy(() => import('./frontend/pages/QualityDashboardPage'))
-const OperaDocsIngestionPage = lazy(() => import('./frontend/pages/OperaDocsIngestionPage'))
-const SettingsPage = lazy(() => import('./frontend/components/Settings'))
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('chat')
@@ -55,24 +46,6 @@ const App = () => {
     switch (activeTab) {
       case 'chat':
         return <ChatPage onLearningUpdate={fetchLearningStats} />
-      case 'report-builder':
-        return <ReportBuilderPage />
-      case 'opera-analysis':
-        return <OperaAnalysisPage />
-      case 'cache':
-        return <CachePage />
-      case 'knowledge-base':
-        return <KnowledgeBasePage />
-      case 'learning':
-        return <LearningPage stats={learningStats} />
-      case 'opera-docs-ingestion':
-        return <OperaDocsIngestionPage />
-      case 'quality-dashboard':
-        return <QualityDashboardPage />
-      case 'connection-status':
-        return <ConnectionStatusPage />
-      case 'settings':
-        return <SettingsPage />
       default:
         return <ChatPage onLearningUpdate={fetchLearningStats} />
     }

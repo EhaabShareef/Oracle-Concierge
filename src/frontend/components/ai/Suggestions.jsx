@@ -10,8 +10,8 @@ export const Suggestions = ({ suggestions = [], onSelect, className = '' }) => {
   return (
     <div className={`${className}`}>
       <div className="flex items-center gap-2 mb-3">
-        <Sparkles className="h-4 w-4 text-blue-400" />
-        <span className="text-sm font-medium text-neutral-400">Suggestions</span>
+        <Sparkles className="h-4 w-4 text-primary" />
+        <span className="text-sm font-medium text-muted-foreground">Suggestions</span>
       </div>
       
       <div className="flex flex-wrap gap-2">
@@ -21,9 +21,9 @@ export const Suggestions = ({ suggestions = [], onSelect, className = '' }) => {
             onClick={() => onSelect(suggestion)}
             className="
               px-4 py-2 rounded-full
-              bg-neutral-800/50 border border-neutral-700
-              text-sm text-neutral-300
-              hover:bg-neutral-800 hover:border-blue-500/50 hover:text-blue-400
+              bg-card dark:bg-neutral-800/50 border border-border dark:border-neutral-700
+              text-sm text-foreground
+              hover:bg-muted dark:hover:bg-neutral-800 hover:border-primary hover:text-primary
               transition-all duration-200
               whitespace-nowrap
             "

@@ -1,5 +1,6 @@
 import { callLLM } from './llmClient.js';
 import { getSession, addToSession, buildContextSummary } from '../learn/contextMemory.js';
+import { loadCacheToMemory } from '../cache/cacheService.js';
 import { logger } from '../server/app.js';
 
 /**
@@ -17,6 +18,13 @@ import { logger } from '../server/app.js';
 export async function processAgenticQuery({ text, contextDocs, tools, sessionId }) {
   try {
     logger.info('Agentic LLM: Processing query with ReAct pattern');
+    
+    // Ensure cache is loaded for tools that depend on it
+    try {
+      await loadCacheToMemory();
+    } catch (error) {
+      logger.warn('Agentic LLM: Cache already loaded or load failed:', error.message);
+    }
     
     // Get conversation context
     const conversationContext = sessionId ? buildContextSummary(sessionId) : '';
@@ -150,17 +158,19 @@ function inferActionsFromQuery(text) {
   } else if (isSearchQuery || isCountQuery) {
     reasoning = 'User wants to query data from the database';
     
+    logger.debug('Agentic LLM: Creating actions for search query, text:', text, 'type:', typeof text);
+    
     // First, search for relevant tables
     actions.push({
       tool: 'schemaSearch',
-      args: { text: text }
+      args: { text: String(text) }
     });
     
     // Then execute a query
     // We'll need to generate SQL based on schema search results
     actions.push({
       tool: 'planSQL',
-      args: { text: text }
+      args: { text: String(text) }
     });
     
     actions.push({

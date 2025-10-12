@@ -1,431 +1,298 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, TrendingDown, Activity, CheckCircle, AlertCircle, BarChart3, Brain, MessageSquare, RefreshCw, Download, Share2, Target, Zap, Users } from 'lucide-react';
+import { TrendingUp, Activity, Brain, MessageSquare, RefreshCw, Database, Zap, Target, Eye, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const QualityDashboardPage = () => {
-  const [metrics, setMetrics] = useState(null);
-  const [vocabulary, setVocabulary] = useState(null);
-  const [trends, setTrends] = useState(null);
+  const [llmMetrics, setLlmMetrics] = useState(null);
+  const [vectorMetrics, setVectorMetrics] = useState(null);
+  const [intentData, setIntentData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchDashboardData();
-    const interval = setInterval(fetchDashboardData, 30000);
+    fetchAllMetrics();
+    const interval = setInterval(fetchAllMetrics, 30000);
     return () => clearInterval(interval);
   }, []);
 
-  const fetchDashboardData = async () => {
+  const fetchAllMetrics = async () => {
     try {
-      // Fetch real learning statistics
-      const [learningRes, feedbackRes] = await Promise.allSettled([
-        fetch('/api/learning/stats'),
-        fetch('/api/feedback/stats')
+      const [llm, vector, intents] = await Promise.allSettled([
+        fetch('/api/analytics/llm').then(r => r.ok ? r.json() : null),
+        fetch('/api/analytics/vector').then(r => r.ok ? r.json() : null),
+        fetch('/api/analytics/intents').then(r => r.ok ? r.json() : null)
       ]);
 
-      let learningData = null;
-      let feedbackData = null;
-
-      if (learningRes.status === 'fulfilled' && learningRes.value.ok) {
-        learningData = await learningRes.value.json();
-        setMetrics(learningData);
-      }
-
-      if (feedbackRes.status === 'fulfilled' && feedbackRes.value.ok) {
-        feedbackData = await feedbackRes.value.json();
-        setVocabulary(feedbackData);
-      }
-
-      // Set trends data (could be enhanced with real trend data)
-      setTrends({
-        weekly: [65, 72, 68, 75, 82, 87, 89],
-        monthly: [45, 52, 58, 63, 68, 74, 78, 82, 85, 87]
-      });
-
+      if (llm.status === 'fulfilled') setLlmMetrics(llm.value);
+      if (vector.status === 'fulfilled') setVectorMetrics(vector.value);
+      if (intents.status === 'fulfilled') setIntentData(intents.value);
+      
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+      console.error('Error fetching metrics:', error);
       setLoading(false);
     }
   };
 
-  const ProgressCircle = ({ progress, total, label, size = 60, color = "black" }) => {
-    const circumference = 2 * Math.PI * (size / 2 - 5);
-    const strokeDasharray = circumference;
-    const strokeDashoffset = circumference - (progress / total) * circumference;
-
-    return (
-      <div className="flex flex-col items-center">
-        <div className="progress-circle" style={{ width: size, height: size }}>
-          <svg width={size} height={size}>
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={size / 2 - 5}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-gray-200"
-            />
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={size / 2 - 5}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray={strokeDasharray}
-              strokeDashoffset={strokeDashoffset}
-              className={`text-${color}`}
-              strokeLinecap="round"
-            />
-          </svg>
-          <div className="progress-text">
-            <div className="text-center">
-              <div className="text-lg font-bold text-white">{progress}%</div>
-            </div>
-          </div>
-        </div>
-        <div className="text-xs text-gray-500 mt-2">{label}</div>
-      </div>
-    )
-  }
-
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <Activity className="w-8 h-8 animate-spin text-black" />
+        <Activity className="w-8 h-8 animate-spin text-blue-500" />
       </div>
     );
   }
 
-  // Use real data when available, fallback to defaults
-  const getRealMetrics = () => {
-    const qualityScore = metrics?.accuracyRate || 87;
-    const totalResponses = metrics?.totalQueries || 1247;
-    const avgResponseTime = metrics?.averageResponseTime || 1.2;
-    const userSatisfaction = vocabulary?.accuracyRate || 92;
-    const accuracyRate = metrics?.accuracyRate || 94;
-    const learningRate = Math.round((metrics?.learnedSynonyms || 0) / Math.max(totalResponses / 10, 1) * 100);
-    const vocabularyGrowth = metrics?.learnedSynonyms || 156;
-    
-    return {
-      qualityScore,
-      totalResponses,
-      avgResponseTime,
-      userSatisfaction,
-      accuracyRate,
-      learningRate,
-      vocabularyGrowth,
-      trends: trends || {
-        weekly: [65, 72, 68, 75, 82, 87, 89],
-        monthly: [45, 52, 58, 63, 68, 74, 78, 82, 85, 87]
-      }
-    };
-  };
-
-  const realData = getRealMetrics();
-
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6 bg-background">
       {/* Header */}
-      <div className="glass-card p-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-black">Quality Dashboard</h1>
-            <p className="text-gray-600 mt-1">AI Response Quality & Learning Analytics</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Analytics Dashboard</h1>
+          <p className="text-muted-foreground mt-1">LLM Performance & Intent Monitoring</p>
+        </div>
+        <button 
+          onClick={fetchAllMetrics}
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card dark:bg-neutral-800 hover:bg-muted dark:hover:bg-neutral-700 text-foreground dark:text-foreground dark:text-neutral-200 border border-border transition-colors"
+        >
+          <RefreshCw className="w-4 h-4" />
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      {/* LLM Performance Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center justify-between mb-2">
+            <MessageSquare className="h-5 w-5 text-blue-500 dark:text-blue-400" />
+            <TrendingUp className="h-4 w-4 text-green-500 dark:text-green-400" />
           </div>
-          <div className="flex items-center space-x-2">
-            <button onClick={fetchDashboardData} className="btn-ghost flex items-center space-x-2">
-              <RefreshCw className="w-4 h-4" />
-              <span>Refresh</span>
-            </button>
-            <button className="btn-secondary flex items-center space-x-2">
-              <Download className="w-4 h-4" />
-              <span>Export</span>
-            </button>
+          <div className="text-3xl font-bold text-foreground">{llmMetrics?.totalQueries || 0}</div>
+          <div className="text-sm text-muted-foreground">Total Queries</div>
+          <div className="text-xs text-green-500 dark:text-green-400 mt-2">+{llmMetrics?.recentQueries || 0} today</div>
+        </div>
+
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center justify-between mb-2">
+            <Database className="h-5 w-5 text-purple-500 dark:text-purple-400" />
+            <CheckCircle2 className="h-4 w-4 text-green-500 dark:text-green-400" />
+          </div>
+          <div className="text-3xl font-bold text-foreground">{vectorMetrics?.embeddedDocs || 0}</div>
+          <div className="text-sm text-muted-foreground">Documents Embedded</div>
+          <div className="text-xs text-muted-foreground/70 mt-2">of {vectorMetrics?.totalDocs || 0} total</div>
+        </div>
+
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center justify-between mb-2">
+            <Brain className="h-5 w-5 text-cyan-500 dark:text-cyan-400" />
+            <Activity className="h-4 w-4 text-cyan-500 dark:text-cyan-400" />
+          </div>
+          <div className="text-3xl font-bold text-foreground">{llmMetrics?.avgSessionLength || 0}</div>
+          <div className="text-sm text-muted-foreground">Avg Session Length</div>
+          <div className="text-xs text-muted-foreground/70 mt-2">messages per chat</div>
+        </div>
+
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center justify-between mb-2">
+            <Target className="h-5 w-5 text-green-500 dark:text-green-400" />
+            <Zap className="h-4 w-4 text-yellow-500 dark:text-yellow-400" />
+          </div>
+          <div className="text-3xl font-bold text-foreground">{vectorMetrics?.topics || 0}</div>
+          <div className="text-sm text-muted-foreground">Unique Topics</div>
+          <div className="text-xs text-muted-foreground/70 mt-2">{vectorMetrics?.categories || 0} categories</div>
+        </div>
+      </div>
+
+      {/* Intent Monitoring */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Intent Distribution */}
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center gap-2 mb-4">
+            <Eye className="h-5 w-5 text-blue-400" />
+            <h3 className="text-lg font-semibold text-foreground">Intent Detection</h3>
+          </div>
+          
+          <div className="space-y-3">
+            {intentData?.intentDistribution?.slice(0, 8).map((intent, idx) => (
+              <div key={idx} className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-blue-400"></div>
+                  <span className="text-sm text-neutral-300">{intent.category || 'Unknown'}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="text-xs text-neutral-500">{intent.count} queries</div>
+                  <div className="w-20 h-2 bg-neutral-700 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-blue-500 rounded-full"
+                      style={{ width: `${Math.min(100, (intent.count / llmMetrics?.totalQueries) * 100 * 10)}%` }}
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            )) || (
+              <div className="text-sm text-neutral-500 text-center py-8">
+                No intent data available yet
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Common Queries */}
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center gap-2 mb-4">
+            <MessageSquare className="h-5 w-5 text-purple-400" />
+            <h3 className="text-lg font-semibold text-foreground">Common Queries</h3>
+          </div>
+          
+          <div className="space-y-3">
+            {intentData?.commonQueries?.map((query, idx) => (
+              <div key={idx} className="p-3 bg-muted/30 dark:bg-neutral-900/50 rounded-lg">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex-1">
+                    <div className="text-sm text-foreground dark:text-neutral-200 truncate">{query.content}</div>
+                    <div className="text-xs text-neutral-500 mt-1">
+                      {query.category || 'General'} • {query.frequency}x asked
+                    </div>
+                  </div>
+                  <div className="flex-shrink-0 px-2 py-1 bg-purple-500/10 rounded text-xs text-purple-400">
+                    {query.frequency}
+                  </div>
+                </div>
+              </div>
+            )) || (
+              <div className="text-sm text-neutral-500 text-center py-8">
+                No query data available yet
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Bento Grid */}
-      <div className="bento-grid">
-        {/* Overall Quality Score - Compact Dark Card */}
-        <div className="bg-neutral-800 p-6 col-span-2 row-span-1 rounded-lg">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-xl font-semibold text-white">Overall Quality Score</h2>
-            <div className="flex items-center space-x-2">
-              <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-                <Share2 className="w-4 h-4 text-white" />
-              </button>
-              <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-                <BarChart3 className="w-4 h-4 text-white" />
-              </button>
-            </div>
+      {/* Vector Search Performance */}
+      <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+        <div className="flex items-center gap-2 mb-4">
+          <Database className="h-5 w-5 text-green-400" />
+          <h3 className="text-lg font-semibold text-foreground">Vector Search Performance</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="p-4 bg-muted/30 dark:bg-neutral-900/50 rounded-lg">
+            <div className="text-2xl font-bold text-green-400">{vectorMetrics?.embeddedDocs || 0}</div>
+            <div className="text-sm text-neutral-400 mt-1">Total Embeddings</div>
+            <div className="text-xs text-neutral-600 mt-2">768-dimensional vectors</div>
           </div>
           
-          <div className="grid grid-cols-2 gap-8 mb-6">
-            <div className="flex flex-col justify-center">
-              <div className="text-3xl font-bold text-white mb-1">{realData.totalResponses}</div>
-              <div className="text-sm text-white/70">Total responses analyzed</div>
-            </div>
-            <div className="flex flex-col justify-center">
-              <div className="text-3xl font-bold text-white mb-1">{realData.avgResponseTime}s</div>
-              <div className="text-sm text-white/70">Average response time</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between w-full">
-            <ProgressCircle progress={realData.qualityScore} total={100} label="Quality" size={80} color="white" />
-            <ProgressCircle progress={realData.userSatisfaction} total={100} label="Satisfaction" size={80} color="white" />
-            <ProgressCircle progress={realData.accuracyRate} total={100} label="Accuracy" size={80} color="white" />
-          </div>
-        </div>
-
-        {/* Weekly Progress */}
-        <div className="glass-card p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Weekly Quality Trend</h3>
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <RefreshCw className="w-4 h-4 text-gray-600" />
-            </button>
+          <div className="p-4 bg-muted/30 dark:bg-neutral-900/50 rounded-lg">
+            <div className="text-2xl font-bold text-blue-400">{vectorMetrics?.topics || 0}</div>
+            <div className="text-sm text-neutral-400 mt-1">Topics Indexed</div>
+            <div className="text-xs text-neutral-600 mt-2">OPERA documentation</div>
           </div>
           
-          <div className="flex items-center space-x-4 mb-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Quality Score</span>
+          <div className="p-4 bg-muted/30 dark:bg-neutral-900/50 rounded-lg">
+            <div className="text-2xl font-bold text-purple-400">
+              {vectorMetrics?.embeddedDocs > 0 ? '100%' : '0%'}
             </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Response Time</span>
-            </div>
-          </div>
-
-          <div className="h-32 relative">
-            <div className="absolute bottom-0 left-0 w-full h-full flex items-end justify-between">
-                {realData.trends.weekly.map((value, index) => (
-                <div key={index} className="flex flex-col items-center space-y-2">
-                  <div className="flex flex-col space-y-1">
-                    <div 
-                      className="w-2 bg-green-500 rounded-t"
-                      style={{ height: `${(value / 100) * 80}px` }}
-                    ></div>
-                    <div 
-                      className="w-2 bg-blue-500 rounded-t"
-                      style={{ height: `${(Math.random() * 40 + 20)}px` }}
-                    ></div>
-                  </div>
-                  <div className="text-xs font-medium text-gray-600">
-                    {['M', 'T', 'W', 'T', 'F', 'S', 'S'][index]}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="absolute top-4 right-4 text-sm font-medium text-green-600">
-              +{realData.trends.weekly[realData.trends.weekly.length - 1] - realData.trends.weekly[0]}%
-            </div>
+            <div className="text-sm text-neutral-400 mt-1">Coverage</div>
+            <div className="text-xs text-neutral-600 mt-2">nomic-embed-text model</div>
           </div>
         </div>
-
-        {/* Learning Progress */}
-        <div className="glass-card p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Learning Progress</h3>
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <Brain className="w-4 h-4 text-gray-600" />
-            </button>
-          </div>
-          
-          <div className="text-sm text-gray-600 mb-4">
-            +{realData.learningRate}% learning efficiency this month
-          </div>
-
-          <div className="flex items-center space-x-4 mb-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Patterns</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Vocabulary</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-pink-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Context</span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center mb-4">
-            <ProgressCircle progress={realData.learningRate} total={100} label="Learning" size={80} />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <Share2 className="w-4 h-4 text-gray-600" />
-            </button>
-            <button className="btn-secondary flex items-center space-x-2">
-              <Download className="w-4 h-4" />
-              <span>Report</span>
-            </button>
+        
+        {/* Recent Embeddings */}
+        <div className="mt-6">
+          <div className="text-sm font-medium text-neutral-300 mb-3">Recent Embeddings</div>
+          <div className="space-y-2">
+            {vectorMetrics?.recentEmbeddings?.map((doc, idx) => (
+              <div key={idx} className="flex items-center justify-between p-2 bg-neutral-900/30 rounded">
+                <div className="flex-1 truncate">
+                  <div className="text-sm text-neutral-300 truncate">{doc.title}</div>
+                  <div className="text-xs text-neutral-600">{doc.doc_id}</div>
+                </div>
+                <div className="text-xs text-neutral-500">
+                  {new Date(doc.created_at).toLocaleDateString()}
+                </div>
+              </div>
+            )) || (
+              <div className="text-sm text-neutral-500 text-center py-4">
+                No recent embeddings
+              </div>
+            )}
           </div>
         </div>
+      </div>
 
-        {/* Vocabulary Growth */}
-        <div className="glass-card p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Vocabulary Growth</h3>
-            <div className="flex items-center space-x-2">
-              <div className="text-sm font-medium">{realData.vocabularyGrowth}</div>
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <MessageSquare className="w-4 h-4 text-gray-600" />
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              { term: "reservation_status", count: 45, trend: "up" },
-              { term: "guest_profile", count: 32, trend: "up" },
-              { term: "folio_balance", count: 28, trend: "stable" },
-              { term: "room_assignment", count: 21, trend: "up" }
-            ].map((item, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full"></div>
-                  <span className="text-sm font-medium">{item.term}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-600">{item.count} uses</span>
-                  {item.trend === "up" && <TrendingUp className="w-4 h-4 text-green-500" />}
-                  {item.trend === "stable" && <Activity className="w-4 h-4 text-gray-500" />}
+      {/* Top Topics */}
+      <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+        <div className="flex items-center gap-2 mb-4">
+          <Zap className="h-5 w-5 text-yellow-400" />
+          <h3 className="text-lg font-semibold text-foreground">Top Topics in Knowledge Base</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {vectorMetrics?.topTopics?.map((topic, idx) => (
+            <div key={idx} className="p-4 bg-muted/30 dark:bg-neutral-900/50 rounded-lg">
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-sm font-medium text-foreground dark:text-neutral-200">{topic.topic || 'General'}</div>
+                <div className="text-xs px-2 py-1 bg-blue-500/10 rounded text-blue-400">
+                  {topic.doc_count} docs
                 </div>
               </div>
-            ))}
+              <div className="w-full h-2 bg-neutral-700 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"
+                  style={{ width: `${Math.min(100, (topic.doc_count / vectorMetrics.totalDocs) * 100 * 5)}%` }}
+                ></div>
+              </div>
+              <div className="text-xs text-neutral-500 mt-2">
+                Priority: {parseFloat(topic.avg_priority || 1).toFixed(2)}
+              </div>
+            </div>
+          )) || (
+            <div className="col-span-2 text-sm text-neutral-500 text-center py-8">
+              No topic data available
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* System Health */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="p-2 bg-green-500/10 rounded-lg">
+              <CheckCircle2 className="h-5 w-5 text-green-400" />
+            </div>
+            <div>
+              <div className="text-sm font-medium text-foreground dark:text-neutral-200">Vector Search</div>
+              <div className="text-xs text-neutral-500">Status</div>
+            </div>
           </div>
+          <div className="text-lg font-bold text-green-400">ACTIVE</div>
+          <div className="text-xs text-neutral-500 mt-1">HNSW index • 768 dims</div>
         </div>
 
-        {/* Response Analytics - Wide Card */}
-        <div className="glass-card p-6 bento-card-wide">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Response Analytics</h3>
-            <div className="flex items-center space-x-2">
-              <select className="bg-white border border-gray-200 text-sm rounded px-2 py-1">
-                <option>Last 7 days</option>
-                <option>Last 30 days</option>
-                <option>Last 3 months</option>
-              </select>
-              <div className="flex space-x-1">
-                <button className="p-2 hover:bg-gray-100 rounded transition-colors">
-                  <BarChart3 className="w-4 h-4 text-gray-600" />
-                </button>
-                <button className="p-2 hover:bg-gray-100 rounded transition-colors">
-                  <Activity className="w-4 h-4 text-gray-600" />
-                </button>
-              </div>
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="p-2 bg-blue-500/10 rounded-lg">
+              <Brain className="h-5 w-5 text-blue-400" />
+            </div>
+            <div>
+              <div className="text-sm font-medium text-foreground dark:text-neutral-200">LLM Model</div>
+              <div className="text-xs text-neutral-500">Status</div>
             </div>
           </div>
-
-          <div className="grid grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-black mb-1">1,247</div>
-              <div className="text-sm text-gray-600">Total Responses</div>
-              <div className="flex items-center justify-center mt-1">
-                <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-                <span className="text-xs text-green-600">+12%</span>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-black mb-1">94%</div>
-              <div className="text-sm text-gray-600">Accuracy Rate</div>
-              <div className="flex items-center justify-center mt-1">
-                <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-                <span className="text-xs text-green-600">+3%</span>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-black mb-1">1.2s</div>
-              <div className="text-sm text-gray-600">Avg Response</div>
-              <div className="flex items-center justify-center mt-1">
-                <TrendingDown className="w-4 h-4 text-green-500 mr-1" />
-                <span className="text-xs text-green-600">-0.3s</span>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-black mb-1">92%</div>
-              <div className="text-sm text-gray-600">Satisfaction</div>
-              <div className="flex items-center justify-center mt-1">
-                <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-                <span className="text-xs text-green-600">+5%</span>
-              </div>
-            </div>
-          </div>
+          <div className="text-lg font-bold text-blue-400">llama3.1:8b</div>
+          <div className="text-xs text-neutral-500 mt-1">GPU accelerated</div>
         </div>
 
-        {/* Quality Insights - Dark Card */}
-        <div className="glass-card-dark p-6 col-span-4 row-span-1">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-semibold text-white">Quality Insights</h3>
-            <div className="flex items-center space-x-2">
-              <select className="bg-black/50 text-white text-sm rounded px-2 py-1 border border-white/20">
-                <option>This Week</option>
-                <option>This Month</option>
-                <option>All Time</option>
-              </select>
-              <div className="flex space-x-1">
-                <button className="p-2 hover:bg-white/10 rounded transition-colors">
-                  <Target className="w-4 h-4 text-white" />
-                </button>
-                <button className="p-2 hover:bg-white/10 rounded transition-colors">
-                  <Zap className="w-4 h-4 text-white" />
-                </button>
-              </div>
+        <div className="bg-card dark:bg-neutral-800 p-6 rounded-lg border border-border dark:border-neutral-700">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="p-2 bg-purple-500/10 rounded-lg">
+              <Database className="h-5 w-5 text-purple-400" />
+            </div>
+            <div>
+              <div className="text-sm font-medium text-foreground dark:text-neutral-200">Embedding Model</div>
+              <div className="text-xs text-neutral-500">Status</div>
             </div>
           </div>
-
-          <div className="grid grid-cols-3 gap-8">
-            {[
-              { title: "High Quality Responses", status: "Excellent", progress: "89%", description: "Responses scoring above 8.5/10" },
-              { title: "Context Understanding", status: "Good", progress: "76%", description: "Proper context usage in responses" },
-              { title: "Business Term Usage", status: "Improving", progress: "82%", description: "Accurate business terminology" }
-            ].map((insight, index) => (
-              <div key={index} className="bg-black/50 rounded-lg p-6 text-center">
-                <div className="flex items-center justify-center space-x-2 mb-3">
-                  <div className="w-2 h-2 bg-white rounded-full"></div>
-                  <span className="text-sm text-white">{insight.status}</span>
-                </div>
-                <h4 className="text-white font-medium mb-3 text-lg">{insight.title}</h4>
-                <p className="text-white/70 text-sm mb-6">{insight.description}</p>
-                <div className="flex items-center justify-center">
-                  <div className="relative w-20 h-20">
-                    <svg className="w-20 h-20 transform -rotate-90">
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="35"
-                        fill="none"
-                        stroke="rgba(255,255,255,0.2)"
-                        strokeWidth="4"
-                      />
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="35"
-                        fill="none"
-                        stroke="white"
-                        strokeWidth="4"
-                        strokeDasharray={`${2 * Math.PI * 35}`}
-                        strokeDashoffset={`${2 * Math.PI * 35 * (1 - parseInt(insight.progress) / 100)}`}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <div className="text-2xl font-bold text-white">{insight.progress.replace('%', '')}</div>
-                      <div className="text-xs text-white/70">{insight.progress}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <div className="text-lg font-bold text-purple-400">nomic-embed-text</div>
+          <div className="text-xs text-neutral-500 mt-1">768 dimensions</div>
         </div>
       </div>
     </div>
@@ -433,3 +300,4 @@ const QualityDashboardPage = () => {
 };
 
 export default QualityDashboardPage;
+

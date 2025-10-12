@@ -1,7 +1,10 @@
 import React from 'react'
-import { MessageCircle, Database, Zap, Settings, BarChart3, Activity, TrendingUp, Wifi, Book, Plus, Search, Bell, User, Share2, Send, FileText, Brain, Wrench, Monitor } from 'lucide-react'
+import { MessageCircle, Database, Zap, Settings, BarChart3, Activity, TrendingUp, Wifi, Book, Plus, Search, Bell, User, Share2, Send, FileText, Brain, Wrench, Monitor, Sun, Moon } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
 
 const MainLayout = ({ activeTab, setActiveTab, connectionStatus, learningStats, children }) => {
+  const { theme, toggleTheme, isDark } = useTheme();
+  
   const mainTabs = [
     { id: 'chat', label: 'Chat Assistant', icon: MessageCircle },
     { id: 'quality-dashboard', label: 'Analytics', icon: BarChart3 },
@@ -11,8 +14,7 @@ const MainLayout = ({ activeTab, setActiveTab, connectionStatus, learningStats, 
 
   const integrations = [
     { id: 'knowledge-base', label: 'OPERA Docs', icon: FileText },
-    { id: 'documentation-learning', label: 'Learning System', icon: Brain },
-    { id: 'opera-docs-ingestion', label: 'OPERA Docs Ingestion', icon: Book }
+    { id: 'opera-docs-ingestion', label: 'Docs Ingestion', icon: Book }
   ]
 
   const tools = [
@@ -31,12 +33,25 @@ const MainLayout = ({ activeTab, setActiveTab, connectionStatus, learningStats, 
             </div>
             
             <div className="flex items-center space-x-4">
+              {/* Theme Switcher */}
+              <button 
+                onClick={toggleTheme}
+                className="p-2 hover:bg-muted rounded-lg transition-colors"
+                title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              >
+                {isDark ? (
+                  <Sun className="w-5 h-5 text-yellow-500" />
+                ) : (
+                  <Moon className="w-5 h-5 text-blue-600" />
+                )}
+              </button>
+              
               <button className="btn-primary flex items-center space-x-2">
                 <Plus className="w-4 h-4" />
                 <span>New Query</span>
               </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <Search className="w-5 h-5 text-gray-600" />
+              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <Search className="w-5 h-5 text-muted-foreground" />
               </button>
               <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <Bell className="w-5 h-5 text-gray-600" />

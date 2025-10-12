@@ -8,7 +8,6 @@ const CachePage = lazy(() => import('./frontend/pages/CachePage'))
 const KnowledgeBasePage = lazy(() => import('./frontend/pages/KnowledgeBasePage'))
 const LearningPage = lazy(() => import('./frontend/pages/LearningPage'))
 const ConnectionStatusPage = lazy(() => import('./frontend/pages/ConnectionStatusPage'))
-const DocumentationLearningPage = lazy(() => import('./frontend/pages/DocumentationLearningPage'))
 const QualityDashboardPage = lazy(() => import('./frontend/pages/QualityDashboardPage'))
 const OperaDocsIngestionPage = lazy(() => import('./frontend/pages/OperaDocsIngestionPage'))
 const SettingsPage = lazy(() => import('./frontend/components/Settings'))
@@ -66,8 +65,6 @@ const App = () => {
         return <KnowledgeBasePage />
       case 'learning':
         return <LearningPage stats={learningStats} />
-      case 'documentation-learning':
-        return <DocumentationLearningPage />
       case 'opera-docs-ingestion':
         return <OperaDocsIngestionPage />
       case 'quality-dashboard':

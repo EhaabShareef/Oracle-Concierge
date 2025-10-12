@@ -1,447 +1,339 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { Send, Bot, User, ThumbsUp, ThumbsDown, Copy, Play, Database, Trash2, Brain, Zap, Settings } from 'lucide-react'
+import React, { useState, useEffect } from 'react';
+import { Database, Brain, History, Menu, X, Plus } from 'lucide-react';
+import { Message, MessageContent } from '../components/ai/Message';
+import { Response } from '../components/ai/Response';
+import { Conversation, ConversationContent } from '../components/ai/Conversation';
+import { PromptInput } from '../components/ai/PromptInput';
+import { Sources } from '../components/ai/Sources';
+import { Actions } from '../components/ai/Actions';
+import { Tool } from '../components/ai/Tool';
+import { Suggestions } from '../components/ai/Suggestions';
+import { TypingIndicator } from '../components/ai/Loader';
+import ChatHistory from '../components/ChatHistory';
 
 const ChatPage = ({ onLearningUpdate }) => {
-  const [messages, setMessages] = useState([])
-  const [input, setInput] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [useLLM, setUseLLM] = useState(true) // Default to LLM mode
-  const [showSettings, setShowSettings] = useState(false)
-  const messagesEndRef = useRef(null)
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState(null);
+  const [showHistory, setShowHistory] = useState(false);
 
+  // Welcome message on mount
   useEffect(() => {
-    // Clear any existing messages and initialize with welcome message only
-    setMessages([])
-    
-    // Use setTimeout to ensure state is cleared before setting welcome message
-    setTimeout(() => {
-      const welcomeMessage = {
-        id: 'welcome-' + Date.now(),
-        type: 'bot',
-        content: useLLM 
-          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
-          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
-        timestamp: new Date()
-      }
-      setMessages([welcomeMessage])
-    }, 0)
-  }, [useLLM])
+    const welcomeMessage = {
+      id: 'welcome-' + Date.now(),
+      role: 'assistant',
+      content: 'Hello! I\'m **OracleConcierge**, your AI-powered assistant for the OPERA database.\n\nI use advanced **semantic search** with vector embeddings to find the most relevant information from 5,875+ OPERA documentation files.\n\nTry asking me about reservations, guest profiles, or any OPERA operations!',
+      timestamp: new Date()
+    };
+    setMessages([welcomeMessage]);
+  }, []);
 
-  useEffect(() => {
-    scrollToBottom()
-  }, [messages])
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (!input.trim() || isLoading) return
+  const handleSubmit = async () => {
+    if (!input.trim() || isLoading) return;
 
     const userMessage = {
-      id: Date.now(),
-      type: 'user',
+      id: 'user-' + Date.now(),
+      role: 'user',
       content: input,
       timestamp: new Date()
-    }
+    };
 
-    setMessages(prev => [...prev, userMessage])
-    setInput('')
-    setIsLoading(true)
+    setMessages(prev => [...prev, userMessage]);
+    const currentInput = input;
+    setInput('');
+    setIsLoading(true);
+
+    // Add loading message
+    const loadingMessage = {
+      id: 'loading-' + Date.now(),
+      role: 'assistant',
+      content: '',
+      isLoading: true,
+      timestamp: new Date()
+    };
+    setMessages(prev => [...prev, loadingMessage]);
 
     try {
-      // Choose endpoint and request body based on LLM mode
-      const endpoint = useLLM ? '/api/chat-llm' : '/api/ask'
-      const requestBody = useLLM ? { text: input } : { question: input }
-
-      const response = await fetch(endpoint, {
+      const response = await fetch('/api/chat-llm', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestBody),
-      })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          text: currentInput, 
+          sessionId: currentSessionId 
+        })
+      });
 
-      const data = await response.json()
-      
-      // Handle both LLM and traditional responses
-      const botMessage = {
-        id: Date.now() + 1,
-        type: 'bot',
-        content: useLLM ? (data.message || data.response) : (data.response || data.message),
-        sqlPreview: data.sql,
-        intent: data.intent,
-        oracleMs: data.oracleMs,
-        rowCount: data.rowCount,
-        timestamp: new Date(),
-        chatLogId: data.chatLogId,
-        // LLM-specific fields
-        toolCalls: data.toolCalls || [],
-        toolResults: data.toolResults || [],
-        provider: data.provider,
-        model: data.model,
-        contextDocs: data.contextDocs,
-        sessionId: data.sessionId,
-        useLLM: useLLM
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      setMessages(prev => [...prev, botMessage])
-      
+      const data = await response.json();
+
+      // Update session ID
+      if (data.sessionId && data.sessionId !== currentSessionId) {
+        setCurrentSessionId(data.sessionId);
+      }
+
+      // Remove loading message and add real response
+      setMessages(prev => {
+        const filtered = prev.filter(msg => msg.id !== loadingMessage.id);
+        return [
+          ...filtered,
+          {
+            id: 'bot-' + Date.now(),
+            role: 'assistant',
+            content: data.message || data.response || 'Sorry, I couldn\'t process your request.',
+            timestamp: new Date(),
+            contextDocs: data.contextDocs || [],
+            toolCalls: data.toolCalls || [],
+            toolResults: data.toolResults || {},
+            provider: data.provider,
+            model: data.model,
+            sessionId: data.sessionId
+          }
+        ];
+      });
+
       // Update learning stats
       if (onLearningUpdate) {
-        onLearningUpdate()
+        onLearningUpdate();
       }
-      
+
     } catch (error) {
-      console.error('Chat error:', error)
-      const errorMessage = {
-        id: Date.now() + 1,
-        type: 'bot',
-        content: 'Sorry, I encountered an error. Please try again.',
-        isError: true,
-        timestamp: new Date()
-      }
-      setMessages(prev => [...prev, errorMessage])
+      console.error('Error sending message:', error);
+      
+      // Remove loading message and add error
+      setMessages(prev => {
+        const filtered = prev.filter(msg => msg.id !== loadingMessage.id);
+        return [
+          ...filtered,
+          {
+            id: 'error-' + Date.now(),
+            role: 'assistant',
+            content: '❌ Sorry, I encountered an error. Please try again.',
+            timestamp: new Date(),
+            isError: true
+          }
+        ];
+      });
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
-  const handleFeedback = async (messageId, verdict) => {
+  const handleFeedback = async (messageId, isPositive) => {
     try {
-      const message = messages.find(m => m.id === messageId)
-      if (!message || !message.chatLogId) return
-
       await fetch('/api/feedback', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          chatLogId: message.chatLogId,
-          verdict: verdict
-        }),
-      })
+          messageId,
+          isPositive,
+          sessionId: currentSessionId
+        })
+      });
 
-      // Update learning stats
       if (onLearningUpdate) {
-        onLearningUpdate()
+        onLearningUpdate();
       }
-
     } catch (error) {
-      console.error('Failed to submit feedback:', error)
+      console.error('Failed to submit feedback:', error);
     }
-  }
+  };
 
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text)
-  }
+  const handleCopy = (content) => {
+    navigator.clipboard.writeText(content);
+  };
 
-  const clearChat = () => {
-    setMessages([])
-    
-    setTimeout(() => {
-      const welcomeMessage = {
-        id: 'welcome-' + Date.now(),
-        type: 'bot',
-        content: useLLM 
-          ? 'Hello! I\'m your AI-powered Query Concierge. I can help you explore your OPERA database with intelligent natural language understanding. What would you like to know?'
-          : 'Hello! I\'m your Query Concierge. I can help you explore your OPERA database by answering questions about tables, columns, and data. What would you like to know?',
-        timestamp: new Date()
+  // Suggested prompts
+  const suggestions = [
+    'How to create a reservation with sharers?',
+    'What are the 1099 reporting settings?',
+    'Show me guest profile tables',
+    'How do I check in a guest?',
+    'Explain the reservation workflow'
+  ];
+
+  const handleSelectSession = async (sessionId) => {
+    try {
+      const response = await fetch(`/api/chat-sessions/${sessionId}`);
+      if (response.ok) {
+        const data = await response.json();
+        setCurrentSessionId(sessionId);
+        
+        // Convert session messages to our format
+        const sessionMessages = data.messages.map(msg => ({
+          id: msg.id,
+          role: msg.role,
+          content: msg.content,
+          timestamp: new Date(msg.created_at),
+          contextDocs: msg.metadata?.contextDocs || [],
+          toolCalls: msg.metadata?.toolCalls || []
+        }));
+        
+        setMessages(sessionMessages);
+        setShowHistory(false);
       }
-      setMessages([welcomeMessage])
-    }, 0)
-  }
+    } catch (error) {
+      console.error('Error loading session:', error);
+    }
+  };
 
-  const exampleQueries = useLLM ? [
-    "What tables contain customer information?",
-    "Show me the structure of the guests table",
-    "Find all tables related to reservations and bookings",
-    "How are guests connected to their reservations?",
-    "Generate a SQL query to find active reservations"
-  ] : [
-    "What tables contain customer information?",
-    "Show me columns in the reservations table",
-    "Find tables related to payments",
-    "List all tables in the OPERA schema",
-    "What are the relationships between orders and customers?"
-  ]
+  const handleNewChat = () => {
+    setCurrentSessionId(null);
+    const welcomeMessage = {
+      id: 'welcome-' + Date.now(),
+      role: 'assistant',
+      content: 'Hello! I\'m **OracleConcierge**, your AI-powered assistant for the OPERA database.\n\nI use advanced **semantic search** with vector embeddings to find the most relevant information from 5,875+ OPERA documentation files.\n\nTry asking me about reservations, guest profiles, or any OPERA operations!',
+      timestamp: new Date()
+    };
+    setMessages([welcomeMessage]);
+    setShowHistory(false);
+  };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-140px)]">
-      {/* Header with Settings */}
-      <div className="flex items-center justify-between p-4 border-b border-border">
-        <div className="flex items-center space-x-3">
-          <Database className="w-6 h-6 text-primary" />
-          <div>
-            <h2 className="text-lg font-semibold">Query Concierge</h2>
-            <p className="text-sm text-muted-foreground">
-              {useLLM ? 'AI-Powered Database Assistant' : 'Traditional Database Assistant'}
-            </p>
-          </div>
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          {/* LLM Toggle */}
-          <div className="flex items-center space-x-2">
-            <Zap className="w-4 h-4 text-muted-foreground" />
-            <label className="text-sm font-medium">Traditional</label>
-            <button
-              onClick={() => setUseLLM(!useLLM)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                useLLM ? 'bg-primary' : 'bg-muted'
-              }`}
-            >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                  useLLM ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </button>
-            <label className="text-sm font-medium">AI-Powered</label>
-          </div>
-          
-          {/* Settings Button */}
-          <button
-            onClick={() => setShowSettings(!showSettings)}
-            className="p-2 hover:bg-muted rounded-lg transition-colors"
-            title="Settings"
-          >
-            <Settings className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Settings Panel */}
-      {showSettings && (
-        <div className="p-4 border-b border-border bg-muted/30">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2">
-                <Brain className="w-4 h-4" />
-                <span className="text-sm font-medium">Current Mode:</span>
-                <span className={`px-2 py-1 rounded text-xs font-medium ${
-                  useLLM 
-                    ? 'bg-primary/10 text-primary border border-primary/20' 
-                    : 'bg-muted text-muted-foreground border border-border'
-                }`}>
-                  {useLLM ? 'AI-Powered (LLM)' : 'Traditional'}
-                </span>
-              </div>
-              <div className="text-xs text-muted-foreground">
-                {useLLM 
-                  ? 'Uses Ollama + Llama 3.1 for intelligent responses'
-                  : 'Uses traditional intent-based responses'
-                }
-              </div>
-            </div>
-            <button
-              onClick={() => setShowSettings(false)}
-              className="text-xs text-muted-foreground hover:text-foreground"
-            >
-              Close
-            </button>
-          </div>
+    <div className="flex h-full bg-background">
+      {/* Chat History Sidebar */}
+      {showHistory && (
+        <div className="w-80 border-r border-border bg-card/50 dark:bg-neutral-900/50 backdrop-blur-sm">
+          <ChatHistory
+            currentSessionId={currentSessionId}
+            onSelectSession={handleSelectSession}
+            onNewChat={handleNewChat}
+          />
         </div>
       )}
-
-      {/* Chat Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {messages.map((message) => (
-          <div
-            key={message.id}
-            className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-[80%] rounded-lg p-4 ${
-                message.type === 'user'
-                  ? 'bg-primary text-primary-foreground'
-                  : message.isError
-                  ? 'bg-red-100 dark:bg-red-900 text-red-900 dark:text-red-100'
-                  : 'bg-card border border-border'
-              }`}
-            >
-              <div className="flex items-center space-x-2 mb-2">
-                {message.type === 'user' ? (
-                  <User className="w-4 h-4" />
-                ) : (
-                  <Bot className="w-4 h-4" />
-                )}
-                <span className="text-sm font-medium">
-                  {message.type === 'user' ? 'You' : 'Query Concierge'}
-                </span>
-                {message.useLLM && message.type === 'bot' && (
-                  <span className="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded-full">
-                    AI Response
-                  </span>
-                )}
-                <span className="text-xs opacity-70">
-                  {message.timestamp.toLocaleTimeString()}
-                </span>
-              </div>
-
-              <div className="whitespace-pre-wrap">{message.content}</div>
-
-              {/* LLM-specific information */}
-              {message.useLLM && message.type === 'bot' && (
-                <div className="mt-3 pt-3 border-t border-border/50">
-                  {(message.provider || message.model) && (
-                    <div className="text-xs text-muted-foreground mb-2">
-                      <span className="font-medium">Provider:</span> {message.provider || 'Ollama'} | 
-                      <span className="font-medium ml-1">Model:</span> {message.model || 'Llama 3.1'}
-                    </div>
-                  )}
-                  
-                  {message.contextDocs && message.contextDocs.length > 0 && (
-                    <div className="text-xs text-muted-foreground mb-2">
-                      <span className="font-medium">Context:</span> {message.contextDocs.length} documents referenced
-                    </div>
-                  )}
-
-                  {message.toolCalls && message.toolCalls.length > 0 && (
-                    <div className="text-xs text-muted-foreground">
-                      <span className="font-medium">Tools used:</span> {message.toolCalls.map(tc => tc.tool).join(', ')}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* SQL Preview */}
-              {message.sqlPreview && (
-                <div className="mt-3 pt-3 border-t border-border/50">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium">Generated SQL:</span>
-                    <button
-                      onClick={() => copyToClipboard(message.sqlPreview)}
-                      className="flex items-center space-x-1 text-xs text-muted-foreground hover:text-foreground"
-                    >
-                      <Copy className="w-3 h-3" />
-                      <span>Copy</span>
-                    </button>
-                  </div>
-                  <pre className="text-xs bg-muted p-2 rounded overflow-x-auto">
-                    {message.sqlPreview}
-                  </pre>
-                </div>
-              )}
-
-              {/* Execution Stats */}
-              {(message.oracleMs || message.rowCount !== undefined) && (
-                <div className="mt-3 pt-3 border-t border-border/50">
-                  <div className="flex items-center space-x-4 text-xs text-muted-foreground">
-                    {message.oracleMs && (
-                      <span>Execution: {message.oracleMs}ms</span>
-                    )}
-                    {message.rowCount !== undefined && (
-                      <span>Rows: {message.rowCount}</span>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Feedback buttons for bot messages */}
-              {message.type === 'bot' && message.chatLogId && !message.isError && (
-                <div className="mt-3 pt-3 border-t border-border/50">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs text-muted-foreground">Was this helpful?</span>
-                    <button
-                      onClick={() => handleFeedback(message.id, 'positive')}
-                      className="p-1 hover:bg-green-100 dark:hover:bg-green-900 rounded"
-                      title="Helpful"
-                    >
-                      <ThumbsUp className="w-3 h-3 text-green-600" />
-                    </button>
-                    <button
-                      onClick={() => handleFeedback(message.id, 'negative')}
-                      className="p-1 hover:bg-red-100 dark:hover:bg-red-900 rounded"
-                      title="Not helpful"
-                    >
-                      <ThumbsDown className="w-3 h-3 text-red-600" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {isLoading && (
-          <div className="flex justify-start">
-            <div className="bg-card border border-border rounded-lg p-4">
-              <div className="flex items-center space-x-2">
-                <Bot className="w-4 h-4" />
-                <span className="text-sm">Query Concierge is thinking...</span>
-                <div className="flex space-x-1">
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Example Queries */}
-      {messages.length === 1 && messages[0].id.startsWith('welcome') && (
-        <div className="p-4 border-t border-border bg-muted/30">
-          <div className="mb-3">
-            <h3 className="text-sm font-medium text-muted-foreground mb-2">
-              Try asking:
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {exampleQueries.map((query, index) => (
+      
+      {/* Main Chat Area */}
+      <div className="flex-1 flex flex-col">
+        {/* Chat Header */}
+        <div className="flex-shrink-0 border-b border-border bg-card/50 dark:bg-neutral-900/50 backdrop-blur-sm">
+          <div className="max-w-4xl mx-auto px-6 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
                 <button
-                  key={index}
-                  onClick={() => setInput(query)}
-                  className="text-xs px-3 py-1 bg-background border border-border rounded-full hover:bg-accent hover:text-accent-foreground transition-colors"
+                  onClick={() => setShowHistory(!showHistory)}
+                  className="p-2 rounded-lg hover:bg-muted dark:hover:bg-neutral-800 text-muted-foreground dark:text-neutral-400 hover:text-foreground dark:hover:text-neutral-200 transition-colors"
                 >
-                  {query}
+                  {showHistory ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </button>
-              ))}
+                
+                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                  <Brain className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-foreground">OracleConcierge</h2>
+                  <p className="text-xs text-muted-foreground">AI-Powered OPERA Assistant • Vector Search Active</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={handleNewChat}
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-500 dark:text-blue-400 hover:bg-blue-500/20 transition-colors"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span className="text-sm">New Chat</span>
+                </button>
+                
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-xs text-green-500 dark:text-green-400">5,875 docs</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      )}
 
-      {/* Input Form */}
-      <div className="p-4 border-t border-border">
-        <form onSubmit={handleSubmit} className="flex space-x-2">
-          <div className="flex-1 relative">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={useLLM ? "Ask me anything about your OPERA database..." : "Ask about tables, columns, or data..."}
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-              disabled={isLoading}
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={isLoading || !input.trim()}
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
-          >
-            <Send className="w-4 h-4" />
-            <span>Send</span>
-          </button>
-        </form>
-        
-        {/* Clear Chat Button */}
-        {messages.length > 1 && (
-          <div className="mt-2 flex justify-end">
-            <button
-              onClick={clearChat}
-              className="flex items-center space-x-1 text-xs text-muted-foreground hover:text-foreground"
+      {/* Conversation */}
+      <Conversation>
+        <ConversationContent className="bg-transparent">
+          {messages.map((message) => (
+            <Message 
+              key={message.id} 
+              from={message.role}
             >
-              <Trash2 className="w-3 h-3" />
-              <span>Clear chat</span>
-            </button>
+              <MessageContent>
+                {/* User messages */}
+                {message.role === 'user' && (
+                  <div className="text-foreground leading-relaxed">
+                    {message.content}
+                  </div>
+                )}
+                
+                {/* Assistant loading */}
+                {message.role === 'assistant' && message.isLoading && (
+                  <TypingIndicator />
+                )}
+                
+                {/* Assistant response */}
+                {message.role === 'assistant' && !message.isLoading && (
+                  <>
+                    {/* Tool Calls */}
+                    {message.toolCalls && message.toolCalls.length > 0 && (
+                      <div className="space-y-2 mb-4">
+                        {message.toolCalls.map((tool, idx) => (
+                          <Tool
+                            key={idx}
+                            name={typeof tool === 'string' ? tool : tool.tool}
+                            status="complete"
+                            args={typeof tool === 'object' ? tool.args : {}}
+                            result={message.toolResults?.[typeof tool === 'string' ? tool : tool.tool]}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    
+                    {/* Main Response */}
+                    <Response isStreaming={message.isTyping}>
+                      {message.content}
+                    </Response>
+                    
+                    {/* Sources */}
+                    {message.contextDocs && message.contextDocs.length > 0 && (
+                      <Sources sources={message.contextDocs} className="mt-4" />
+                    )}
+                    
+                    {/* Actions */}
+                    {!message.isError && (
+                      <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Actions
+                          onCopy={() => handleCopy(message.content)}
+                          onLike={() => handleFeedback(message.id, true)}
+                          onDislike={() => handleFeedback(message.id, false)}
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+              </MessageContent>
+            </Message>
+          ))}
+        </ConversationContent>
+        
+        {/* Suggestions (show when chat has only welcome message) */}
+        {messages.length === 1 && !isLoading && (
+          <div className="px-6 pb-6">
+            <div className="max-w-4xl mx-auto">
+              <Suggestions 
+                suggestions={suggestions}
+                onSelect={(suggestion) => setInput(suggestion)}
+              />
+            </div>
           </div>
         )}
+        
+        {/* Input */}
+        <PromptInput
+          value={input}
+          onChange={setInput}
+          onSubmit={handleSubmit}
+          placeholder="Ask about OPERA operations, reservations, database queries..."
+          disabled={isLoading}
+          isLoading={isLoading}
+        />
+      </Conversation>
       </div>
     </div>
   )

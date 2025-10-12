@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS rag.documents (
     doc_id VARCHAR(255) UNIQUE NOT NULL,
     title VARCHAR(500) NOT NULL,
     body TEXT NOT NULL,
-    embedding VECTOR(4096), -- Dimension for llama3.1:8b embeddings (actual: 4096)
+    embedding VECTOR(768), -- Dimension for nomic-embed-text embeddings
     source VARCHAR(100) DEFAULT 'opera-docs',
     metadata JSONB DEFAULT '{}',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS rag.documents (
     priority REAL DEFAULT 1.0
 );
 
--- Index for similarity search (using pgvector's HNSW algorithm)
+-- Index for similarity search (using pgvector's HNSW algorithm for fast search)
+-- 768 dimensions from nomic-embed-text works perfectly with HNSW
 CREATE INDEX IF NOT EXISTS documents_embedding_idx ON rag.documents 
 USING hnsw (embedding vector_cosine_ops) 
 WITH (m = 16, ef_construction = 64);

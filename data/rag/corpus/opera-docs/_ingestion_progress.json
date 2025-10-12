@@ -1,13 +1,13 @@
 {
-  "isRunning": true,
+  "isRunning": false,
   "totalFiles": 5863,
   "processedFiles": 5863,
   "currentFile": "Zero Revenue\\Application Settings\\ZERO REVENUE RENTAL ACTIVITY ON OWNER STATEMENT Application Setting.md",
   "startTime": "2025-10-09T10:55:12.487Z",
   "errors": [],
   "successRate": 100,
-  "embeddingProgress": 18,
-  "lastUpdated": "2025-10-11T13:08:01.834Z",
+  "embeddingProgress": 94,
+  "lastUpdated": "2025-10-12T02:11:46.179Z",
   "visitedUrls": [
     "index.htm"
   ],

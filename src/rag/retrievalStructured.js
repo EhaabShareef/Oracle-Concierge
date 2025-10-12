@@ -212,12 +212,12 @@ async function getVectorContextChunks(queryText, limit) {
     
     // Search for similar documents
     const { rows } = await pool.query(
-      `SELECT doc_id, title, body, 1 - (embedding <=> $1) AS similarity_score
+      `SELECT doc_id, title, body, 1 - (embedding <=> $1::vector) AS similarity_score
        FROM ${cfg.rag.schema}.documents
-       WHERE 1 - (embedding <=> $1) > $2
-       ORDER BY embedding <=> $1
+       WHERE 1 - (embedding <=> $1::vector) > $2
+       ORDER BY embedding <=> $1::vector
        LIMIT $3`,
-      [queryEmbedding, cfg.rag.similarityThreshold, limit]
+      [`[${queryEmbedding.join(',')}]`, cfg.rag.similarityThreshold, limit]
     );
     
     logger.debug(`RAG: Found ${rows.length} vector matches for query`);

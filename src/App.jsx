@@ -1,18 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense, lazy } from 'react'
 import MainLayout from './frontend/layouts/MainLayout'
-import ChatPage from './frontend/pages/ChatPage'
-import ReportBuilderPage from './frontend/pages/ReportBuilderPage'
-import OperaAnalysisPage from './frontend/pages/OperaAnalysisPage'
-import CachePage from './frontend/pages/CachePage'
-import KnowledgeBasePage from './frontend/pages/KnowledgeBasePage'
-import LearningPage from './frontend/pages/LearningPage'
-import ConnectionStatusPage from './frontend/pages/ConnectionStatusPage'
-import DocumentationLearningPage from './frontend/pages/DocumentationLearningPage'
-import QualityDashboardPage from './frontend/pages/QualityDashboardPage'
-import OperaDocsIngestionPage from './frontend/pages/OperaDocsIngestionPage'
-import QueryBuilder from './frontend/components/QueryBuilder'
-import Connections from './frontend/components/Connections'
-import SettingsPage from './frontend/components/Settings'
+
+const ChatPage = lazy(() => import('./frontend/pages/ChatPage'))
+const ReportBuilderPage = lazy(() => import('./frontend/pages/ReportBuilderPage'))
+const OperaAnalysisPage = lazy(() => import('./frontend/pages/OperaAnalysisPage'))
+const CachePage = lazy(() => import('./frontend/pages/CachePage'))
+const KnowledgeBasePage = lazy(() => import('./frontend/pages/KnowledgeBasePage'))
+const LearningPage = lazy(() => import('./frontend/pages/LearningPage'))
+const ConnectionStatusPage = lazy(() => import('./frontend/pages/ConnectionStatusPage'))
+const DocumentationLearningPage = lazy(() => import('./frontend/pages/DocumentationLearningPage'))
+const QualityDashboardPage = lazy(() => import('./frontend/pages/QualityDashboardPage'))
+const OperaDocsIngestionPage = lazy(() => import('./frontend/pages/OperaDocsIngestionPage'))
+const SettingsPage = lazy(() => import('./frontend/components/Settings'))
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('chat')
@@ -89,7 +88,9 @@ const App = () => {
       connectionStatus={connectionStatus}
       learningStats={learningStats}
     >
-      {renderTabContent()}
+      <Suspense fallback={<div className="p-6 text-sm text-muted-foreground">Loading module...</div>}>
+        {renderTabContent()}
+      </Suspense>
     </MainLayout>
   )
 }

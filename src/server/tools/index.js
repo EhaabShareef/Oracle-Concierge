@@ -101,17 +101,28 @@ export async function executeSQL({ sql, binds = [] }) {
     // Validate SQL is read-only (existing validation)
     validateSQL(sql);
     
+    // Add safety limits for large result sets
+    let safeSQL = sql;
+    if (!sql.toLowerCase().includes('rownum') && !sql.toLowerCase().includes('limit')) {
+      safeSQL = `SELECT * FROM (${sql}) WHERE ROWNUM <= 100`;
+    }
+    
     // Execute query using existing Oracle wrapper
     const result = await withOra(conn => 
-      conn.execute(sql, binds, { outFormat: 4002 })
+      conn.execute(safeSQL, binds, { 
+        outFormat: 4002,
+        maxRows: 100 // Additional safety limit
+      })
     );
     
     const queryResult = {
       rows: result.rows || [],
       rowCount: result.rows ? result.rows.length : 0,
-      sql,
+      sql: safeSQL,
+      originalSQL: sql,
       binds,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      truncated: safeSQL !== sql
     };
     
     logger.debug('LLM Tool: executeSQL result:', queryResult);
@@ -119,7 +130,18 @@ export async function executeSQL({ sql, binds = [] }) {
     
   } catch (error) {
     logger.error('LLM Tool: executeSQL error:', error);
-    throw new Error(`SQL execution failed: ${error.message}`);
+    
+    // Provide more helpful error messages for common issues
+    let errorMessage = error.message;
+    if (error.message.includes('ORA-00942')) {
+      errorMessage = 'Table or view does not exist. Please check the table name.';
+    } else if (error.message.includes('ORA-00904')) {
+      errorMessage = 'Invalid column name. Please check the column names.';
+    } else if (error.message.includes('ORA-00933')) {
+      errorMessage = 'SQL command not properly ended. Please check the SQL syntax.';
+    }
+    
+    throw new Error(`SQL execution failed: ${errorMessage}`);
   }
 }
 

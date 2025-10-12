@@ -1,4 +1,4 @@
-import { withOra } from './src/db/oracle.js';
+import { withOra } from '../src/db/oracle.js';
 
 async function analyzeTables() {
   try {
